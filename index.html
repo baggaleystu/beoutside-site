@@ -19,23 +19,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 <style>
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,80px);align-items:center;padding:clamp(56px,8vw,120px) 0 clamp(64px,8vw,120px)}
-.hero .eyebrow{margin-bottom:clamp(24px,3vw,40px)}
-.hero h1{margin-bottom:clamp(28px,3vw,44px)}
-.hero .lead{margin-bottom:clamp(32px,3.4vw,48px);font-size:clamp(19px,1.8vw,24px);line-height:1.75}
-.hero .btns{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.scene{position:relative;aspect-ratio:655/680;border-radius:48% 48% 0 0/24% 24% 0 0;overflow:hidden;background:linear-gradient(#CBD5CB,#E4E2D1 58%,#D9D6BE)}
-.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.06);animation:drift 24s ease-in-out infinite alternate}
-@keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.scene::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(30,40,32,.28),transparent 30%)}
-.scene .tag,.scene-card{z-index:3}
-.scene .tag{position:absolute;top:8.5%;left:0;right:0;text-align:center;color:#fff;font:600 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;text-shadow:0 1px 10px rgba(30,40,32,.35)}
-.scene-card{position:absolute;right:5.5%;bottom:5%;width:min(62%,410px);background:var(--card);padding:clamp(20px,2.6vw,34px);box-shadow:0 24px 50px -30px rgba(20,30,25,.5)}
-.scene-card .eyebrow{font-size:12px;margin-bottom:14px}
-.scene-card p.serif{font-size:clamp(22px,2.3vw,32px);line-height:1.18;color:var(--forest)}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:560px}}
-@media (max-width:520px){.scene .tag{font-size:11px;letter-spacing:.18em}.breathe-btn{bottom:14px;right:14px}}
+/* hero: walk into the photo */
+.hero-walk{position:relative;min-height:clamp(640px,94vh,1000px);display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero-walk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(244,241,234,.95) 0%,rgba(244,241,234,.86) 30%,rgba(244,241,234,.35) 58%,transparent 78%),linear-gradient(transparent 72%,var(--paper))}
+.hero-walk .wrap{position:relative;z-index:3;padding:clamp(80px,10vw,140px) 0}
+.hero-copy{max-width:640px}
+.hero-copy .eyebrow{margin-bottom:clamp(22px,3vw,36px)}
+.hero-copy h1{margin-bottom:clamp(26px,3vw,40px)}
+.hero-copy .lead{margin-bottom:clamp(30px,3.4vw,44px);font-size:clamp(19px,1.7vw,23px);color:#3E4A42}
+.hero-copy .btns{display:flex;flex-wrap:wrap;gap:16px}
+.hero-walk .btn.line{background:rgba(244,241,234,.6)}
+.trailhead{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font:600 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.trailhead span{font-size:18px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@media (max-width:760px){.hero-walk{min-height:0;align-items:flex-end}.hero-walk::before{background:linear-gradient(rgba(244,241,234,.2),rgba(244,241,234,.88) 46%,var(--paper))}.hero-walk .wrap{padding-top:300px}.trailhead{display:none}}
+
+/* journey: photos change as you walk */
+.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
+.walk-photos{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.walk-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s ease}
+.walk-photos img.on{opacity:1;transform:scale(1)}
+.walk-steps{padding:clamp(80px,10vw,140px) clamp(20px,5vw,96px) clamp(60px,8vw,110px) clamp(20px,3vw,48px)}
+.wstep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;max-width:520px;opacity:.35;transition:opacity .6s}
+.wstep.on{opacity:1}
+.wstep .n{font:400 clamp(56px,6vw,84px)/1 var(--serif);color:var(--clay);margin-bottom:16px}
+.wstep h3{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
+.wstep p{color:var(--muted);font-size:19px;line-height:1.7}
+.wstep .cap{margin-top:18px;font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sage)}
+.wstep-img{display:none}
+@media (max-width:860px){.walk{grid-template-columns:1fr}.walk-photos{display:none}.walk-steps{padding:64px 0}.walk-steps>.sec-head,.walk-steps>.jlinks{padding:0 20px}.wstep{min-height:0;opacity:1;max-width:none;margin-bottom:56px}.wstep>*:not(img){padding:0 20px}
+.wstep-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent)}}
 
 /* values band */
 .values .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px clamp(22px,3vw,40px);padding:38px 0}
@@ -73,23 +88,24 @@
 
 
 /* photo band */
-.photo-band{position:relative;height:clamp(340px,50vw,640px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.photo-band{position:relative;height:clamp(420px,70vh,760px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
 .photo-band img{position:absolute;inset:0}
-.photo-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 35%,rgba(20,30,24,.62))}
+.photo-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--paper),transparent 16%,transparent 40%,rgba(20,30,24,.62))}
+.photo-band img{will-change:transform}
 .photo-band .wrap{position:relative;z-index:3;padding-bottom:clamp(36px,5vw,72px)}
 .photo-band p{font:400 clamp(34px,4.6vw,66px)/1.05 var(--serif);letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.3)}
 .photo-band em{color:#F2DDB4}
 
-/* story */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
-.collage{position:relative;padding:0 clamp(40px,6vw,90px) clamp(60px,7vw,110px) 0}
-.collage .c1{aspect-ratio:4/5}
-.collage .c2{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:3/2;border:8px solid var(--paper);box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
-.story h2{margin:18px 0 24px}
-.story .body{font-size:18px;line-height:1.75;color:var(--muted);max-width:58ch}
-.story .body+.body{margin-top:16px}
-.story .quote{margin-top:26px;padding-left:20px;border-left:3px solid var(--clay);font:italic 400 clamp(22px,2vw,28px)/1.35 var(--serif);color:var(--forest)}
-@media (max-width:860px){.story{grid-template-columns:1fr}.collage{max-width:520px}}
+/* story: the photo is the hillside */
+.story-walk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:90vh}
+.story-photo{align-self:stretch;position:relative;min-height:520px;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.story-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-copy{padding:clamp(60px,8vw,120px) clamp(20px,5vw,96px) clamp(60px,8vw,120px) 0;max-width:680px}
+.story-copy h2{margin:18px 0 24px}
+.story-copy .body{font-size:18px;line-height:1.75;color:var(--muted)}
+.story-copy .body+.body{margin-top:16px}
+.story-copy .quote{margin-top:26px;padding-left:20px;border-left:3px solid var(--clay);font:italic 400 clamp(22px,2vw,28px)/1.35 var(--serif);color:var(--forest)}
+@media (max-width:860px){.story-walk{grid-template-columns:1fr}.story-photo{min-height:360px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.story-copy{padding:0 20px 72px}}
 
 /* who */
 .who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
@@ -126,7 +142,7 @@
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.about figure{aspect-ratio:4/5}
+.about figure{aspect-ratio:4/5;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .about h2{margin:18px 0 10px}
 .about .role{font-size:17px;color:var(--clay);font-weight:500;margin-bottom:26px}
 .about p.body{font-size:18px;line-height:1.75;color:var(--muted);max-width:62ch}
@@ -172,9 +188,10 @@
 </header>
 
 <main>
-<section class="hero">
+<section class="hero-walk grain">
+  <img class="hero-bg" src="images/film-white-flowers-golden.jpg" alt="" fetchpriority="high">
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <p class="eyebrow">A working session for your team</p>
       <h1>What could you do with a little more <em>breathing room?</em></h1>
       <p class="lead">Let's find the work that keeps pulling you back to your desk, make a tool built for the way you work, and make space for what matters most.</p>
@@ -183,12 +200,8 @@
         <a class="btn line" href="#about">Meet your guide</a>
       </div>
     </div>
-    <div class="scene grain" aria-hidden="true">
-      <img class="photo" src="images/film-white-flowers-golden.jpg" alt="" fetchpriority="high">
-      <p class="tag">A different kind of workday</p>
-      <div class="scene-card"><p class="eyebrow">Be Outside · Working session</p><p class="serif">Turn the workday into breathing room.</p></div>
-    </div>
   </div>
+  <a class="trailhead" href="#journey">Begin the walk <span>↓</span></a>
 </section>
 
 <section class="dark values" aria-label="What we stand for">
@@ -200,18 +213,26 @@
   </div>
 </section>
 
-<section class="sec topo" id="journey">
-  <div class="wrap">
+<section class="walk" id="journey">
+  <div class="walk-photos grain" aria-hidden="true"><img data-s="0" class="on" src="images/film-iris.jpg" alt="" loading="eager"><img data-s="1" class="" src="images/trail-walk-journal.jpg" alt="" loading="lazy"><img data-s="2" class="" src="images/mt-naomi-hike.jpg" alt="" loading="lazy"></div>
+  <div class="walk-steps">
     <div class="sec-head">
       <p class="eyebrow">The journey</p>
       <h2>Start with your world. Build from there.</h2>
       <p class="lead">Most consultants build something and leave. We build it with your people, so the skill stays when I go.</p>
     </div>
-    <div class="journey">
-      <div><figure class="jimg arch grain"><img class="photo" src="images/film-iris.jpg" alt="A single iris in soft light" loading="lazy"></figure><p class="n">01</p><h3>Notice the friction</h3><p>We map the repetitive tasks and find the part worth solving first.</p></div>
-      <div><figure class="jimg arch grain"><img class="photo" src="images/trail-walk-journal.jpg" alt="A field-journal sketch of a tree and a wild rose" loading="lazy"></figure><p class="n">02</p><h3>Make a tool together</h3><p>Your team practices with a real workflow and learns how to shape the next tool.</p></div>
-      <div><figure class="jimg arch grain"><img class="photo" src="images/mt-naomi-hike.jpg" alt="Hikers on a trail through an aspen meadow" loading="lazy"></figure><p class="n">03</p><h3>Use the time well</h3><p>Plan how the time you make will go back to your students, team, and yourself.</p></div>
-    </div>
+      <article class="wstep" data-s="0">
+        <img class="wstep-img" src="images/film-iris.jpg" alt="A single iris in soft light" loading="lazy">
+        <p class="n">01</p><h3>Notice the friction</h3><p>We map the repetitive tasks and find the part worth solving first.</p><p class="cap">Slow down and look closely</p>
+      </article>
+      <article class="wstep" data-s="1">
+        <img class="wstep-img" src="images/trail-walk-journal.jpg" alt="A field-journal sketch of a tree and a wild rose from Birch Canyon" loading="lazy">
+        <p class="n">02</p><h3>Make a tool together</h3><p>Your team practices with a real workflow and learns how to shape the next tool.</p><p class="cap">Sit, sketch, and build one thing</p>
+      </article>
+      <article class="wstep" data-s="2">
+        <img class="wstep-img" src="images/mt-naomi-hike.jpg" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy">
+        <p class="n">03</p><h3>Use the time well</h3><p>Plan how the time you make will go back to your students, team, and yourself.</p><p class="cap">Then get outside</p>
+      </article>
     <div class="jlinks">
       <p>Two free ways to start, no technical background needed.</p>
       <a class="tlink" href="/time-audit/">Take the Time Audit →</a>
@@ -321,26 +342,21 @@
 </section>
 
 
-<section class="sec" id="story">
-  <div class="wrap story">
-    <div class="collage">
-      <figure class="c1 arch grain"><img class="photo" src="images/film-rabbitbrush.jpg" alt="Rabbitbrush blooming in soft light, shot on film" loading="lazy"></figure>
-      <figure class="c2 grain"><img class="photo" src="images/film-river-rafts.jpg" alt="Rafts pulled up on a riverbank at dawn, shot on film" loading="lazy"></figure>
-    </div>
-    <div>
-      <p class="eyebrow">Why "Be Outside"</p>
-      <h2>Born on a hillside. <em>Built for any room.</em></h2>
-      <p class="body">During COVID, Stu hiked to the mouth of Birch Canyon near his house, went live on Zoom, and taught an outdoor poetry lesson in real time. Students stepped outside wherever they were, into backyards, onto apartment steps and driveways, wrote their own poems, and came back to share.</p>
-      <p class="body">It worked, and it stuck. Be Outside has always been about getting people out from behind the desk: outdoor learning that brings real places into any classroom, and AI tools that give educators and business teams the time to get outside themselves.</p>
-      <p class="quote">The outdoors is for everyone, including the people who feel stuck inside.</p>
-      <p style="margin-top:28px"><a class="tlink" href="/experiences/">Explore the outdoor experiences →</a></p>
-    </div>
+<section class="story-walk" id="story">
+  <div class="story-photo grain"><img src="images/film-rabbitbrush.jpg" alt="Rabbitbrush blooming on a hillside in soft light, shot on film" loading="lazy"></div>
+  <div class="story-copy">
+    <p class="eyebrow">Why "Be Outside"</p>
+    <h2>Born on a hillside. <em>Built for any room.</em></h2>
+    <p class="body">During COVID, Stu hiked to the mouth of Birch Canyon near his house, went live on Zoom, and taught an outdoor poetry lesson in real time. Students stepped outside wherever they were, into backyards, onto apartment steps and driveways, wrote their own poems, and came back to share.</p>
+    <p class="body">It worked, and it stuck. Be Outside has always been about getting people out from behind the desk: outdoor learning that brings real places into any classroom, and AI tools that give educators and business teams the time to get outside themselves.</p>
+    <p class="quote">The outdoors is for everyone, including the people who feel stuck inside.</p>
+    <p style="margin-top:28px"><a class="tlink" href="/experiences/">Explore the outdoor experiences →</a></p>
   </div>
 </section>
 
 <section class="sec" id="about">
   <div class="wrap about">
-    <figure class="arch grain"><img class="photo" src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
+    <figure class="stu grain"><img class="photo" src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
     <div>
       <p class="eyebrow">Your guide</p>
       <h2>Hi, I'm Stu Baggaley.</h2>
@@ -435,6 +451,11 @@ f.addEventListener("submit",async e=>{e.preventDefault();
 const mock=document.getElementById("mock");
 if("IntersectionObserver" in window){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){mock.classList.add("on");o.disconnect()}})},{threshold:.4}).observe(mock)}else mock.classList.add("on");
 
+
+const W=[...document.querySelectorAll(".wstep")],WP=[...document.querySelectorAll(".walk-photos img")];
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.s;W.forEach(w=>w.classList.toggle("on",w===e.target));WP.forEach(p=>p.classList.toggle("on",p.dataset.s===k))}})},{rootMargin:"-45% 0px -45% 0px"});W.forEach(w=>io.observe(w))}else W.forEach(w=>w.classList.add("on"));
+const band=document.querySelector(".photo-band img");
+if(band&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)band.style.transform=`translateY(${(r.top-innerHeight/2)*-.08}px) scale(1.12)`;tk=false})},{passive:true})}
 const ov=document.getElementById("breathe"),c=document.getElementById("breatheCircle"),w=document.getElementById("breatheWord"),n=document.getElementById("breatheCount"),btn=document.getElementById("breatheBtn");let t=[];
 function stop(){t.forEach(clearTimeout);t=[];ov.classList.remove("on");c.style.transform="scale(.6)";w.textContent="Ready?";n.textContent="Six slow breaths · 1 minute";btn.focus()}
 btn.addEventListener("click",()=>{ov.classList.add("on");document.getElementById("breatheClose").focus();for(let i=0;i<6;i++){t.push(setTimeout(()=>{w.textContent="Breathe in";n.textContent=`Breath ${i+1} of 6`;c.style.transform="scale(1)"},i*10000+600));t.push(setTimeout(()=>{w.textContent="Breathe out";c.style.transform="scale(.6)"},i*10000+5600))}t.push(setTimeout(()=>{w.textContent="Nice. That's a minute back.";n.textContent=""},60600))});
