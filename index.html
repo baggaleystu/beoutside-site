@@ -3,748 +3,378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Be Outside | Pro-Human AI Consulting for Schools &amp; Businesses, Utah</title>
-<meta name="description" content="Learning Design, Technology &amp; AI consulting for schools, districts &amp; businesses in Cache Valley and across Utah. Pro-human AI that gives you your time back. Don't wait for summer vacation.">
+<title>Be Outside | Learning Design, Technology &amp; AI Consulting · Smithfield, Utah</title>
+<meta name="description" content="Working sessions for schools, districts and businesses: notice the friction in your week, make an AI tool together, and use the time well. Learning design, technology and pro-human AI consulting from Smithfield, Utah.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beoutside.life/">
-<meta property="og:title" content="Be Outside | Pro-human AI for schools &amp; businesses">
-<meta property="og:description" content="Build the tool. Keep the human. Take your time back. Don't wait for summer vacation.">
+<meta property="og:title" content="Be Outside | What could you do with a little more breathing room?">
+<meta property="og:description" content="Notice the friction. Make a tool together. Use the time well. Don't wait for summer vacation.">
 <meta property="og:image" content="https://beoutside.life/images/film-white-flowers-golden.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Be Outside","url":"https://beoutside.life/","email":"stu@beoutside.life","founder":{"@type":"Person","name":"Stu Baggaley","jobTitle":"Learning Design, Technology & AI Consultant"},"description":"Pro-human AI consulting and learning design for schools, districts and businesses.","areaServed":[{"@type":"AdministrativeArea","name":"Cache County, Utah"},{"@type":"State","name":"Utah"}],"image":"https://beoutside.life/images/film-white-flowers-golden.jpg"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Be Outside","url":"https://beoutside.life/","email":"stu@beoutside.life","founder":{"@type":"Person","name":"Stu Baggaley","jobTitle":"Learning Design, Technology & AI Consultant"},"description":"Pro-human AI consulting and learning design for schools, districts and businesses.","address":{"@type":"PostalAddress","addressLocality":"Smithfield","addressRegion":"UT","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Cache County, Utah"},{"@type":"State","name":"Utah"}],"image":"https://beoutside.life/images/film-white-flowers-golden.jpg"}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --slate:#2C3A35; --sage:#6B8C7A; --sand:#C9B89A; --dusk:#8B7355;
-  --paper:#F7F4EF; --ink:#1E2820; --muted:#4a5a4f; --sky-on-dark:#D8EDE5;
-}
-html { scroll-behavior: smooth; }
-body { font-family:'Inter',sans-serif; font-weight:300; color:var(--ink); background:var(--paper); overflow-x:hidden; }
-img { display:block; max-width:100%; }
-a { color:inherit; }
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,80px);align-items:center;padding:clamp(56px,8vw,120px) 0 clamp(64px,8vw,120px)}
+.hero .eyebrow{margin-bottom:clamp(24px,3vw,40px)}
+.hero h1{margin-bottom:clamp(28px,3vw,44px)}
+.hero .lead{margin-bottom:clamp(32px,3.4vw,48px);font-size:clamp(19px,1.8vw,24px);line-height:1.75}
+.hero .btns{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.scene{position:relative;aspect-ratio:655/680;border-radius:48% 48% 0 0/24% 24% 0 0;overflow:hidden;background:linear-gradient(#CBD5CB,#E4E2D1 58%,#D9D6BE)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .tag{position:absolute;top:8.5%;left:0;right:0;text-align:center;color:#fff;font:600 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;text-shadow:0 1px 10px rgba(30,40,32,.35)}
+.scene-card{position:absolute;right:5.5%;bottom:5%;width:min(62%,410px);background:var(--card);padding:clamp(20px,2.6vw,34px);box-shadow:0 24px 50px -30px rgba(20,30,25,.5)}
+.scene-card .eyebrow{font-size:12px;margin-bottom:14px}
+.scene-card p.serif{font-size:clamp(22px,2.3vw,32px);line-height:1.18;color:var(--forest)}
+.sun{animation:rise 9s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(10px)}to{transform:translateY(-6px)}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:560px}}
+@media (max-width:520px){.scene .tag{font-size:11px;letter-spacing:.18em}.breathe-btn{bottom:14px;right:14px}}
 
-/* NAV */
-nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:20px 48px; transition:background .3s, padding .3s; }
-nav:not(.scrolled) .nav-links a:not(.nav-cta), nav:not(.scrolled) .nav-brand { text-shadow:0 1px 12px rgba(0,0,0,.55); }
-nav.scrolled { background:rgba(44,58,53,.96); backdrop-filter:blur(8px); padding:14px 48px; }
-.nav-brand { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#fff; text-decoration:none; }
-.nav-links { display:flex; gap:32px; align-items:center; }
-.nav-links a { color:rgba(255,255,255,.85); text-decoration:none; font-size:13px; font-weight:400; letter-spacing:.04em; transition:color .2s; }
-.nav-links a:hover { color:var(--sand); }
-.nav-cta { background:var(--sand); color:var(--slate)!important; padding:8px 20px; font-weight:600!important; letter-spacing:.06em!important; font-size:11px!important; text-transform:uppercase; }
+/* values band */
+.values .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px clamp(22px,3vw,40px);padding:38px 0}
+.values span{display:inline-flex;align-items:baseline;gap:14px}
+.values b{white-space:nowrap;font:400 clamp(28px,2.7vw,40px)/1.1 var(--serif);color:var(--sand);letter-spacing:-.01em}
+.values i{font-style:normal;font-size:16px;letter-spacing:.06em;color:#E4EAE4}
 
-/* HERO */
-.hero { position:relative; min-height:100vh; display:flex; align-items:flex-end; overflow:hidden; padding-top:130px; }
-.hero-bg { position:absolute; inset:0; background:url('images/film-white-flowers-golden.jpg') center 60%/cover; transform:scale(1.04); transition:transform 8s ease-out; }
-.hero-bg.loaded { transform:scale(1); }
-.hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(20,30,25,.45) 0%, rgba(20,30,25,.5) 30%, rgba(20,30,25,.78) 65%, rgba(20,30,25,.94) 100%); }
-@media (max-width:900px){ .hero-overlay { background:linear-gradient(to bottom, rgba(20,30,25,.62) 0%, rgba(20,30,25,.72) 40%, rgba(20,30,25,.9) 100%); } }
-.hero-content { position:relative; z-index:2; padding:0 72px 88px; max-width:960px; }
-.eyebrow-light { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.22em; line-height:1.6; text-transform:uppercase; color:#F1E6D0; margin-bottom:18px; padding:7px 14px; border-radius:4px; background:rgba(16,24,20,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
-.hero-title { text-shadow:0 2px 24px rgba(0,0,0,.35); font-family:'Playfair Display',serif; font-size:clamp(48px,8vw,96px); font-weight:700; color:#fff; line-height:1; letter-spacing:-.02em; margin-bottom:24px; }
-.hero-title em { font-weight:400; color:var(--sand); }
-.hero-sub { font-size:clamp(16px,2vw,19px); color:var(--sky-on-dark); max-width:600px; line-height:1.6; margin-bottom:36px; }
-.btns { display:flex; gap:14px; flex-wrap:wrap; }
-.btn-primary { background:var(--sand); color:var(--slate); padding:14px 28px; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; transition:background .2s; border:0; cursor:pointer; font-family:inherit; }
-.btn-primary:hover { background:#d4c4a8; }
-.btn-ghost { border:1px solid rgba(255,255,255,.45); color:#fff; padding:14px 28px; font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; transition:border-color .2s; }
-.btn-ghost:hover { border-color:#fff; }
-.btn-dark { background:var(--slate); color:#fff; }
-.btn-dark:hover { background:#3a4c45; }
+/* journey links */
+.jlinks{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:clamp(44px,5vw,68px);padding-top:28px;border-top:1px solid var(--line);align-items:center}
+.jlinks p{color:var(--muted);margin-right:auto}
 
-/* STAT STRIP */
-.strip { background:var(--slate); padding:30px 72px; display:flex; align-items:center; justify-content:space-around; gap:32px; flex-wrap:wrap; }
-.stat { text-align:center; }
-.stat-num { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; color:var(--sand); display:block; line-height:1; }
-.stat-label { font-size:10px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--sky-on-dark); margin-top:8px; display:block; }
-.divider { width:1px; height:40px; background:rgba(255,255,255,.12); }
+/* proof */
+.proof-wrap{background:var(--deep);color:#E5EBE5}
+.proof-wrap .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(60px,8vw,120px) 0}
+.proof-wrap h2{color:#fff;margin:22px 0 26px}
+.proof-wrap p{font-size:18px;line-height:1.8;color:#D9E1DA;max-width:46ch}
+.proof-wrap p+p{margin-top:16px}
+.mock{background:var(--card);color:var(--ink);padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mock .dots{display:flex;gap:9px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.mock .dots i{width:11px;height:11px;border-radius:50%;background:#CFCFC8}
+.mock .eyebrow{color:#6E776F;font-size:12px;margin-bottom:14px}
+.mock .serif{font-size:clamp(24px,2.4vw,34px);color:var(--forest);margin-bottom:22px;line-height:1.15}
+.mock .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mock .two div{background:var(--sagelt);padding:18px 20px;font-size:15px;color:var(--muted);line-height:1.6}
+.mock .two b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:6px}
+.mock .meter{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.mock .meter span{flex:1;height:6px;background:var(--sagelt);border-radius:3px;overflow:hidden}
+.mock .meter span i{display:block;height:100%;width:0;background:var(--sage);transition:width 1.6s ease}
+.mock.on .meter span i{width:72%}
+@media (max-width:900px){.proof-wrap .wrap{grid-template-columns:1fr}.mock .two{grid-template-columns:1fr}}
 
-/* SHARED */
-.inner { max-width:1120px; margin:0 auto; padding:110px 72px; }
-.eyebrow { font-size:10px; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--sage); margin-bottom:14px; }
-.title { font-family:'Playfair Display',serif; font-size:clamp(30px,4vw,48px); font-weight:700; color:var(--slate); line-height:1.15; margin-bottom:22px; }
-.body { font-size:17px; color:var(--muted); line-height:1.8; max-width:620px; }
-.body + .body { margin-top:16px; }
-.quote { font-family:'Playfair Display',serif; font-size:clamp(19px,2.5vw,25px); font-style:italic; color:var(--dusk); line-height:1.5; margin:30px 0 0; padding-left:20px; border-left:3px solid var(--sage); }
-.center { text-align:center; margin-left:auto; margin-right:auto; }
+/* who */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.who article{background:var(--card);border:1px solid var(--line);padding:clamp(28px,3.4vw,48px)}
+.who .eyebrow{margin-bottom:16px}
+.who h3{margin-bottom:20px}
+.who ul{list-style:none;border-top:1px solid var(--line)}
+.who li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.who .note{margin-top:20px;font-size:15px;color:var(--muted)}
+@media (max-width:820px){.who{grid-template-columns:1fr}}
 
-/* PROBLEM */
-.split { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
-.split-img { position:relative; height:560px; }
-.split-img img { width:100%; height:100%; object-fit:cover; }
-.split-img::after { content:''; position:absolute; bottom:-20px; right:-20px; width:120px; height:120px; border:2px solid var(--sand); z-index:-1; }
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.svc article{padding:clamp(26px,3vw,40px) clamp(0px,2vw,32px) clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line)}
+.svc article:not(:nth-child(3n+1)){padding-left:clamp(18px,2vw,32px);border-left:1px solid var(--line)}
+.svc .eyebrow{font-size:12px;margin-bottom:14px}
+.svc h3{font-size:clamp(22px,2vw,28px);margin-bottom:12px}
+.svc p{color:var(--muted);font-size:16px}
+.svc .foot{margin-top:14px;font-size:14px;color:var(--clay);font-weight:500}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.svc article,.svc article:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
+.layers{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(36px,4vw,56px)}
+.layers span{border:1px solid var(--line);background:var(--card);padding:10px 16px;font-size:15px;color:var(--muted)}
+.layers b{color:var(--forest);font-weight:600;margin-right:6px}
 
-/* STEPS */
-.white { background:#fff; }
-.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; margin-top:56px; }
-.step { background:#fff; padding:40px 34px; }
-.step-num { font-family:'Playfair Display',serif; font-size:44px; color:var(--sand); line-height:1; margin-bottom:18px; }
-.step h3, .card h3 { font-family:'Playfair Display',serif; font-size:22px; color:var(--slate); margin-bottom:12px; line-height:1.25; }
-.step p, .card p { font-size:15px; color:var(--muted); line-height:1.75; }
+/* promises */
+.prom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);counter-reset:p}
+.prom li{list-style:none;counter-increment:p;border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
+.prom li::before{content:counter(p,decimal-leading-zero);display:block;font:400 28px var(--serif);color:var(--sand);margin-bottom:14px}
+.prom b{display:block;font:400 22px/1.2 var(--serif);color:#fff;margin-bottom:8px}
+.prom span{font-size:15px;color:#CFD8D0}
+.prom-note{margin-top:40px;font-size:15px;color:#CFD8D0}
+.prom-note a{color:var(--sand)}
+@media (max-width:1000px){.prom{grid-template-columns:1fr 1fr}}@media (max-width:560px){.prom{grid-template-columns:1fr}}
 
-/* SERVICES */
-.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
-.card { background:#fff; padding:36px 32px; border-top:3px solid var(--sage); display:flex; flex-direction:column; }
-.card.feature { background:var(--slate); border-top-color:var(--sand); }
-.card.feature h3 { color:#fff; }
-.card.feature p { color:var(--sky-on-dark); }
-.card-tag { font-size:9px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--sage); margin-bottom:14px; }
-.card.feature .card-tag { color:var(--sand); }
-.card-foot { margin-top:auto; padding-top:20px; font-size:12px; font-weight:500; letter-spacing:.06em; color:var(--dusk); }
-.card.feature .card-foot { color:var(--sand); }
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:48% 48% 0 0/22% 22% 0 0}
+.about h2{margin:18px 0 10px}
+.about .role{font-size:17px;color:var(--clay);font-weight:500;margin-bottom:26px}
+.about p.body{font-size:18px;line-height:1.75;color:var(--muted);max-width:62ch}
+.about p.body+p.body{margin-top:16px}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:34px;border-top:1px solid var(--line)}
+.creds div{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.creds b{display:block;color:var(--forest);font-weight:600;font-size:16px}
+.work{margin-top:28px;font-size:16px;color:var(--muted)}
+.work a{color:var(--clay);font-weight:600;text-decoration:none}
+@media (max-width:860px){.about{grid-template-columns:1fr}.about img{max-width:420px}.creds{grid-template-columns:1fr}}
 
-/* CASE STUDY */
-.dark { background:var(--slate); color:#fff; }
-.dark .title { color:#fff; }
-.dark .body { color:var(--sky-on-dark); }
-.dark .eyebrow { color:var(--sand); }
-.case { display:grid; grid-template-columns:1.15fr 1fr; gap:64px; align-items:center; }
-.case-img { box-shadow:0 30px 60px rgba(0,0,0,.35); }
-.checks { list-style:none; margin-top:26px; }
-.checks li { position:relative; padding-left:28px; margin-bottom:14px; font-size:15px; line-height:1.6; color:var(--sky-on-dark); }
-.checks li::before { content:''; position:absolute; left:0; top:9px; width:14px; height:2px; background:var(--sand); }
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px)}
+.contact form{display:grid;gap:14px}
+.contact .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact .note{font-size:14px;color:var(--muted)}
+.thanks{display:none;font:400 30px var(--serif);color:var(--forest)}
+@media (max-width:820px){.contact,.contact .row{grid-template-columns:1fr}}
 
-/* BAND */
-.band { position:relative; height:460px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.band img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.band::before { content:''; position:absolute; inset:0; background:rgba(20,30,25,.42); z-index:1; }
-.band p { position:relative; z-index:2; font-family:'Playfair Display',serif; font-style:italic; color:#fff; font-size:clamp(26px,4vw,46px); text-align:center; max-width:820px; padding:0 32px; line-height:1.3; }
-
-/* WHY A TEACHER */
-.pillars { display:grid; grid-template-columns:repeat(2,1fr); gap:40px 64px; margin-top:52px; }
-.pillar h4 { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--slate); margin-bottom:10px; }
-.pillar p { font-size:15px; color:var(--muted); line-height:1.75; }
-
-/* OUTDOOR */
-.exp-grid { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:24px; margin-top:52px; }
-.exp { background:#fff; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; }
-.exp img { width:100%; height:220px; object-fit:cover; }
-.exp-body { padding:24px 26px 28px; }
-.badge { display:inline-block; font-size:9px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; padding:5px 10px; margin-bottom:12px; background:var(--paper); color:var(--dusk); }
-.badge.free { background:var(--sage); color:#fff; }
-.exp h3 { font-family:'Playfair Display',serif; font-size:21px; color:var(--slate); margin-bottom:8px; }
-.exp p { font-size:14px; color:var(--muted); line-height:1.7; }
-
-/* ABOUT */
-.about { display:grid; grid-template-columns:380px 1fr; gap:72px; align-items:start; }
-.about img { width:100%; height:500px; object-fit:cover; }
-.creds { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px; }
-.cred { background:#fff; padding:18px 20px; border-left:3px solid var(--sand); font-size:13px; line-height:1.5; color:var(--muted); }
-.cred strong { display:block; font-weight:600; color:var(--slate); font-size:14px; margin-bottom:2px; }
-
-.about-role { font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--dusk); margin:-8px 0 22px; line-height:1.6; }
-.about-role span { display:block; font-family:'Playfair Display',serif; font-style:italic; font-weight:400; font-size:17px; letter-spacing:0; text-transform:none; color:var(--muted); margin-top:2px; }
-
-/* CONTACT */
-.contact { background:var(--slate); }
-.contact .inner { max-width:760px; text-align:center; }
-.contact .title { color:#fff; }
-.contact .body { color:var(--sky-on-dark); margin:0 auto 40px; }
-.contact .eyebrow { color:var(--sand); }
-form { display:grid; gap:12px; text-align:left; }
-.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-input, select, textarea { width:100%; padding:15px 16px; font-family:inherit; font-size:15px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#fff; }
-select option { color:var(--ink); }
-input::placeholder, textarea::placeholder { color:rgba(216,237,229,.6); }
-form .btn-primary { justify-self:start; margin-top:6px; }
-.form-note { font-size:13px; color:rgba(216,237,229,.7); margin-top:6px; }
-.thanks { display:none; color:var(--sand); font-family:'Playfair Display',serif; font-size:22px; margin-top:12px; text-align:center; }
-
-footer { background:var(--ink); color:rgba(216,237,229,.6); text-align:center; padding:32px; font-size:12px; letter-spacing:.06em; }
-footer .foot-links { position:static; display:flex; justify-content:center; gap:28px; margin-bottom:14px; background:none; padding:0; }
-footer .foot-links a { color:#fff; text-decoration:none; font-size:13px; }
-footer strong { font-family:'Playfair Display',serif; color:#fff; font-size:16px; letter-spacing:0; margin-right:10px; }
-
-/* AUDIENCES */
-.aud { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:52px; }
-.aud-panel { background:#fff; padding:40px 36px; display:flex; flex-direction:column; }
-.aud-panel h3 { font-family:'Playfair Display',serif; font-size:26px; color:var(--slate); margin-bottom:8px; }
-.aud-panel .aud-lead { font-size:15px; color:var(--muted); line-height:1.7; margin-bottom:22px; }
-.aud-panel ul { list-style:none; margin-bottom:28px; }
-.aud-panel li { position:relative; padding:12px 0 12px 26px; border-top:1px solid #ece6dc; font-size:15px; line-height:1.55; color:var(--ink); }
-.aud-panel li::before { content:''; position:absolute; left:0; top:21px; width:12px; height:2px; background:var(--sage); }
-.aud-panel .btn-primary { align-self:flex-start; margin-top:auto; }
-.row-label { font-family:'Playfair Display',serif; font-size:22px; color:var(--slate); margin:56px 0 0; padding-bottom:10px; border-bottom:1px solid #e2dbcf; }
-.row-label + .cards { margin-top:24px; }
-.both { margin-top:28px; background:#fff; padding:26px 32px; display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
-.both p { font-size:15px; color:var(--muted); line-height:1.7; max-width:760px; }
-.both strong { color:var(--slate); font-weight:600; }
-
-/* STORY */
-.story-img { position:relative; height:520px; }
-.story-img img { width:100%; height:100%; object-fit:cover; }
-
-/* LEARNING DESIGN */
-.ld-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
-.ld { background:#fff; padding:34px 30px; border-top:3px solid var(--sand); display:flex; flex-direction:column; }
-.ld h3 { font-family:'Playfair Display',serif; font-size:22px; color:var(--slate); margin-bottom:10px; }
-.ld p { font-size:15px; color:var(--muted); line-height:1.75; }
-.ld ul { list-style:none; margin-top:16px; }
-.ld li { font-size:14px; padding:9px 0; border-top:1px solid #ece6dc; }
-.ld li a { color:var(--slate); text-decoration:none; font-weight:500; }
-.ld li a:hover { color:var(--dusk); }
-.ld li span { display:block; font-size:13px; color:var(--muted); font-weight:300; }
-.sub-h { font-family:'Playfair Display',serif; font-size:26px; color:var(--slate); margin:72px 0 0; }
-.pillars-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:28px; }
-.pillars-4 h4 { font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); margin-bottom:8px; }
-.pillars-4 p { font-size:14px; color:var(--muted); line-height:1.7; }
-
-.dark-ghost { color:var(--slate); border-color:var(--slate); }
-.dark-ghost:hover { border-color:var(--dusk); color:var(--dusk); }
-
-/* AUDIT CTA */
-.audit-cta { display:grid; grid-template-columns:1.5fr 1fr; gap:56px; align-items:center; padding-top:90px; padding-bottom:90px; }
-.audit-btns { display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
-
-/* cards sit on the opposite ground of their section */
-.white .step, .white .card:not(.feature), .white .aud-panel, .white .both { background:var(--paper); }
-
-/* RESPONSIVE */
-@media (max-width:900px) {
-  nav, nav:not(.scrolled) .nav-links a:not(.nav-cta), nav:not(.scrolled) .nav-brand { text-shadow:0 1px 12px rgba(0,0,0,.55); }
-nav.scrolled { padding:14px 22px; }
-  .nav-links a:not(.nav-cta) { display:none; }
-  .hero-content { padding:0 24px 88px; }
-  .hero { padding-top:110px; }
-  .hero-sub { font-size:16px; margin-bottom:26px; }
-  .strip { padding:28px 24px; }
-  .divider { display:none; }
-  .inner { padding:80px 24px; }
-  .split, .case, .about { grid-template-columns:1fr; gap:44px; }
-  .split-img { height:380px; }
-  .steps, .cards, .exp-grid, .pillars, .creds, .row, .aud, .ld-grid, .pillars-4, .audit-cta { grid-template-columns:1fr; }
-  .story-img { height:360px; }
-  .about img { height:420px; }
-  .band { height:340px; }
-}
-
-/* FILM GRAIN */
-.grain::after { content:''; position:absolute; inset:-50%; z-index:1; pointer-events:none; opacity:.07; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation:grain 1.2s steps(4) infinite; }
-@keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} 100%{transform:translate(0,0)} }
-.band.grain::after { z-index:1; }
-
-/* HERO PRO-HUMAN LINE + SLIDER */
-.hero-pro { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(18px,2.2vw,22px); color:#F1E6D0; margin:-8px 0 16px; text-shadow:0 1px 14px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.5); }
-.winback { margin-top:30px; max-width:560px; padding:20px 22px 18px; border-radius:6px; background:rgba(16,24,20,.62); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--sky-on-dark); }
-.winback label { display:block; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F1E6D0; margin-bottom:10px; }
-.winback input[type=range] { width:100%; padding:0; border:0; background:none; accent-color:var(--sand); height:28px; cursor:pointer; }
-.winback-out { font-size:15px; line-height:1.6; margin-top:6px; }
-.winback-out strong { font-family:'Playfair Display',serif; font-size:26px; color:var(--sand); font-weight:700; }
-.winback-row { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-top:12px; }
-.winback-note { font-size:12px; color:rgba(216,237,229,.75); }
-.aud-switch { display:inline-flex; border:1px solid rgba(255,255,255,.3); border-radius:999px; overflow:hidden; margin-bottom:12px; }
-.aud-switch button { background:none; border:0; color:var(--sky-on-dark); font:500 12px/1 'Inter',sans-serif; letter-spacing:.06em; padding:8px 14px; cursor:pointer; }
-.aud-switch button[aria-pressed=true] { background:var(--sand); color:var(--slate); }
-
-/* PRO-HUMAN SECTION */
-.ph-cards { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:44px; }
-.ph-card { background:var(--paper); padding:34px 32px; border-top:3px solid var(--sage); }
-.ph-card h3 { font-family:'Playfair Display',serif; font-size:24px; color:var(--slate); margin-bottom:10px; }
-.ph-card p { font-size:15px; color:var(--muted); line-height:1.75; }
-.sides { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px; }
-.side { padding:28px 28px 22px; }
-.side.ai { background:#fff; border:1px solid #e2dbcf; }
-.side.human { background:var(--slate); color:var(--sky-on-dark); }
-.side h4 { font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:14px; color:var(--dusk); }
-.side.human h4 { color:var(--sand); }
-.side ul { list-style:none; display:flex; flex-wrap:wrap; gap:10px; }
-.chip { font:400 14px/1.3 'Inter',sans-serif; padding:9px 14px; border-radius:999px; border:1px solid #d9d1c3; background:var(--paper); color:var(--ink); cursor:pointer; transition:background .2s, border-color .2s; }
-.chip:hover, .chip:focus-visible, .chip[aria-expanded=true] { border-color:var(--sage); background:var(--sky-on-dark); outline:none; }
-.side.human li { font-size:14px; padding:9px 14px; border-radius:999px; border:1px solid rgba(216,237,229,.3); }
-.side-note { min-height:48px; margin-top:16px; font-size:14px; line-height:1.6; color:var(--muted); }
-.side-note strong { color:var(--slate); }
-.align-note { margin-top:26px; font-size:13px; color:var(--muted); }
-.align-note a { color:var(--dusk); }
-
-/* HUMAN INTELLIGENCE FLOW */
-.hi-flow { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin-top:28px; counter-reset:hi; }
-.hi-step { position:relative; padding:18px 16px 16px; background:var(--paper); border-top:3px solid var(--sand); }
-.hi-step + .hi-step { border-left:1px solid #e2dbcf; }
-.hi-step b { display:block; font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); margin-bottom:6px; }
-.hi-step span { font-size:14px; color:var(--ink); line-height:1.45; }
-.hi-credit { font-size:13px; color:var(--muted); margin-top:12px; font-style:italic; }
-
-/* PROMISES */
-.promises { list-style:none; counter-reset:pr; display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:44px; }
-.promises li { counter-increment:pr; background:rgba(255,255,255,.06); border:1px solid rgba(216,237,229,.18); padding:26px 22px; }
-.promises li::before { content:'0' counter(pr); display:block; font-family:'Playfair Display',serif; font-size:30px; color:var(--sand); margin-bottom:12px; }
-.promises strong { display:block; font-family:'Playfair Display',serif; font-size:19px; color:#fff; font-weight:700; margin-bottom:8px; line-height:1.25; }
-.promises span { font-size:14px; color:var(--sky-on-dark); line-height:1.6; }
-
-/* BREATHE */
-.breathe-btn { position:fixed; right:22px; bottom:22px; z-index:150; background:var(--paper); color:var(--slate); border:1px solid var(--sand); border-radius:999px; padding:11px 18px; font:600 12px/1 'Inter',sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.18); }
-.breathe-btn:hover { background:#fff; }
-.talk-pill { display:none; }
-.breathe { position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; flex-direction:column; background:linear-gradient(rgba(20,30,25,.55),rgba(20,30,25,.75)), url('images/film-river-rafts.jpg') center/cover; color:#fff; text-align:center; padding:24px; }
-.breathe.open { display:flex; }
-.breathe-circle { width:220px; height:220px; border-radius:50%; border:2px solid rgba(241,230,208,.9); background:rgba(201,184,154,.18); transform:scale(.55); transition:transform 4s ease-in-out; }
-.breathe-circle.in { transform:scale(1); transition-duration:4s; }
-.breathe-circle.out { transform:scale(.55); transition-duration:6s; }
-.breathe-word { font-family:'Playfair Display',serif; font-size:34px; margin-top:34px; min-height:44px; }
-.breathe-count { font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--sky-on-dark); margin-top:10px; }
-.breathe-close { position:absolute; top:22px; right:22px; background:none; border:1px solid rgba(255,255,255,.5); color:#fff; padding:10px 16px; font:500 12px/1 'Inter',sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
-
-/* PARALLAX */
-.band img { will-change:transform; }
-
-@media (max-width:900px) {
-  .ph-cards, .sides, .promises { grid-template-columns:1fr; }
-  .hi-flow { grid-template-columns:1fr; }
-  .hi-step + .hi-step { border-left:0; border-top:1px solid #e2dbcf; }
-  .breathe-btn { right:auto; left:16px; bottom:16px; }
-  .talk-pill { display:block; position:fixed; right:16px; bottom:16px; z-index:150; background:var(--sand); color:var(--slate); text-decoration:none; border-radius:999px; padding:12px 18px; font:600 12px/1 'Inter',sans-serif; letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 24px rgba(0,0,0,.2); }
-  .winback { padding:16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior:auto; }
-  .grain::after { animation:none; }
-  .hero-bg, .hero-bg.loaded { transition:none; transform:none; }
-  .breathe-circle, .breathe-circle.in, .breathe-circle.out { transition:none; transform:scale(.8); }
-}
+/* breathe */
+.breathe-btn{position:fixed;right:22px;bottom:22px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-size:14px;color:var(--forest);cursor:pointer;box-shadow:0 10px 30px -16px rgba(0,0,0,.4)}
+.breathe{position:fixed;inset:0;z-index:100;background:rgba(29,42,35,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff}
+.breathe.on{display:flex}
+.breathe-circle{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--sand),rgba(214,188,142,.2));transform:scale(.6);transition:transform 4s ease-in-out}
+.breathe-word{font:400 38px var(--serif)}
+.breathe-count{font-size:15px;opacity:.75}
+.breathe-close{position:absolute;top:24px;right:24px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 18px;border-radius:2px;cursor:pointer}
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <a class="nav-brand" href="#top">Be Outside</a>
-  <div class="nav-links">
-    <a href="#services">Services</a>
-    <a href="/experiences/">Experiences</a>
-    <a href="/time-audit/">Time Audit</a>
-    <a href="/portfolio/">Portfolio</a>
-    <a href="#about">About Stu</a>
-    <a class="nav-cta" href="#contact">Let's Talk</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero grain" id="top">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <p class="eyebrow-light">Be Outside · Learning Design, Technology &amp; AI Consulting</p>
-    <h1 class="hero-title">Don't wait for<br>summer <em>vacation.</em></h1>
-    <p class="hero-pro">Pro-human AI for schools, districts &amp; businesses. Build the tool. Keep the human.</p>
-    <p class="hero-sub">It's okay to work smarter, not harder. Tech people know how to use AI, but it takes a teacher to show you how to make it your own. I'll teach you and your team to build your own AI tools, so the hours you win back go to fresh air, your people, and you. This week, not someday.</p>
-    <div class="btns">
-      <a class="btn-primary" href="#services">Work With Me</a>
-      <a class="btn-ghost" href="/experiences/">Outdoor Experiences</a>
-    </div>
-    <div class="winback" aria-live="polite">
-      <div class="aud-switch" role="group" aria-label="I work in">
-        <button type="button" data-aud="school" aria-pressed="true">I work in a school</button>
-        <button type="button" data-aud="business" aria-pressed="false">I run a business or team</button>
-      </div>
-      <label for="hoursRange">Hours a week on repetitive work: <span id="hoursVal">10</span></label>
-      <input type="range" id="hoursRange" min="2" max="30" step="1" value="10">
-      <p class="winback-out">You could win back about <strong id="backVal">3.5</strong> hours a week. <span id="backHuman"></span></p>
-      <div class="winback-row">
-        <span class="winback-note">An estimate. Your Time Audit shows your real numbers.</span>
-        <a class="btn-primary" id="auditLink" href="/time-audit/">Find my hours</a>
-      </div>
-    </div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Be Outside</b><small>Don't wait for summer vacation</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#journey">The journey</a>
+      <a href="#services">How we work</a>
+      <a href="#about">About Stu</a>
+      <a class="btn" href="/field-walk/">Explore together <span class="arr">↗</span></a>
+    </nav>
   </div>
 </header>
 
-<div class="strip">
-  <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Years in the classroom</span></div>
-  <div class="divider"></div>
-  <div class="stat"><span class="stat-num">1 day</span><span class="stat-label">To build your first tool</span></div>
-  <div class="divider"></div>
-  <div class="stat"><span class="stat-num">0</span><span class="stat-label">Lines of code required</span></div>
-  <div class="divider"></div>
-  <div class="stat"><span class="stat-num">Wellness</span><span class="stat-label">At the center of the work</span></div>
-</div>
-
-<!-- PROBLEM -->
-<section>
-  <div class="inner split">
+<main>
+<section class="hero">
+  <div class="wrap">
     <div>
-      <p class="eyebrow">The problem</p>
-      <h2 class="title">Teachers wait for summer. Business owners wait for vacation.</h2>
-      <p class="body">In schools, prep time disappears into grading, reports and paperwork, and self-care gets pushed to June. In business, the inbox, the reports and the follow-ups never stop, and rest waits for the next vacation.</p>
-      <p class="body">Either way, there's never a break or a breath during the week. People are told to work harder, when what they need is to work smarter.</p>
-      <p class="quote">Working smarter isn't cutting corners. It's making room to breathe.</p>
+      <p class="eyebrow">A working session for your team</p>
+      <h1>What could you do with a little more <em>breathing room?</em></h1>
+      <p class="lead">Let's find the work that keeps pulling you back to your desk, make a tool built for the way you work, and make space for what matters most.</p>
+      <div class="btns">
+        <a class="btn" href="/field-walk/">Start the conversation <span class="arr">↗</span></a>
+        <a class="btn line" href="#about">Meet your guide</a>
+      </div>
     </div>
-    <div class="split-img"><img src="images/film-iris.jpg" alt="A soft purple iris in bloom, shot on film"></div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 655 680" preserveAspectRatio="xMidYMid slice">
+        <circle class="sun" cx="452" cy="210" r="74" fill="#EED6A2"/>
+        <path d="M0 330 L65 285 L120 345 L192 205 L262 330 L300 300 L330 380 V680 H0Z" fill="#8E9C8A"/>
+        <path d="M250 400 L330 280 L400 362 L440 320 L520 232 L598 330 L655 270 V680 H250Z" fill="#7E9180"/>
+        <path d="M0 460 L70 410 L150 470 L230 380 L330 470 L400 430 L470 480 L560 400 L655 440 V680 H0Z" fill="#687E6A"/>
+        <path d="M0 560 L120 470 L210 520 L300 470 L420 560 L520 500 L655 560 V680 H0Z" fill="#53664F"/>
+        <path d="M0 620 L160 560 L280 600 L400 560 L540 610 L655 590 V680 H0Z" fill="#45573F"/>
+        <path d="M262 680 C270 600 300 520 380 450 C430 405 470 360 486 330" fill="none" stroke="#EFE5CC" stroke-width="2" opacity=".85"/>
+      </svg>
+      <p class="tag">A different kind of workday</p>
+      <div class="scene-card"><p class="eyebrow">Be Outside · Working session</p><p class="serif">Turn the workday into breathing room.</p></div>
+    </div>
   </div>
 </section>
 
-<!-- WHO I WORK WITH -->
-<section class="white" id="who">
-  <div class="inner">
-    <p class="eyebrow">Who I work with</p>
-    <h2 class="title">Schools and businesses, side by side</h2>
-    <p class="body">Different work, same problem: too many hours spent on tasks a well-built tool could handle. Here are the kinds of tools your team could build.</p>
-    <div class="aud">
-      <div class="aud-panel">
-        <p class="card-tag">For schools &amp; districts</p>
+<section class="dark values" aria-label="What we stand for">
+  <div class="wrap">
+    <span><b>15+ years</b><i>teaching and learning design</i></span>
+    <span><b>Built together</b><i>for your real work</i></span>
+    <span><b>People first</b><i>technology second</i></span>
+    <span><b>Room to breathe</b><i>by design</i></span>
+  </div>
+</section>
+
+<section class="sec topo" id="journey">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The journey</p>
+      <h2>Start with your world. Build from there.</h2>
+      <p class="lead">Most consultants build something and leave. We build it with your people, so the skill stays when I go.</p>
+    </div>
+    <div class="journey">
+      <div><p class="n">01</p><h3>Notice the friction</h3><p>We map the repetitive tasks and find the part worth solving first.</p></div>
+      <div><p class="n">02</p><h3>Make a tool together</h3><p>Your team practices with a real workflow and learns how to shape the next tool.</p></div>
+      <div><p class="n">03</p><h3>Use the time well</h3><p>Plan how the time you make will go back to your students, team, and yourself.</p></div>
+    </div>
+    <div class="jlinks">
+      <p>Two free ways to start, no technical background needed.</p>
+      <a class="tlink" href="/time-audit/">Take the Time Audit →</a>
+      <a class="tlink" href="/field-walk/">Map one task together →</a>
+    </div>
+  </div>
+</section>
+
+<section class="proof-wrap">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow sand">Made in a real classroom</p>
+      <h2>Start with a real need. Leave with something real.</h2>
+      <p>This approach started with Stu's sixth graders. They needed specific writing feedback while they were still ready to revise, so he designed a feedback tool for them, and AI wrote the code. Students got a clear next step right when they needed it, and went back and revised for real.</p>
+      <p>The same build-with-your-people approach can start in a classroom, a district office, or a small business.</p>
+    </div>
+    <div class="mock" id="mock" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <p class="eyebrow">Student writing feedback · Revision guide</p>
+      <p class="serif">Your next draft can go further.</p>
+      <div class="two">
+        <div><b>What's working</b>Your opening gives the reader a clear place and moment.</div>
+        <div><b>Try this next</b>Add one detail that helps us picture the scene.</div>
+      </div>
+      <div class="meter">Draft 2<span><i></i></span>Draft 3</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Who it's for</p>
+      <h2>Different work. <em>Same problem.</em></h2>
+      <p class="lead">Too many hours go to tasks a well-built tool could start for you. Here's what teams often build first.</p>
+    </div>
+    <div class="who">
+      <article>
+        <p class="eyebrow">Schools &amp; districts</p>
         <h3>Give teachers their prep time back</h3>
-        <p class="aud-lead">For school leaders, reading facilitators, coaches and teachers.</p>
         <ul>
-          <li>Build reading intervention groups from screener data in minutes</li>
-          <li>Give students instant writing feedback, like the tool I built for my 6th graders</li>
-          <li>Draft parent newsletters and family emails</li>
-          <li>Check courses and units against state standards</li>
+          <li>Reading intervention groups from screener data</li>
+          <li>Specific writing feedback while students can still revise</li>
+          <li>Parent newsletters and family emails</li>
+          <li>Courses and units checked against the Utah Core</li>
         </ul>
-        <p class="aud-lead" style="margin:-8px 0 22px;font-size:14px">Built on the same human-centered approach as the Utah State Board of Education's AI guidance.</p>
-        <a class="btn-primary btn-dark" href="#contact">Bring this to my school</a>
-      </div>
-      <div class="aud-panel">
-        <p class="card-tag">For businesses &amp; teams</p>
+        <p class="note">Built around the same human-centered approach as the Utah State Board of Education's AI guidance.</p>
+      </article>
+      <article>
+        <p class="eyebrow">Businesses &amp; teams</p>
         <h3>Give your team its week back</h3>
-        <p class="aud-lead">For owners, managers and small teams who never catch a breath.</p>
         <ul>
-          <li>Draft client follow-ups, quotes and proposals</li>
-          <li>Turn messy notes and spreadsheets into weekly reports</li>
-          <li>Build onboarding guides and how-tos for new staff</li>
-          <li>Summarize sales, scheduling or inventory data</li>
+          <li>Client follow-ups, quotes and proposals</li>
+          <li>Messy notes and spreadsheets turned into weekly reports</li>
+          <li>Onboarding guides and how-tos for new staff</li>
+          <li>Sales, scheduling or inventory summaries</li>
         </ul>
-        <a class="btn-primary btn-dark" href="#contact">Bring this to my team</a>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="inner">
-    <p class="eyebrow">How it works</p>
-    <h2 class="title">Find the time. Build the tool. Take the time back.</h2>
-    <p class="body">Most consultants build something and leave. I teach your people to build it themselves, so the skill stays when I go.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <h3>Find the time</h3>
-        <p>We start with a time audit: where do your people's hours actually go? We pick the tasks that drain the most energy and give back the least.</p>
-        <p style="margin-top:14px"><a href="/time-audit/" style="color:var(--dusk);font-weight:500;text-decoration:none">Try the free Time Audit →</a></p>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <h3>Build your own tools</h3>
-        <p>Your team designs AI tools for your school's or business's real needs, from feedback tools to reports to workflows. No coding required. Taught the way a good teacher teaches.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <h3>Take the time back</h3>
-        <p>Prep time or a lunch break goes to a walk outside, a real conversation or a few quiet minutes to breathe. We practice it during the workshop with Nature Walk breaks, and we measure the hours won back, so you can see the difference.</p>
-      </div>
+<section class="sec band" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How we work</p>
+      <h2>Ways to work together</h2>
+      <p class="lead">Start with one session or build a year of change. Every option ends with your people owning the tools, and every workshop builds in breathing room: a short breathing practice, a chair-friendly stretch, or a walk outside.</p>
     </div>
+    <div class="svc">
+      <article><p class="eyebrow">Flagship · Schools</p><h3>Build-Your-Own-Tool Workshop</h3><p>In one day, your team builds an AI tool for a real school need and learns to build the next one on their own.</p><p class="foot">Half-day or full-day</p></article>
+      <article><p class="eyebrow">Ongoing · Schools</p><h3>Leader &amp; Facilitator Cohorts</h3><p>Reading facilitators, coaches or school leaders meet over a semester and leave with working tools for the teachers they serve.</p><p class="foot">Monthly sessions + coaching</p></article>
+      <article><p class="eyebrow">Full year · Districts</p><h3>District Partnerships</h3><p>Workshops, cohort coaching and leadership sessions across a school year, ending with a showcase of what your people built.</p><p class="foot">Customized to your district</p></article>
+      <article><p class="eyebrow">Flagship · Businesses</p><h3>Team Workshop</h3><p>Your team builds a tool for the work that eats your week, so the hours go back to customers, your people and you.</p><p class="foot">Half-day or full-day</p></article>
+      <article><p class="eyebrow">Built with you</p><h3>Custom Tools &amp; Workflows</h3><p>Tools, reports and workflow apps designed around how your team really works, then handed over with training.</p><p class="foot">Schools and businesses</p></article>
+      <article><p class="eyebrow">Get outside</p><h3>Retreats &amp; Keynotes</h3><p>A workshop paired with a guided nature walk in Cache Valley, or the talk <em>Don't Wait for Summer Vacation</em> for your conference.</p><p class="foot">Half-day, full-day or keynote</p></article>
+    </div>
+    <div class="layers" aria-label="Five human layers in every workshop">
+      <span><b>Somatic</b>settle in</span><span><b>Cognitive</b>build the tool</span><span><b>Social</b>share it</span><span><b>Emotional</b>notice the change</span><span><b>Universal</b>decide what the time is for</span>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:14px">Inspired by Breathe for Change's Human Intelligence framework, where Stu earned his yoga and SEL facilitator certification.</p>
   </div>
 </section>
 
-<!-- PRO-HUMAN AI -->
-<section class="white" id="pro-human">
-  <div class="inner">
-    <p class="eyebrow">Pro-human AI</p>
-    <h2 class="title">AI for the work.<br>Human intelligence for the rest.</h2>
-    <p class="body">Utah calls it pro-human AI: technology that's human-guided and human-enhancing. That's how Be Outside has always taught it.</p>
-    <div class="ph-cards">
-      <div class="ph-card"><h3>Human-guided</h3><p>You build tools you understand, test and control. No black boxes, and you make every decision.</p></div>
-      <div class="ph-card"><h3>Human-enhancing</h3><p>The time you win back goes to people, fresh air and your own wellbeing, not just more output.</p></div>
+<section class="sec dark topo" id="promises">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow sand">Pro-human by design</p>
+      <h2>AI for the work. People for the rest.</h2>
     </div>
-    <div class="sides">
-      <div class="side ai">
-        <h4>AI's side: it drafts</h4>
-        <ul>
-          <li><button class="chip" type="button" data-note="AI drafts the email. <strong>You</strong> read it, fix the tone and hit send.">Emails</button></li>
-          <li><button class="chip" type="button" data-note="AI sorts the data into a first draft. <strong>You</strong> check it against what you know about your people.">Reports</button></li>
-          <li><button class="chip" type="button" data-note="AI suggests a schedule. <strong>You</strong> decide what fits your team and your week.">Schedules</button></li>
-          <li><button class="chip" type="button" data-note="AI sketches an outline. <strong>You</strong> shape it for the students in front of you.">Lesson outlines</button></li>
-          <li><button class="chip" type="button" data-note="AI fills in the template. <strong>You</strong> set the price and own the promise.">Quotes</button></li>
-          <li><button class="chip" type="button" data-note="AI groups the scores. <strong>You</strong> make the call about each kid.">Reading groups</button></li>
-        </ul>
-        <p class="side-note" id="sideNote">Tap a task to see who stays in charge.</p>
-      </div>
-      <div class="side human">
-        <h4>Your side: the human work</h4>
-        <ul>
-          <li>Coaching a student</li><li>A real conversation with a customer</li><li>Lunch with your team</li><li>A walk outside</li><li>Dinner at home</li><li>Five quiet minutes to breathe</li>
-        </ul>
-      </div>
-    </div>
-    <p class="align-note">Aligned with the values of <a href="https://prohumanai.utah.gov/" target="_blank" rel="noopener">Utah's Pro-Human AI Initiative</a>.</p>
-  </div>
-</section>
-
-<!-- TIME AUDIT CTA -->
-<section class="dark" id="audit">
-  <div class="inner audit-cta">
-    <div>
-      <p class="eyebrow">Start here · Free · 10–15 minutes</p>
-      <h2 class="title">Where does your week go?</h2>
-      <p class="body">List the tasks that eat your week, and the Time Audit shows how many hours AI could win back. Send me your answers, and we'll pick which tools to build first, together. It works for teachers, school leaders and business teams.</p>
-    </div>
-    <div class="audit-btns">
-      <a class="btn-primary" href="/time-audit/">Take the Time Audit</a>
-      <a class="btn-ghost" href="#contact">Talk about my results</a>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="white" id="services">
-  <div class="inner">
-    <p class="eyebrow">Services</p>
-    <h2 class="title">Ways to work together</h2>
-    <p class="body">Start with a single workshop or build a year of change. Every option ends with your people owning the tools, and every workshop includes Nature Walk breaks: breathing, a short chair-friendly yoga flow, and a walk outside, or a filmed trail walk when the weather won't cooperate.</p>
-
-    <p class="body" style="margin-top:16px">Every workshop moves through five human layers, so people leave calmer as well as faster:</p>
-    <div class="hi-flow">
-      <div class="hi-step"><b>Somatic</b><span>Settle the body with breath or a Nature Walk</span></div>
-      <div class="hi-step"><b>Cognitive</b><span>Build the AI tool</span></div>
-      <div class="hi-step"><b>Social</b><span>Share it with a partner</span></div>
-      <div class="hi-step"><b>Emotional</b><span>Notice how the time back feels</span></div>
-      <div class="hi-step"><b>Universal</b><span>Decide what those hours are for</span></div>
-    </div>
-    <p class="hi-credit">Inspired by Breathe for Change's Human Intelligence framework, where Stu earned his yoga and SEL facilitator certification.</p>
-
-    <h3 class="row-label">For schools &amp; districts</h3>
-    <div class="cards">
-      <div class="card feature">
-        <p class="card-tag">Flagship</p>
-        <h3>Build-Your-Own-Tool Workshop</h3>
-        <p>In one day, your team will build an AI tool designed for your school's real needs and learn to build the next one on their own, so prep time goes to fresh air and people instead of a stack of papers.</p>
-        <p class="card-foot">Half-day or full-day · Nature Walks included</p>
-      </div>
-      <div class="card">
-        <p class="card-tag">Ongoing</p>
-        <h3>Leader &amp; Facilitator Cohorts</h3>
-        <p>Reading facilitators, instructional coaches or school leaders meet over a semester. Each person leaves with working tools that support the teachers they serve.</p>
-        <p class="card-foot">Monthly sessions + coaching</p>
-      </div>
-      <div class="card">
-        <p class="card-tag">Full year</p>
-        <h3>District Partnerships</h3>
-        <p>Workshops, cohort coaching and leadership sessions across a full school year, ending with a showcase of the tools your people built and the time they won back.</p>
-        <p class="card-foot">Customized to your district</p>
-      </div>
-    </div>
-
-    <h3 class="row-label">For businesses &amp; teams</h3>
-    <div class="cards">
-      <div class="card feature">
-        <p class="card-tag">Flagship</p>
-        <h3>Build-Your-Own-Tool Team Workshop</h3>
-        <p>In one day, your team will build an AI tool for the work that eats your week and learn to build the next one on their own, so the hours you win back go to your customers, your people and you.</p>
-        <p class="card-foot">Half-day or full-day · Nature Walks included</p>
-      </div>
-      <div class="card">
-        <p class="card-tag">Built with you</p>
-        <h3>Custom Tools &amp; Workflows</h3>
-        <p>Need it built for you? I design and build tools, reports and workflow apps around how your team really works, then teach your people to run and adapt them.</p>
-        <p class="card-foot">Built with you, not just for you</p>
-      </div>
-      <div class="card">
-        <p class="card-tag">Get outside</p>
-        <h3>Team Retreats</h3>
-        <p>An AI workshop paired with a guided nature walk in Cache Valley. Your team builds tools in the morning and practices using the time they save in the afternoon.</p>
-        <p class="card-foot">Half-day or full-day</p>
-      </div>
-    </div>
-
-    <div class="both">
-      <p><strong>For both: Keynotes &amp; conference sessions.</strong> <em>Don't Wait for Summer Vacation</em>: a practical, hands-on talk on working smarter with AI and spending what you save on wellbeing. Custom tool builds are available for schools too.</p>
-      <a class="btn-primary btn-dark" href="#contact">Book a talk</a>
-    </div>
-  </div>
-</section>
-
-<!-- CASE STUDY -->
-<section class="dark">
-  <div class="inner case">
-    <img class="case-img" src="images/writing-tool-dashboard.jpg" alt="A student writing-feedback tool showing a score and feedback categories">
-    <div>
-      <p class="eyebrow">Proof it works</p>
-      <h2 class="title">A writing tool students actually used</h2>
-      <p class="body">A writing-revision tool I designed for my 6th graders. Students paste in their writing and get instant scores and feedback, then revise and climb. I designed it as a teacher, and AI wrote the code.</p>
-      <p class="body">My students thought their first drafts were finished. Once they got specific feedback, they saw how much more their writing needed, and they went back and revised for real. To keep the feedback fair, I scored student writing line by line and tuned the tool until its scores matched trained state scorers.</p>
-      <ul class="checks">
-        <li>Built by a teacher with no coding background</li>
-        <li>Designed around real classroom needs, not a vendor's feature list</li>
-        <li>Students get feedback the moment they check their writing, not days later</li>
-        <li>The same process your reading facilitators and leaders can learn in a day</li>
-      </ul>
-      <p class="body" style="margin-top:22px">I've also built an AI workflow that checks every Canvas course against the Utah Core to find gaps, and a colleague now uses it too.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PROMISES -->
-<section class="dark" id="promises" style="background:var(--ink)">
-  <div class="inner">
-    <p class="eyebrow">How I work</p>
-    <h2 class="title">Be Outside's pro-human promises</h2>
-    <ol class="promises">
-      <li><strong>You stay in charge.</strong><span>AI drafts; people decide.</span></li>
-      <li><strong>You learn to build it.</strong><span>I teach; you keep the skill after I leave.</span></li>
-      <li><strong>Your data stays safe.</strong><span>We start with sample data and follow your privacy rules, including student data privacy for schools.</span></li>
-      <li><strong>Time back means time back.</strong><span>We measure the hours, then protect them for people, not more tasks.</span></li>
-      <li><strong>Every workshop breathes.</strong><span>A Nature Walk, breathing or a short yoga break is built in.</span></li>
+    <ol class="prom">
+      <li><b>You stay in charge.</b><span>AI drafts. People decide.</span></li>
+      <li><b>You learn to build it.</b><span>The skill stays after the session ends.</span></li>
+      <li><b>Your data stays safe.</b><span>We start with sample data and follow your privacy rules.</span></li>
+      <li><b>Time back means time back.</b><span>We measure the hours, then protect them for people.</span></li>
+      <li><b>Every session breathes.</b><span>Breathing room is part of the plan, not an afterthought.</span></li>
     </ol>
+    <p class="prom-note">Aligned with the values of <a href="https://prohumanai.utah.gov/" target="_blank" rel="noopener">Utah's Pro-Human AI Initiative</a>.</p>
   </div>
 </section>
 
-<div class="band grain">
-  <img src="images/film-hawthorn-sky.jpg" alt="White hawthorn blossoms against a deep blue sky, shot on film">
-  <p>AI takes the grading pile.<br>You take the walk.</p>
-</div>
-
-<!-- STORY -->
-<section id="story">
-  <div class="inner split">
-    <div class="story-img"><img src="images/film-rabbitbrush.jpg" alt="Rabbitbrush blooming in soft light, shot on film"></div>
-    <div>
-      <p class="eyebrow">Why "Be Outside"</p>
-      <h2 class="title">Born on a hillside. Built for every classroom.</h2>
-      <p class="body">During COVID, I hiked to the mouth of Birch Canyon near my house, broadcast it live on Zoom, and taught an outdoor poetry lesson in real time. Students stepped outside wherever they were, into backyards, onto apartment steps and driveways, wrote their own poems, and came back to share.</p>
-      <p class="body">It worked, and it stuck. Be Outside has always been about getting people out from behind the desk. Today that means two things: outdoor learning that brings real places into any classroom, and AI tools that give educators and business leaders the time to get outside themselves.</p>
-      <p class="body">After 16 years in the classroom, I know what AI can do for a teacher's week. It has saved me more time than any other tool I've used, and teachers badly need that time back. That's why Be Outside is built around it: less time on paperwork, more time with your people, and more time outside.</p>
-      <p class="body">The same filmed walks now open and close my workshops as Nature Walks: a few calm minutes "outside" for teachers and business teams, even on a snowy Tuesday.</p>
-      <p class="quote">The outdoors is for everyone, including teachers who feel stuck inside.</p>
-      <div class="btns" style="margin-top:34px">
-        <a class="btn-primary btn-dark" href="/experiences/">Explore the experiences</a>
-        <a class="btn-ghost dark-ghost" href="/trail-walk/#watch">Take a Nature Walk now</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY A TEACHER -->
-<section class="white">
-  <div class="inner">
-    <p class="eyebrow">Why a teacher</p>
-    <h2 class="title">Tech people know how to use the tools.<br>Teachers know how to teach them.</h2>
-    <div class="pillars">
-      <div class="pillar">
-        <h4>Taught, not demoed</h4>
-        <p>I've mentored more than 30 student teachers, so teaching adults is nothing new. Adults learn the way students do: by doing, with support. Every session is built like a good lesson, with modeling, practice and a real product at the end.</p>
-      </div>
-      <div class="pillar">
-        <h4>Built for your needs</h4>
-        <p>Every school, district and business is different. Your people design tools for their own problems, not a one-size-fits-all product.</p>
-      </div>
-      <div class="pillar">
-        <h4>Wellness at the center</h4>
-        <p>Every workshop ends with a Nature Walk: the first hour you won back. Saving time is only the start. As a Breathe for Change certified educator, I help teams spend that time on themselves and each other.</p>
-      </div>
-      <div class="pillar">
-        <h4>Your data stays safe</h4>
-        <p>Teams build in the AI platforms their school, district or company has already approved, and we follow a firm rule: no student or customer names or identifying information in prompts.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LEARNING DESIGN -->
-<section id="learning">
-  <div class="inner">
-    <p class="eyebrow">Learning design</p>
-    <h2 class="title">Lessons, tools and experiences rooted in place</h2>
-    <p class="body">Before the AI work, there was the learning design, and it's still at the heart of everything I do.</p>
-    <div class="ld-grid">
-      <a class="ld" href="/experiences/" style="text-decoration:none">
-        <p class="card-tag">Outdoor experiences</p>
-        <h3>A real place, in any classroom</h3>
-        <p>Filmed trail and river experiences with teacher guides and student materials. Trail Walk is free and ready now.</p>
-        <p class="card-foot">Explore the experiences →</p>
-      </a>
-      <div class="ld">
-        <p class="card-tag">Curriculum &amp; lesson design</p>
-        <h3>Built with the people it's for</h3>
-        <p>As the teacher for the CLASP collaborative, I turn community ideas into lessons students take part in, revising until knowledge holders approve.</p>
-        <ul>
-          <li><a href="https://centeringculture.org/pemmicanexperience">The Pemmican Experience →</a><span>NSF-funded curriculum</span></li>
-          <li><a href="https://centeringculture.org/bearsears">Bears Ears unit →</a><span>Perspective taking through civic participation</span></li>
-        </ul>
-      </div>
-      <div class="ld">
-        <p class="card-tag">Apps &amp; tools</p>
-        <h3>Designed by a classroom teacher</h3>
-        <p>Field tools, writing feedback and mini-courses that work where students actually are.</p>
-        <ul>
-          <li><strong style="color:var(--slate);font-weight:500">Student writing-feedback tool</strong><span>Writing revision and feedback, built from scratch</span></li>
-          <li><a href="https://storymaps.arcgis.com/stories/20bd555dbfb64ba6b74fb9012dd1e643">San Juan River Geo-Inquiry →</a><span>Story map mini-course used by about 500 students</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="btns" style="margin-top:44px">
-      <a class="btn-primary btn-dark" href="/experiences/">Outdoor experiences</a>
-      <a class="btn-ghost dark-ghost" href="/portfolio/">Full portfolio</a>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="white" id="about">
-  <div class="inner about">
+<section class="sec" id="about">
+  <div class="wrap about">
     <img src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail">
     <div>
-      <p class="eyebrow">About Stu</p>
-      <h2 class="title">Hi, I'm Stu Baggaley.</h2>
-      <p class="about-role">Learning Design, Technology &amp; AI Consultant<span>for schools, districts &amp; businesses</span></p>
-      <p class="body">I've spent more than 15 years teaching 2nd, 4th and 6th grade. At Edith Bowen Laboratory School, I mentored more than 30 student teachers and served as a school leader in educational technology. I've built my own classroom tools with AI and taken hundreds of students down the San Juan River.</p>
-      <p class="body">I'm a Breathe for Change certified yoga and SEL facilitator, so my AI workshops teach human intelligence alongside artificial intelligence.</p>
-      <p class="body">Along the way I learned that the best tools don't come from vendors. They come from the people who know the work. Now I teach educators and businesses to build their own, and to spend the time they save on what matters.</p>
+      <p class="eyebrow">Your guide</p>
+      <h2>Hi, I'm Stu Baggaley.</h2>
+      <p class="role">Learning Design, Technology &amp; AI Consultant for schools, districts &amp; businesses</p>
+      <p class="body">I've spent more than 15 years teaching 2nd, 4th and 6th grade. I mentored more than 30 student teachers, served as a school leader in educational technology, built my own classroom tools with AI, and took hundreds of students down the San Juan River.</p>
+      <p class="body">I'm a Breathe for Change certified yoga and SEL facilitator, so my sessions teach human intelligence alongside artificial intelligence. The best tools don't come from vendors. They come from the people who know the work.</p>
       <div class="creds">
-        <div class="cred"><strong>M.Ed. Learning &amp; Technology</strong>Western Governors University · Ed Tech Endorsement</div>
-        <div class="cred"><strong>B.A. Elementary Education</strong>Utah State University</div>
-        <div class="cred"><strong>Breathe for Change</strong>Certified yoga &amp; SEL facilitator</div>
-        <div class="cred"><strong>CLASP Teacher-Designer</strong>The Pemmican Experience, an NSF-funded curriculum</div>
+        <div><b>M.Ed. Learning &amp; Technology</b>Western Governors University · Ed Tech Endorsement</div>
+        <div><b>B.A. Elementary Education</b>Utah State University</div>
+        <div><b>Breathe for Change</b>Certified yoga &amp; SEL facilitator</div>
+        <div><b>CLASP teacher-designer</b>The Pemmican Experience, an NSF-funded curriculum</div>
       </div>
+      <p class="work">More work: <a href="https://centeringculture.org/pemmicanexperience">The Pemmican Experience</a> · <a href="https://storymaps.arcgis.com/stories/20bd555dbfb64ba6b74fb9012dd1e643">San Juan River Geo-Inquiry</a> · <a href="/experiences/">Outdoor experiences</a> · <a href="/portfolio/">Portfolio</a></p>
     </div>
   </div>
 </section>
 
-<div class="band grain">
-  <img src="images/film-petunias-pansies.jpg" alt="Purple petunias and yellow pansies in bloom, shot on film">
-  <p>Don't wait for summer vacation.</p>
-</div>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="inner">
-    <p class="eyebrow">Let's talk</p>
-    <h2 class="title">Ready to get your time back?</h2>
-    <p class="body">Tell me a little about your school, district, business or team. I'll reply personally, usually within a couple of days.</p>
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
-      <input type="hidden" name="form-name" value="contact">
-      <p style="display:none"><label>Leave this empty: <input name="bot-field"></label></p>
-      <div class="row">
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="text" name="organization" placeholder="School, district or business">
-      </div>
-      <input type="email" name="email" placeholder="Email address" required>
-      <select name="interest" required>
-        <option value="" disabled selected>I'm interested in...</option>
-        <option>Talking through my Time Audit results</option>
-        <option>School workshop</option>
-        <option>Leader or facilitator cohort</option>
-        <option>District partnership</option>
-        <option>Business team workshop</option>
-        <option>Custom tool or workflow</option>
-        <option>Team retreat</option>
-        <option>Keynote or conference session</option>
-        <option>Outdoor learning experience</option>
-        <option>Curriculum or lesson design</option>
-        <option>Not sure yet</option>
-      </select>
-      <textarea name="message" rows="4" placeholder="What's taking up too much of your team's time? (optional)"></textarea>
-      <button class="btn-primary" type="submit">Send →</button>
-      <p class="form-note">A personal reply. No spam, ever.</p>
-    </form>
-    <p class="thanks" id="thanks">Thanks! I'll be in touch soon.</p>
+<section class="sec tight band cta-band topo">
+  <div class="wrap">
+    <div>
+      <h2>Want to see what your team could make?</h2>
+      <p>Bring a challenge. We'll leave room for possibilities.</p>
+    </div>
+    <a class="btn" href="/field-walk/">Let's map it together <span class="arr">↗</span></a>
   </div>
 </section>
 
-<footer><nav class="foot-links"><a href="/time-audit/">Time Audit</a><a href="/experiences/">Experiences</a><a href="/trail-walk/">Trail Walk</a><a href="/portfolio/">Portfolio</a><a href="#contact">Contact</a></nav><strong>Be Outside</strong> Stu Baggaley, Learning Design, Technology &amp; AI Consultant · beoutside.life · © 2026 Be Outside LLC · Utah</footer>
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div class="sec-head" style="margin:0">
+      <p class="eyebrow">Let's talk</p>
+      <h2>Ready for a little more breathing room?</h2>
+      <p class="lead">Tell me about your school, district, business or team. I'll reply personally, usually within a couple of days.</p>
+    </div>
+    <div>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm">
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+        <div class="row">
+          <input class="field" type="text" name="name" placeholder="Your name" required autocomplete="name">
+          <input class="field" type="text" name="organization" placeholder="School, district or business" autocomplete="organization">
+        </div>
+        <input class="field" type="email" name="email" placeholder="Email address" required autocomplete="email">
+        <select class="field" name="interest" required>
+          <option value="" disabled selected>I'm interested in…</option>
+          <option>Talking through my Time Audit or field report</option>
+          <option>School workshop</option>
+          <option>Leader or facilitator cohort</option>
+          <option>District partnership</option>
+          <option>Business team workshop</option>
+          <option>Custom tool or workflow</option>
+          <option>Retreat or keynote</option>
+          <option>Outdoor learning or curriculum design</option>
+          <option>Not sure yet</option>
+        </select>
+        <textarea class="field" name="message" rows="4" placeholder="What's taking up too much of your team's time? (optional)"></textarea>
+        <div><button class="btn" type="submit">Send <span class="arr">→</span></button></div>
+        <p class="note">A personal reply. No spam, ever.</p>
+      </form>
+      <p class="thanks" id="thanks" role="status">Thanks. I'll be in touch soon.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="fb">Be Outside</span>
+    <div class="mid">Learning design · Technology · AI consulting
+      <nav aria-label="Footer"><a href="/field-walk/">Workflow Survey</a><a href="/time-audit/">Time Audit</a><a href="/experiences/">Experiences</a><a href="/trail-walk/">Trail Walk</a><a href="/portfolio/">Portfolio</a><a href="#contact">Contact</a></nav>
+    </div>
+    <span class="loc">Smithfield, Utah</span>
+    <p class="legal">© 2026 Be Outside LLC · Stu Baggaley · stu@beoutside.life</p>
+  </div>
+</footer>
 
 <button class="breathe-btn" type="button" id="breatheBtn" aria-haspopup="dialog">Take a breath</button>
-
-<a class="talk-pill" href="#contact">Talk with Stu</a>
 <div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-labelledby="breatheWord">
   <button class="breathe-close" type="button" id="breatheClose">Close</button>
   <div class="breathe-circle" id="breatheCircle"></div>
@@ -753,76 +383,20 @@ nav.scrolled { padding:14px 22px; }
 </div>
 
 <script>
-/* Win back your week */
-(function(){
-  const r=document.getElementById('hoursRange'), hv=document.getElementById('hoursVal'), bv=document.getElementById('backVal'), hu=document.getElementById('backHuman'), link=document.getElementById('auditLink');
-  const btns=document.querySelectorAll('.aud-switch button');
-  let aud='school';
-  try { const saved=localStorage.getItem('bo-aud'); if(saved==='school'||saved==='business') aud=saved; } catch(e){}
-  const human={
-    school:[[1,'That\'s a real lunch break, twice a week.'],[3,'That\'s a walk outside every school day.'],[6,'That\'s planning time you get back before Friday.'],[9,'That\'s a hike up Mt. Naomi every week.']],
-    business:[[1,'That\'s a lunch away from your desk, twice a week.'],[3,'That\'s dinner with your family three more nights a week.'],[6,'That\'s most of a Friday afternoon back.'],[9,'That\'s a full day outside every week.']]
-  };
-  function upd(){
-    const h=+r.value, back=Math.round(h*0.35*2)/2;
-    hv.textContent=h; bv.textContent=back;
-    let msg=''; human[aud].forEach(([min,t])=>{ if(back>=min) msg=t; });
-    hu.textContent=msg;
-    link.href='/time-audit/?hours='+h+'&aud='+aud;
-    btns.forEach(b=>b.setAttribute('aria-pressed', b.dataset.aud===aud?'true':'false'));
-  }
-  btns.forEach(b=>b.addEventListener('click',()=>{ aud=b.dataset.aud; try{localStorage.setItem('bo-aud',aud);}catch(e){} upd(); }));
-  r.addEventListener('input',upd); upd();
-})();
+{
+const f=document.getElementById("contactForm");
+f.addEventListener("submit",async e=>{e.preventDefault();
+  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.style.display="none";document.getElementById("thanks").style.display="block"}
+  catch(err){document.getElementById("thanks").textContent="That didn't send. Please email stu@beoutside.life.";document.getElementById("thanks").style.display="block"}});
 
-/* AI side / your side */
-(function(){
-  const note=document.getElementById('sideNote');
-  document.querySelectorAll('.chip').forEach(c=>{
-    const show=()=>{ document.querySelectorAll('.chip').forEach(o=>o.setAttribute('aria-expanded','false')); c.setAttribute('aria-expanded','true'); note.innerHTML=c.dataset.note; };
-    c.setAttribute('aria-expanded','false');
-    c.addEventListener('click',show); c.addEventListener('mouseenter',show); c.addEventListener('focus',show);
-  });
-})();
+const mock=document.getElementById("mock");
+if("IntersectionObserver" in window){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){mock.classList.add("on");o.disconnect()}})},{threshold:.4}).observe(mock)}else mock.classList.add("on");
 
-/* Take a breath */
-(function(){
-  const ov=document.getElementById('breathe'), circle=document.getElementById('breatheCircle'), word=document.getElementById('breatheWord'), count=document.getElementById('breatheCount'), openBtn=document.getElementById('breatheBtn'), closeBtn=document.getElementById('breatheClose');
-  let timers=[];
-  function clear(){ timers.forEach(clearTimeout); timers=[]; }
-  function run(){
-    clear(); let t=600;
-    for(let i=1;i<=6;i++){
-      timers.push(setTimeout(()=>{ circle.className='breathe-circle in'; word.textContent='Breathe in'; count.textContent='Breath '+i+' of 6'; },t)); t+=4000;
-      timers.push(setTimeout(()=>{ circle.className='breathe-circle out'; word.textContent='Breathe out'; },t)); t+=6000;
-    }
-    timers.push(setTimeout(()=>{ word.textContent='Welcome back.'; count.textContent='That was one minute, just for you.'; },t));
-  }
-  function open(){ ov.classList.add('open'); circle.className='breathe-circle'; word.textContent='Ready?'; count.textContent='Six slow breaths · 1 minute'; closeBtn.focus(); run(); }
-  function close(){ clear(); ov.classList.remove('open'); openBtn.focus(); }
-  openBtn.addEventListener('click',open); closeBtn.addEventListener('click',close);
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ov.classList.contains('open')) close(); });
-})();
-
-/* Gentle parallax on photo bands */
-(function(){
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||window.innerWidth<900) return;
-  const imgs=[...document.querySelectorAll('.band img')];
-  imgs.forEach(i=>{ i.style.height='120%'; i.style.top='-10%'; });
-  let ticking=false;
-  window.addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ imgs.forEach(i=>{ const r=i.parentElement.getBoundingClientRect(); const p=(r.top+r.height/2-innerHeight/2)/innerHeight; i.style.transform='translateY('+(p*-40)+'px)'; }); ticking=false; }); },{passive:true});
-})();
-
-window.addEventListener('load', () => document.getElementById('heroBg').classList.add('loaded'));
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
-function handleSubmit(e) {
-  e.preventDefault();
-  const form = e.target;
-  fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString() })
-    .catch(() => {})
-    .finally(() => { form.style.display = 'none'; document.getElementById('thanks').style.display = 'block'; });
+const ov=document.getElementById("breathe"),c=document.getElementById("breatheCircle"),w=document.getElementById("breatheWord"),n=document.getElementById("breatheCount"),btn=document.getElementById("breatheBtn");let t=[];
+function stop(){t.forEach(clearTimeout);t=[];ov.classList.remove("on");c.style.transform="scale(.6)";w.textContent="Ready?";n.textContent="Six slow breaths · 1 minute";btn.focus()}
+btn.addEventListener("click",()=>{ov.classList.add("on");document.getElementById("breatheClose").focus();for(let i=0;i<6;i++){t.push(setTimeout(()=>{w.textContent="Breathe in";n.textContent=`Breath ${i+1} of 6`;c.style.transform="scale(1)"},i*10000+600));t.push(setTimeout(()=>{w.textContent="Breathe out";c.style.transform="scale(.6)"},i*10000+5600))}t.push(setTimeout(()=>{w.textContent="Nice. That's a minute back.";n.textContent=""},60600))});
+document.getElementById("breatheClose").addEventListener("click",stop);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))stop()});
 }
 </script>
 </body>
