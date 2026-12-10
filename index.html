@@ -21,29 +21,28 @@
 <style>
 /* hero: walk into the photo */
 .hero-walk{position:relative;min-height:clamp(640px,94vh,1000px);display:flex;align-items:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%;animation:drift 30s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:drift 30s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.hero-walk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(244,241,234,.95) 0%,rgba(244,241,234,.86) 30%,rgba(244,241,234,.35) 58%,transparent 78%),linear-gradient(transparent 72%,var(--paper))}
+.hero-walk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,24,19,.78) 0%,rgba(16,24,19,.55) 42%,rgba(16,24,19,.1) 75%),linear-gradient(transparent 70%,rgba(16,24,19,.45))}
+.hero-walk{color:#fff}.hero-walk h1{color:#fff}.hero-walk h1 em{color:#F2DDB4}.hero-walk .eyebrow{color:var(--sand)}.hero-walk .btn{background:var(--paper);color:var(--forest);border-color:var(--paper)}.hero-walk .btn:hover{background:#fff}.hero-walk .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}.hero-walk .btn.line:hover{background:rgba(255,255,255,.12)}.trailhead{color:#fff!important}
 .hero-walk .wrap{position:relative;z-index:3;padding:clamp(80px,10vw,140px) 0}
 .hero-copy{max-width:640px}
 .hero-copy .eyebrow{margin-bottom:clamp(22px,3vw,36px)}
 .hero-copy h1{margin-bottom:clamp(26px,3vw,40px)}
-.hero-copy .lead{margin-bottom:clamp(30px,3.4vw,44px);font-size:clamp(19px,1.7vw,23px);color:#3E4A42}
+.hero-copy .lead{margin-bottom:clamp(30px,3.4vw,44px);font-size:clamp(19px,1.7vw,23px);color:#E6ECE5}
 .hero-copy .btns{display:flex;flex-wrap:wrap;gap:16px}
-.hero-walk .btn.line{background:rgba(244,241,234,.6)}
 .trailhead{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font:600 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px}
 .trailhead span{font-size:18px;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
-@media (max-width:760px){.hero-walk{min-height:0;align-items:flex-end}.hero-walk::before{background:linear-gradient(rgba(244,241,234,.2),rgba(244,241,234,.88) 46%,var(--paper))}.hero-walk .wrap{padding-top:300px}.trailhead{display:none}}
+@media (max-width:760px){.hero-walk{min-height:0;align-items:flex-end}.hero-walk::before{background:linear-gradient(rgba(16,24,19,.15),rgba(16,24,19,.82) 45%)}.hero-walk .wrap{padding-top:300px}.trailhead{display:none}}
 
 /* journey: photos change as you walk */
 .walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
-.walk-photos{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.walk-photos{position:sticky;top:0;height:100vh;overflow:hidden;}
 .walk-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s ease}
 .walk-photos img.on{opacity:1;transform:scale(1)}
 .walk-steps{padding:clamp(80px,10vw,140px) clamp(20px,5vw,96px) clamp(60px,8vw,110px) clamp(20px,3vw,48px)}
-.wstep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;max-width:520px;opacity:.35;transition:opacity .6s}
-.wstep.on{opacity:1}
+.wstep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;max-width:520px}
 .wstep .n{font:400 clamp(56px,6vw,84px)/1 var(--serif);color:var(--clay);margin-bottom:16px}
 .wstep h3{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
 .wstep p{color:var(--muted);font-size:19px;line-height:1.7}
@@ -90,7 +89,7 @@
 /* photo band */
 .photo-band{position:relative;height:clamp(420px,70vh,760px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
 .photo-band img{position:absolute;inset:0}
-.photo-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--paper),transparent 16%,transparent 40%,rgba(20,30,24,.62))}
+.photo-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 40%,rgba(20,30,24,.66))}
 .photo-band img{will-change:transform}
 .photo-band .wrap{position:relative;z-index:3;padding-bottom:clamp(36px,5vw,72px)}
 .photo-band p{font:400 clamp(34px,4.6vw,66px)/1.05 var(--serif);letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.3)}
@@ -98,7 +97,7 @@
 
 /* story: the photo is the hillside */
 .story-walk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:90vh}
-.story-photo{align-self:stretch;position:relative;min-height:520px;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.story-photo{align-self:stretch;position:relative;min-height:520px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .story-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .story-copy{padding:clamp(60px,8vw,120px) clamp(20px,5vw,96px) clamp(60px,8vw,120px) 0;max-width:680px}
 .story-copy h2{margin:18px 0 24px}
@@ -126,9 +125,6 @@
 .svc p{color:var(--muted);font-size:16px}
 .svc .foot{margin-top:14px;font-size:14px;color:var(--clay);font-weight:500}
 @media (max-width:900px){.svc{grid-template-columns:1fr}.svc article,.svc article:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
-.layers{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(36px,4vw,56px)}
-.layers span{border:1px solid var(--line);background:var(--card);padding:10px 16px;font-size:15px;color:var(--muted)}
-.layers b{color:var(--forest);font-weight:600;margin-right:6px}
 
 /* promises */
 .prom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);counter-reset:p}
@@ -142,7 +138,7 @@
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.about figure{aspect-ratio:4/5;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.about figure{aspect-ratio:4/5}
 .about h2{margin:18px 0 10px}
 .about .role{font-size:17px;color:var(--clay);font-weight:500;margin-bottom:26px}
 .about p.body{font-size:18px;line-height:1.75;color:var(--muted);max-width:62ch}
@@ -178,26 +174,26 @@
   <div class="wrap">
     <a class="brand" href="/"><b>Be Outside</b><small>Don't wait for summer vacation</small></a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#journey">The journey</a>
+      <a href="#journey">How it works</a>
       <a href="#services">How we work</a>
       <a href="#story">Our story</a>
       <a href="#about">About Stu</a>
-      <a class="btn" href="/field-walk/">Explore together <span class="arr">↗</span></a>
+      <a class="btn" href="/time-audit/">Time Audit <span class="arr">→</span></a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="hero-walk grain">
-  <img class="hero-bg" src="images/film-white-flowers-golden.jpg" alt="" fetchpriority="high">
+  <img class="hero-bg" src="images/mt-naomi-trail.jpg" alt="" fetchpriority="high">
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">A working session for your team</p>
       <h1>What could you do with a little more <em>breathing room?</em></h1>
-      <p class="lead">Let's find the work that keeps pulling you back to your desk, make a tool built for the way you work, and make space for what matters most.</p>
+      <p class="lead">For businesses, schools and teams: find the work that keeps pulling your people back to their desks, build AI tools around how you actually work, and put the time back where it matters.</p>
       <div class="btns">
-        <a class="btn" href="/field-walk/">Start the conversation <span class="arr">↗</span></a>
-        <a class="btn line" href="#about">Meet your guide</a>
+        <a class="btn" href="/time-audit/">Start the Time Audit <span class="arr">→</span></a>
+        <a class="btn line" href="#contact">Talk with Stu</a>
       </div>
     </div>
   </div>
@@ -214,7 +210,7 @@
 </section>
 
 <section class="walk" id="journey">
-  <div class="walk-photos grain" aria-hidden="true"><img data-s="0" class="on" src="images/film-iris.jpg" alt="" loading="eager"><img data-s="1" class="" src="images/trail-walk-journal.jpg" alt="" loading="lazy"><img data-s="2" class="" src="images/mt-naomi-hike.jpg" alt="" loading="lazy"></div>
+  <div class="walk-photos grain" aria-hidden="true"><img data-s="0" class="on" src="images/san-juan-canyon.jpg" alt="" loading="eager"><img data-s="1" class="" src="images/river-rafts-dawn.jpg" alt="" loading="lazy"><img data-s="2" class="" src="images/mt-naomi-hike.jpg" alt="" loading="lazy"></div>
   <div class="walk-steps">
     <div class="sec-head">
       <p class="eyebrow">The journey</p>
@@ -222,21 +218,20 @@
       <p class="lead">Most consultants build something and leave. We build it with your people, so the skill stays when I go.</p>
     </div>
       <article class="wstep" data-s="0">
-        <img class="wstep-img" src="images/film-iris.jpg" alt="A single iris in soft light" loading="lazy">
-        <p class="n">01</p><h3>Notice the friction</h3><p>We map the repetitive tasks and find the part worth solving first.</p><p class="cap">Slow down and look closely</p>
+        <img class="wstep-img" src="images/san-juan-canyon.jpg" alt="The San Juan River winding through a sandstone canyon" loading="lazy">
+        <p class="n">01</p><h3>Notice the friction</h3><p>We list the recurring work, rate it, and see exactly where the hours go and which tasks are worth solving first.</p><p class="cap">Stop 1 · The Time Audit</p>
       </article>
       <article class="wstep" data-s="1">
-        <img class="wstep-img" src="images/trail-walk-journal.jpg" alt="A field-journal sketch of a tree and a wild rose from Birch Canyon" loading="lazy">
-        <p class="n">02</p><h3>Make a tool together</h3><p>Your team practices with a real workflow and learns how to shape the next tool.</p><p class="cap">Sit, sketch, and build one thing</p>
+        <img class="wstep-img" src="images/river-rafts-dawn.jpg" alt="Rafts tied up at the river's edge at dawn" loading="lazy">
+        <p class="n">02</p><h3>Make a tool together</h3><p>We map one real workflow, decide what people and AI each do, and build the first tool together in the same session.</p><p class="cap">Stop 2 · Build it together</p>
       </article>
       <article class="wstep" data-s="2">
         <img class="wstep-img" src="images/mt-naomi-hike.jpg" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy">
-        <p class="n">03</p><h3>Use the time well</h3><p>Plan how the time you make will go back to your students, team, and yourself.</p><p class="cap">Then get outside</p>
+        <p class="n">03</p><h3>Use the time well</h3><p>We decide where the recovered hours go, to customers, your team or your students, and measure whether it worked.</p><p class="cap">Stop 3 · Use the time well</p>
       </article>
     <div class="jlinks">
-      <p>Two free ways to start, no technical background needed.</p>
-      <a class="tlink" href="/time-audit/">Take the Time Audit →</a>
-      <a class="tlink" href="/field-walk/">Map one task together →</a>
+      <p>Try it yourself first. It's free, and no technical background is needed.</p>
+      <a class="btn" href="/time-audit/">Start the Time Audit <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -244,10 +239,10 @@
 <section class="proof-wrap">
   <div class="wrap">
     <div>
-      <p class="eyebrow sand">Made in a real classroom</p>
-      <h2>Start with a real need. Leave with something real.</h2>
+      <p class="eyebrow sand">Proof it works</p>
+      <h2>Built with the people who do the work.</h2>
       <p>This approach started with Stu's sixth graders. They needed specific writing feedback while they were still ready to revise, so he designed a feedback tool for them, and AI wrote the code. Students got a clear next step right when they needed it, and went back and revised for real.</p>
-      <p>The same build-with-your-people approach can start in a classroom, a district office, or a small business.</p>
+      <p>Same approach for your team: start with the work your people know best, build a tool they trust, and keep a person in charge of every decision.</p>
     </div>
     <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.jpg" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
     <div class="mock" id="mock" aria-hidden="true">
@@ -268,9 +263,20 @@
     <div class="sec-head">
       <p class="eyebrow">Who it's for</p>
       <h2>Different work. <em>Same problem.</em></h2>
-      <p class="lead">Too many hours go to tasks a well-built tool could start for you. Here's what teams often build first.</p>
+      <p class="lead">Too many hours go to work a well-built tool could start for you. Here's what teams often build first.</p>
     </div>
     <div class="who">
+
+      <article>
+        <p class="eyebrow">Businesses &amp; teams</p>
+        <h3>Give your team its week back</h3>
+        <ul>
+          <li>Client follow-ups, quotes and proposals</li>
+          <li>Messy notes and spreadsheets turned into weekly reports</li>
+          <li>Onboarding guides and how-tos for new staff</li>
+          <li>Sales, scheduling or inventory summaries</li>
+        </ul>
+      </article>
       <article>
         <p class="eyebrow">Schools &amp; districts</p>
         <h3>Give teachers their prep time back</h3>
@@ -282,24 +288,14 @@
         </ul>
         <p class="note">Built around the same human-centered approach as the Utah State Board of Education's AI guidance.</p>
       </article>
-      <article>
-        <p class="eyebrow">Businesses &amp; teams</p>
-        <h3>Give your team its week back</h3>
-        <ul>
-          <li>Client follow-ups, quotes and proposals</li>
-          <li>Messy notes and spreadsheets turned into weekly reports</li>
-          <li>Onboarding guides and how-tos for new staff</li>
-          <li>Sales, scheduling or inventory summaries</li>
-        </ul>
-      </article>
     </div>
   </div>
 </section>
 
 
-<section class="photo-band grain" aria-label="AI takes the grading pile. You take the walk.">
-  <img class="photo" src="images/film-hawthorn-sky.jpg" alt="White hawthorn blossoms against a deep blue sky, shot on film" loading="lazy">
-  <div class="wrap"><p>AI takes the grading pile.<br><em>You take the walk.</em></p></div>
+<section class="photo-band grain" aria-label="AI takes the busywork. You take the walk.">
+  <img class="photo" src="images/bears-ears-ridge.jpg" alt="A red-rock ridgeline above a green river valley in southern Utah" loading="lazy">
+  <div class="wrap"><p>AI takes the busywork.<br><em>You take the walk.</em></p></div>
 </section>
 
 <section class="sec band" id="services">
@@ -307,20 +303,17 @@
     <div class="sec-head">
       <p class="eyebrow">How we work</p>
       <h2>Ways to work together</h2>
-      <p class="lead">Start with one session or build a year of change. Every option ends with your people owning the tools, and every workshop builds in breathing room: a short breathing practice, a chair-friendly stretch, or a walk outside.</p>
+      <p class="lead">Start with one working session or build a year of change. Every option ends with your people owning the tools.</p>
     </div>
     <div class="svc">
-      <article><p class="eyebrow">Flagship · Schools</p><h3>Build-Your-Own-Tool Workshop</h3><p>In one day, your team builds an AI tool for a real school need and learns to build the next one on their own.</p><p class="foot">Half-day or full-day</p></article>
-      <article><p class="eyebrow">Ongoing · Schools</p><h3>Leader &amp; Facilitator Cohorts</h3><p>Reading facilitators, coaches or school leaders meet over a semester and leave with working tools for the teachers they serve.</p><p class="foot">Monthly sessions + coaching</p></article>
-      <article><p class="eyebrow">Full year · Districts</p><h3>District Partnerships</h3><p>Workshops, cohort coaching and leadership sessions across a school year, ending with a showcase of what your people built.</p><p class="foot">Customized to your district</p></article>
-      <article><p class="eyebrow">Flagship · Businesses</p><h3>Team Workshop</h3><p>Your team builds a tool for the work that eats your week, so the hours go back to customers, your people and you.</p><p class="foot">Half-day or full-day</p></article>
-      <article><p class="eyebrow">Built with you</p><h3>Custom Tools &amp; Workflows</h3><p>Tools, reports and workflow apps designed around how your team really works, then handed over with training.</p><p class="foot">Schools and businesses</p></article>
-      <article><p class="eyebrow">Get outside</p><h3>Retreats &amp; Keynotes</h3><p>A workshop paired with a guided nature walk in Cache Valley, or the talk <em>Don't Wait for Summer Vacation</em> for your conference.</p><p class="foot">Half-day, full-day or keynote</p></article>
+      <article><p class="eyebrow">Flagship · Businesses &amp; teams</p><h3>Team Workshop</h3><p>Your team builds AI tools for the work that eats your week, and learns to build the next one on its own.</p><p class="foot">Half-day or full-day</p></article>
+      <article><p class="eyebrow">Built with you</p><h3>Custom Tools &amp; Workflows</h3><p>Tools, reports and workflow apps designed around how your team really works, then handed over with training.</p><p class="foot">Scoped to your workflow</p></article>
+      <article><p class="eyebrow">Get outside</p><h3>Retreats &amp; Keynotes</h3><p>A working session paired with a guided walk in Cache Valley, or the talk <em>Don't Wait for Summer Vacation</em> for your conference.</p><p class="foot">Half-day, full-day or keynote</p></article>
+      <article><p class="eyebrow">Schools</p><h3>Build-Your-Own-Tool Workshop</h3><p>Teachers and staff build an AI tool for a real school need in one day, with student privacy built in.</p><p class="foot">Half-day or full-day</p></article>
+      <article><p class="eyebrow">Schools · Ongoing</p><h3>Leader &amp; Coach Cohorts</h3><p>Coaches, facilitators or leaders meet over a semester and leave with working tools for the people they support.</p><p class="foot">Monthly sessions + coaching</p></article>
+      <article><p class="eyebrow">Districts · Full year</p><h3>District Partnerships</h3><p>Workshops, cohort coaching and leadership sessions across a school year, ending with a showcase of what people built.</p><p class="foot">Customized to your district</p></article>
     </div>
-    <div class="layers" aria-label="Five human layers in every workshop">
-      <span><b>Somatic</b>settle in</span><span><b>Cognitive</b>build the tool</span><span><b>Social</b>share it</span><span><b>Emotional</b>notice the change</span><span><b>Universal</b>decide what the time is for</span>
-    </div>
-    <p class="muted" style="font-size:14px;margin-top:14px">Inspired by Breathe for Change's Human Intelligence framework, where Stu earned his yoga and SEL facilitator certification.</p>
+    <p class="muted" style="font-size:16px;margin-top:28px;max-width:70ch">Every session builds in breathing room: a short breathing practice, a stretch, or a walk outside. It's shaped by Breathe for Change's Human Intelligence framework, where Stu earned his yoga and SEL facilitator certification.</p>
   </div>
 </section>
 
@@ -343,7 +336,7 @@
 
 
 <section class="story-walk" id="story">
-  <div class="story-photo grain"><img src="images/film-rabbitbrush.jpg" alt="Rabbitbrush blooming on a hillside in soft light, shot on film" loading="lazy"></div>
+  <div class="story-photo grain"><img src="images/film-san-juan-kayaks.jpg" alt="Boats pulled up on a sandbar below red cliffs on the San Juan River, shot on film" loading="lazy"></div>
   <div class="story-copy">
     <p class="eyebrow">Why "Be Outside"</p>
     <h2>Born on a hillside. <em>Built for any room.</em></h2>
@@ -380,7 +373,7 @@
       <h2>Want to see what your team could make?</h2>
       <p>Bring a challenge. We'll leave room for possibilities.</p>
     </div>
-    <a class="btn" href="/field-walk/">Let's map it together <span class="arr">↗</span></a>
+    <a class="btn" href="/time-audit/">Start the Time Audit <span class="arr">→</span></a>
   </div>
 </section>
 
@@ -402,7 +395,7 @@
         <input class="field" type="email" name="email" placeholder="Email address" required autocomplete="email">
         <select class="field" name="interest" required>
           <option value="" disabled selected>I'm interested in…</option>
-          <option>Talking through my Time Audit or field report</option>
+          <option>Talking through my Time Audit plan</option>
           <option>School workshop</option>
           <option>Leader or facilitator cohort</option>
           <option>District partnership</option>
@@ -426,7 +419,7 @@
   <div class="wrap">
     <span class="fb">Be Outside</span>
     <div class="mid">Learning design · Technology · AI consulting
-      <nav aria-label="Footer"><a href="/field-walk/">Workflow Survey</a><a href="/time-audit/">Time Audit</a><a href="/experiences/">Experiences</a><a href="/trail-walk/">Trail Walk</a><a href="/portfolio/">Portfolio</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="/time-audit/">Workflow Survey</a><a href="/time-audit/">Time Audit</a><a href="/experiences/">Experiences</a><a href="/trail-walk/">Trail Walk</a><a href="/portfolio/">Portfolio</a><a href="#contact">Contact</a></nav>
     </div>
     <span class="loc">Smithfield, Utah</span>
     <p class="legal">© 2026 Be Outside LLC · Stu Baggaley · stu@beoutside.life</p>

@@ -14,3 +14,9 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# The Field Walk and the Time Audit are now one walkthrough.
+[[redirects]]
+  from = "/field-walk/*"
+  to = "/time-audit/"
+  status = 301

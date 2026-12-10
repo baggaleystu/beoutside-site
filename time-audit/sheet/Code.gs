@@ -7,6 +7,9 @@
  *
  *   Participants  one row per person
  *   Tasks         one row per task (same columns as the tool's CSV export)
+ *   Designs       one row per tool designed together in the walkthrough
+ *                 (the workflow steps, who does what, what a person checks,
+ *                 the tool instructions, the pilot and how the time is used)
  *   Summary       live totals by organization and the biggest time drains
  *
  * If the same person sends again, their earlier rows are replaced, not
@@ -26,11 +29,19 @@ var TASK_COLS = [
   "energy_drain", "repetitive", "human_touch", "ai_fit_score", "verdict",
   "hours_won_back_per_week", "tool_idea", "time_plan",
 ];
+var DESIGN_COLS = [
+  "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
+  "workflow_steps", "focus_step", "ai_assisted_steps", "human_led_steps", "person_always_checks",
+  "similar_process", "why_it_takes_long", "tool_instructions", "tests_done", "test_notes",
+  "pilot", "time_goes_to", "protect_the_time",
+];
+var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500 };
+var MAX_DESIGNS = 12;
 var NUMBER_COLS = {
-  tasks: 1, hours_per_week: 1, hours_won_back_per_week: 1, hours_won_back_per_year: 1,
+  tasks: 1, tests_done: 1, hours_per_week: 1, hours_won_back_per_week: 1, hours_won_back_per_year: 1,
   energy_drain: 1, ai_fit_score: 1,
 };
-var MAX_BYTES = 100000;  // a real audit is a few KB
+var MAX_BYTES = 200000;  // a real audit is a few KB
 var MAX_TASKS = 60;
 var MAX_TEXT = 300;
 
@@ -52,6 +63,7 @@ function doPost(e) {
 
     var p = data.participant || {};
     var tasks = Array.isArray(data.tasks) ? data.tasks.slice(0, MAX_TASKS) : [];
+    var designs = Array.isArray(data.designs) ? data.designs.slice(0, MAX_DESIGNS) : [];
     var sentAt = new Date();
     var shared = {
       audit_id: id,
@@ -68,10 +80,12 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var people = ensureSheet(ss, "Participants", PEOPLE_COLS);
     var taskSheet = ensureSheet(ss, "Tasks", TASK_COLS);
+    var designSheet = ensureSheet(ss, "Designs", DESIGN_COLS);
     ensureSummary(ss);
 
     var replaced = removeRowsWithId(people, id) > 0;
     removeRowsWithId(taskSheet, id);
+    removeRowsWithId(designSheet, id);
 
     var personRow = PEOPLE_COLS.map(function (c) {
       return cell(c, c in shared ? shared[c] : p[c]);
@@ -84,7 +98,13 @@ function doPost(e) {
     });
     appendRows(taskSheet, taskRows);
 
-    return reply({ ok: true, replaced: replaced, tasks: taskRows.length });
+    var designRows = designs.map(function (d) {
+      d = d || {};
+      return DESIGN_COLS.map(function (c) { return cell(c, c in shared ? shared[c] : d[c]); });
+    });
+    appendRows(designSheet, designRows);
+
+    return reply({ ok: true, replaced: replaced, tasks: taskRows.length, designs: designRows.length });
   } catch (err) {
     return reply({ ok: false, error: "The Sheet couldn't read that audit." });
   } finally {
@@ -103,6 +123,7 @@ function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   ensureSheet(ss, "Participants", PEOPLE_COLS);
   ensureSheet(ss, "Tasks", TASK_COLS);
+  ensureSheet(ss, "Designs", DESIGN_COLS);
   ensureSummary(ss);
   writeSummary(ss.getSheetByName("Summary"));
   var blank = ss.getSheetByName("Sheet1");
@@ -123,7 +144,11 @@ function cell(col, v) {
     var n = Number(v);
     return v === "" || v == null || !isFinite(n) ? "" : n;
   }
-  var s = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_TEXT);
+  var raw = String(v == null ? "" : v);
+  // Long fields keep their line breaks; everything else is one tidy line.
+  var s = LONG_COLS[col]
+    ? raw.replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ").trim().slice(0, LONG_COLS[col])
+    : raw.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_TEXT);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
