@@ -26,13 +26,14 @@
 .hero .lead{margin-bottom:clamp(32px,3.4vw,48px);font-size:clamp(19px,1.8vw,24px);line-height:1.75}
 .hero .btns{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .scene{position:relative;aspect-ratio:655/680;border-radius:48% 48% 0 0/24% 24% 0 0;overflow:hidden;background:linear-gradient(#CBD5CB,#E4E2D1 58%,#D9D6BE)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.06);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(30,40,32,.28),transparent 30%)}
+.scene .tag,.scene-card{z-index:3}
 .scene .tag{position:absolute;top:8.5%;left:0;right:0;text-align:center;color:#fff;font:600 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;text-shadow:0 1px 10px rgba(30,40,32,.35)}
 .scene-card{position:absolute;right:5.5%;bottom:5%;width:min(62%,410px);background:var(--card);padding:clamp(20px,2.6vw,34px);box-shadow:0 24px 50px -30px rgba(20,30,25,.5)}
 .scene-card .eyebrow{font-size:12px;margin-bottom:14px}
 .scene-card p.serif{font-size:clamp(22px,2.3vw,32px);line-height:1.18;color:var(--forest)}
-.sun{animation:rise 9s ease-in-out infinite alternate}
-@keyframes rise{from{transform:translateY(10px)}to{transform:translateY(-6px)}}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:560px}}
 @media (max-width:520px){.scene .tag{font-size:11px;letter-spacing:.18em}.breathe-btn{bottom:14px;right:14px}}
 
@@ -52,6 +53,9 @@
 .proof-wrap h2{color:#fff;margin:22px 0 26px}
 .proof-wrap p{font-size:18px;line-height:1.8;color:#D9E1DA;max-width:46ch}
 .proof-wrap p+p{margin-top:16px}
+.shot{position:relative;padding-left:clamp(0px,5vw,70px)}
+.shot-img{width:100%;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);opacity:.92}
+.shot .mock{position:relative;margin:-80px 0 0 calc(-1 * clamp(0px,5vw,70px));width:min(80%,520px)}
 .mock{background:var(--card);color:var(--ink);padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .mock .dots{display:flex;gap:9px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
 .mock .dots i{width:11px;height:11px;border-radius:50%;background:#CFCFC8}
@@ -64,7 +68,28 @@
 .mock .meter span{flex:1;height:6px;background:var(--sagelt);border-radius:3px;overflow:hidden}
 .mock .meter span i{display:block;height:100%;width:0;background:var(--sage);transition:width 1.6s ease}
 .mock.on .meter span i{width:72%}
-@media (max-width:900px){.proof-wrap .wrap{grid-template-columns:1fr}.mock .two{grid-template-columns:1fr}}
+@media (max-width:900px){.proof-wrap .wrap{grid-template-columns:1fr}}
+@media (max-width:560px){.shot{padding:0}.shot .mock{width:auto;margin:-40px 12px 0}.mock .two{grid-template-columns:1fr}}
+
+
+/* photo band */
+.photo-band{position:relative;height:clamp(340px,50vw,640px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.photo-band img{position:absolute;inset:0}
+.photo-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 35%,rgba(20,30,24,.62))}
+.photo-band .wrap{position:relative;z-index:3;padding-bottom:clamp(36px,5vw,72px)}
+.photo-band p{font:400 clamp(34px,4.6vw,66px)/1.05 var(--serif);letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.photo-band em{color:#F2DDB4}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.collage{position:relative;padding:0 clamp(40px,6vw,90px) clamp(60px,7vw,110px) 0}
+.collage .c1{aspect-ratio:4/5}
+.collage .c2{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:3/2;border:8px solid var(--paper);box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
+.story h2{margin:18px 0 24px}
+.story .body{font-size:18px;line-height:1.75;color:var(--muted);max-width:58ch}
+.story .body+.body{margin-top:16px}
+.story .quote{margin-top:26px;padding-left:20px;border-left:3px solid var(--clay);font:italic 400 clamp(22px,2vw,28px)/1.35 var(--serif);color:var(--forest)}
+@media (max-width:860px){.story{grid-template-columns:1fr}.collage{max-width:520px}}
 
 /* who */
 .who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
@@ -101,7 +126,7 @@
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:48% 48% 0 0/22% 22% 0 0}
+.about figure{aspect-ratio:4/5}
 .about h2{margin:18px 0 10px}
 .about .role{font-size:17px;color:var(--clay);font-weight:500;margin-bottom:26px}
 .about p.body{font-size:18px;line-height:1.75;color:var(--muted);max-width:62ch}
@@ -111,7 +136,7 @@
 .creds b{display:block;color:var(--forest);font-weight:600;font-size:16px}
 .work{margin-top:28px;font-size:16px;color:var(--muted)}
 .work a{color:var(--clay);font-weight:600;text-decoration:none}
-@media (max-width:860px){.about{grid-template-columns:1fr}.about img{max-width:420px}.creds{grid-template-columns:1fr}}
+@media (max-width:860px){.about{grid-template-columns:1fr}.about figure{max-width:420px}.creds{grid-template-columns:1fr}}
 
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px)}
@@ -139,6 +164,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="#journey">The journey</a>
       <a href="#services">How we work</a>
+      <a href="#story">Our story</a>
       <a href="#about">About Stu</a>
       <a class="btn" href="/field-walk/">Explore together <span class="arr">↗</span></a>
     </nav>
@@ -157,16 +183,8 @@
         <a class="btn line" href="#about">Meet your guide</a>
       </div>
     </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 655 680" preserveAspectRatio="xMidYMid slice">
-        <circle class="sun" cx="452" cy="210" r="74" fill="#EED6A2"/>
-        <path d="M0 330 L65 285 L120 345 L192 205 L262 330 L300 300 L330 380 V680 H0Z" fill="#8E9C8A"/>
-        <path d="M250 400 L330 280 L400 362 L440 320 L520 232 L598 330 L655 270 V680 H250Z" fill="#7E9180"/>
-        <path d="M0 460 L70 410 L150 470 L230 380 L330 470 L400 430 L470 480 L560 400 L655 440 V680 H0Z" fill="#687E6A"/>
-        <path d="M0 560 L120 470 L210 520 L300 470 L420 560 L520 500 L655 560 V680 H0Z" fill="#53664F"/>
-        <path d="M0 620 L160 560 L280 600 L400 560 L540 610 L655 590 V680 H0Z" fill="#45573F"/>
-        <path d="M262 680 C270 600 300 520 380 450 C430 405 470 360 486 330" fill="none" stroke="#EFE5CC" stroke-width="2" opacity=".85"/>
-      </svg>
+    <div class="scene grain" aria-hidden="true">
+      <img class="photo" src="images/film-white-flowers-golden.jpg" alt="" fetchpriority="high">
       <p class="tag">A different kind of workday</p>
       <div class="scene-card"><p class="eyebrow">Be Outside · Working session</p><p class="serif">Turn the workday into breathing room.</p></div>
     </div>
@@ -190,9 +208,9 @@
       <p class="lead">Most consultants build something and leave. We build it with your people, so the skill stays when I go.</p>
     </div>
     <div class="journey">
-      <div><p class="n">01</p><h3>Notice the friction</h3><p>We map the repetitive tasks and find the part worth solving first.</p></div>
-      <div><p class="n">02</p><h3>Make a tool together</h3><p>Your team practices with a real workflow and learns how to shape the next tool.</p></div>
-      <div><p class="n">03</p><h3>Use the time well</h3><p>Plan how the time you make will go back to your students, team, and yourself.</p></div>
+      <div><figure class="jimg arch grain"><img class="photo" src="images/film-iris.jpg" alt="A single iris in soft light" loading="lazy"></figure><p class="n">01</p><h3>Notice the friction</h3><p>We map the repetitive tasks and find the part worth solving first.</p></div>
+      <div><figure class="jimg arch grain"><img class="photo" src="images/trail-walk-journal.jpg" alt="A field-journal sketch of a tree and a wild rose" loading="lazy"></figure><p class="n">02</p><h3>Make a tool together</h3><p>Your team practices with a real workflow and learns how to shape the next tool.</p></div>
+      <div><figure class="jimg arch grain"><img class="photo" src="images/mt-naomi-hike.jpg" alt="Hikers on a trail through an aspen meadow" loading="lazy"></figure><p class="n">03</p><h3>Use the time well</h3><p>Plan how the time you make will go back to your students, team, and yourself.</p></div>
     </div>
     <div class="jlinks">
       <p>Two free ways to start, no technical background needed.</p>
@@ -210,6 +228,7 @@
       <p>This approach started with Stu's sixth graders. They needed specific writing feedback while they were still ready to revise, so he designed a feedback tool for them, and AI wrote the code. Students got a clear next step right when they needed it, and went back and revised for real.</p>
       <p>The same build-with-your-people approach can start in a classroom, a district office, or a small business.</p>
     </div>
+    <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.jpg" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
     <div class="mock" id="mock" aria-hidden="true">
       <div class="dots"><i></i><i></i><i></i></div>
       <p class="eyebrow">Student writing feedback · Revision guide</p>
@@ -219,7 +238,7 @@
         <div><b>Try this next</b>Add one detail that helps us picture the scene.</div>
       </div>
       <div class="meter">Draft 2<span><i></i></span>Draft 3</div>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -254,6 +273,12 @@
       </article>
     </div>
   </div>
+</section>
+
+
+<section class="photo-band grain" aria-label="AI takes the grading pile. You take the walk.">
+  <img class="photo" src="images/film-hawthorn-sky.jpg" alt="White hawthorn blossoms against a deep blue sky, shot on film" loading="lazy">
+  <div class="wrap"><p>AI takes the grading pile.<br><em>You take the walk.</em></p></div>
 </section>
 
 <section class="sec band" id="services">
@@ -295,9 +320,27 @@
   </div>
 </section>
 
+
+<section class="sec" id="story">
+  <div class="wrap story">
+    <div class="collage">
+      <figure class="c1 arch grain"><img class="photo" src="images/film-rabbitbrush.jpg" alt="Rabbitbrush blooming in soft light, shot on film" loading="lazy"></figure>
+      <figure class="c2 grain"><img class="photo" src="images/film-river-rafts.jpg" alt="Rafts pulled up on a riverbank at dawn, shot on film" loading="lazy"></figure>
+    </div>
+    <div>
+      <p class="eyebrow">Why "Be Outside"</p>
+      <h2>Born on a hillside. <em>Built for any room.</em></h2>
+      <p class="body">During COVID, Stu hiked to the mouth of Birch Canyon near his house, went live on Zoom, and taught an outdoor poetry lesson in real time. Students stepped outside wherever they were, into backyards, onto apartment steps and driveways, wrote their own poems, and came back to share.</p>
+      <p class="body">It worked, and it stuck. Be Outside has always been about getting people out from behind the desk: outdoor learning that brings real places into any classroom, and AI tools that give educators and business teams the time to get outside themselves.</p>
+      <p class="quote">The outdoors is for everyone, including the people who feel stuck inside.</p>
+      <p style="margin-top:28px"><a class="tlink" href="/experiences/">Explore the outdoor experiences →</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="about">
   <div class="wrap about">
-    <img src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail">
+    <figure class="arch grain"><img class="photo" src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
     <div>
       <p class="eyebrow">Your guide</p>
       <h2>Hi, I'm Stu Baggaley.</h2>

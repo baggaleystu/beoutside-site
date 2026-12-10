@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="/css/site.css">
 <style>
 .intro{padding:clamp(56px,7vw,110px) 0 clamp(32px,4vw,56px)}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(32px,5vw,80px);align-items:end}
+.intro-img{aspect-ratio:4/5}
+@media (max-width:860px){.intro-grid{grid-template-columns:1fr}.intro-img{display:none}}
 .intro .eyebrow{margin-bottom:20px}
 .intro h1{font-size:clamp(40px,5vw,72px);margin-bottom:22px}
 .handoff{display:none;margin-top:22px;padding:14px 18px;border-left:3px solid var(--clay);background:var(--card);font-size:16px;max-width:60ch}
@@ -69,6 +72,8 @@ label.q:first-child{margin-top:0}
 .side[hidden]{display:none}
 .side::after{content:"";position:absolute;right:-140px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.35);pointer-events:none}
 .side .eyebrow{font-size:12px;margin-bottom:18px}
+.sideimg{aspect-ratio:16/11;margin-bottom:26px}
+.sidebox[data-for="3"] .sideimg{aspect-ratio:16/8}
 .side h3{font-size:clamp(30px,3vw,44px);line-height:1.08;margin-bottom:18px}
 .side p{font-size:17px;color:var(--muted);line-height:1.7}
 .side .sig{margin-top:auto;padding-top:28px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;color:var(--forest);position:relative;z-index:1}
@@ -185,11 +190,14 @@ textarea.prompt{min-height:280px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 
 <main>
 <section class="intro topo">
-  <div class="wrap">
+  <div class="wrap intro-grid">
+   <div>
     <p class="eyebrow">Let's explore what's possible</p>
     <h1>Start with your world. <em>Build from there.</em></h1>
     <p class="lead">Pick one task that keeps pulling you back to your desk. We'll map it, make a first tool together, and plan how to use the time well. No technical background or polished plan needed.</p>
     <p class="handoff" id="handoff">We brought your task over from the Time Audit. Change anything that doesn't fit.</p>
+   </div>
+   <figure class="intro-img arch grain" aria-hidden="true"><img class="photo" src="/images/film-white-flowers-golden.jpg" alt=""></figure>
   </div>
 </section>
 
@@ -351,6 +359,7 @@ textarea.prompt{min-height:280px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 
     <aside class="side" id="side" aria-label="Notes for this step">
       <div class="sidebox" data-for="0">
+        <figure class="sideimg arch grain"><img class="photo" src="/images/trail-walk-grove.jpg" alt="Sunlight through a grove of trees" loading="lazy"></figure>
         <p class="eyebrow">A shared starting point</p>
         <h3>A good idea starts with listening.</h3>
         <p>We'll start with the parts of your week that take energy away from teaching, leading, or serving people.</p>
@@ -358,6 +367,7 @@ textarea.prompt{min-height:280px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
         <p class="sig"><i>↗</i>Your people know the work best.</p>
       </div>
       <div class="sidebox" data-for="1">
+        <figure class="sideimg arch grain"><img class="photo" src="/images/film-iris.jpg" alt="A single iris in soft light" loading="lazy"></figure>
         <p class="eyebrow">Notice before you fix</p>
         <h3>The real workflow is rarely the written one.</h3>
         <p>Mapping what actually happens shows where the time and attention go, and what already works and should stay.</p>
@@ -365,6 +375,7 @@ textarea.prompt{min-height:280px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
         <p class="sig"><i>↗</i>One task. In their words.</p>
       </div>
       <div class="sidebox" data-for="2">
+        <figure class="sideimg arch grain"><img class="photo" src="/images/trail-walk-journal.jpg" alt="A field-journal sketch of a tree and a wild rose" loading="lazy"></figure>
         <p class="eyebrow">Start small</p>
         <h3>One step is enough to begin.</h3>
         <p>A tool that helps with one step every week beats a big system nobody uses. The playbook shows where AI can help and what stays with people.</p>
@@ -372,6 +383,7 @@ textarea.prompt{min-height:280px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
         <p class="sig"><i>↗</i>Small, real, repeatable.</p>
       </div>
       <div class="sidebox" data-for="3">
+        <figure class="sideimg arch grain"><img class="photo" src="/images/film-river-rafts.jpg" alt="Rafts pulled up on a riverbank at dawn" loading="lazy"></figure>
         <p class="eyebrow">People stay in charge</p>
         <h3>AI drafts. People decide.</h3>
         <p>These instructions work in ChatGPT, Claude, Gemini, Copilot or MagicSchool. Nothing you type on this page is sent to an AI service. Test with made-up examples until your organization approves the tool for real information.</p>
@@ -379,6 +391,7 @@ textarea.prompt{min-height:280px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
         <div class="facnote"><b>Facilitator</b><ul><li>Open their approved AI tool in a second tab.</li><li>Paste the instructions, then a made-up example. Read the result together.</li><li>Edit here, not in the AI tool, so the plan keeps the final version.</li></ul></div>
       </div>
       <div class="sidebox" data-for="4">
+        <figure class="sideimg arch grain"><img class="photo" src="/images/mt-naomi-hike.jpg" alt="Hikers on a trail through an aspen meadow" loading="lazy"></figure>
         <p class="eyebrow">Room to breathe</p>
         <h3>Time back means time back.</h3>
         <p>We time the task now and again after two weeks, and decide ahead of time where those minutes go.</p>
