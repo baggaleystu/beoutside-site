@@ -231,6 +231,8 @@ h3 { font-family: var(--serif); font-weight: 700; font-size: 21px; color: var(--
 .bar-track { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .bar { height: 22px; border-radius: 0 4px 4px 0; min-width: 4px; flex: none; }
 .bar.great { background: var(--sage); }
+.survey-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.survey-links a { text-decoration:none; }
 .bar.possible { background: var(--sand); }
 .bar.human { background: var(--human); }
 .bar.counted { background: var(--sage); }
@@ -756,6 +758,16 @@ footer { background: var(--slate); }
         '<div class="bar-track"><div class="bar ' + cls + '" style="width:calc((100% - 5.5em) * ' + (pct / 100).toFixed(4) + ')"></div>' +
         '<span class="bar-val">' + hrs(num(t.hours)) + " h" + (b ? "" : " · not counted yet") + "</span></div></div>";
     }).join("") + "</div></div>";
+    var picks = sorted.filter(function (t) { var b = band(t); return b && b.key !== "human"; }).slice(0, 3);
+    if (picks.length) {
+      html += '<div class="block survey-next"><h3>Map a task in a Workflow Field Survey</h3>' +
+        '<p class="note">Pick one task to explore step by step: map how it runs today, decide what people and AI each do, and build a first tool together.</p>' +
+        '<div class="survey-links">' + picks.map(function (t) {
+          var q = "?task=" + encodeURIComponent(t.name.trim()) + "&hours=" + encodeURIComponent(num(t.hours)) +
+            "&aud=" + encodeURIComponent(audit.audience || "") + "&id=" + encodeURIComponent(audit.id || "");
+          return '<a class="btn" href="/field-walk/' + q + '">' + esc(t.name.trim() || "Untitled task") + " →</a>";
+        }).join("") + "</div></div>";
+    }
     $("results").innerHTML = html;
   }
 
