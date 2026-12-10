@@ -12,7 +12,7 @@ participant who presses **Send to Stu** shows up in your Sheet.
 
 1. In the Sheet, choose **Extensions → Apps Script**.
 2. Delete the few lines that are already there.
-3. Open `time-audit/sheet/Code.gs` from this folder, copy all of it, and paste it in.
+3. Open `session/sheet/Code.gs` from this folder, copy all of it, and paste it in.
 4. Click the save icon. If it asks for a project name, use **Time Audit receiver**.
 
 ## 3. Create the tabs (and give permission)
@@ -38,7 +38,7 @@ the Sheet through that address. Opening it in a browser just shows
 
 ## 5. Put the address in the tool
 
-In `time-audit/config.js`, paste the address between the quotes:
+In `session/config.js`, paste the address between the quotes:
 
 ```js
 sendTo: {

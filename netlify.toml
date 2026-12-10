@@ -1,7 +1,8 @@
-# beoutside.life is a plain static site: no build step.
-# Netlify publishes the repo root as-is.
+# beoutside.life is a plain static site. The only build step writes the
+# password rule for /session/ (see scripts/make-headers.js).
 [build]
   publish = "."
+  command = "node scripts/make-headers.js"
 
 [[headers]]
   for = "/*"
@@ -15,8 +16,16 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# The Field Walk and the Time Audit are now one walkthrough.
+# The Time Audit and Field Walk are now Stu's private session tool at
+# /session/. Old public links go to the booking spot on the homepage.
 [[redirects]]
   from = "/field-walk/*"
-  to = "/time-audit/"
+  to = "/#contact"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/time-audit/*"
+  to = "/#contact"
+  status = 301
+  force = true

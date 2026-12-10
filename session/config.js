@@ -86,7 +86,7 @@ window.TIME_AUDIT_CONFIG = {
 
   // ── Sending results to your Google Sheet ──────────────────
   // Paste the web app address from Apps Script between the quotes
-  // (see time-audit/sheet/SETUP.md). Leave it empty and the Send
+  // (see session/sheet/SETUP.md). Leave it empty and the Send
   // button stays hidden; participants can still export files.
   sendTo: {
     url: "https://script.google.com/macros/s/AKfycbwjgUEv7mT_EcN8xutxUiqZhVwWloudoFkXQv8Ux4r-L1ZhUuRznVTDnGbuSl6icA/exec",
