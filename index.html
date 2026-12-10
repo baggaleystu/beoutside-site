@@ -96,6 +96,17 @@
 .photo-band em{color:#F2DDB4}
 
 
+/* story: the photo is the landscape */
+.story-walk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:80vh}
+.story-photo{align-self:stretch;position:relative;min-height:520px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.story-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-copy{padding:clamp(60px,8vw,120px) clamp(20px,5vw,96px) clamp(60px,8vw,120px) 0;max-width:680px}
+.story-copy h2{margin:18px 0 24px}
+.story-copy .body{font-size:18px;line-height:1.75;color:var(--muted)}
+.story-copy .body+.body{margin-top:16px}
+.story-copy .quote{margin-top:26px;padding-left:20px;border-left:3px solid var(--clay);font:italic 400 clamp(22px,2vw,28px)/1.35 var(--serif);color:var(--forest)}
+@media (max-width:860px){.story-walk{grid-template-columns:1fr}.story-photo{min-height:360px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.story-copy{padding:0 20px 72px}}
+
 /* who */
 .who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
 .who article{background:var(--card);border:1px solid var(--line);padding:clamp(28px,3.4vw,48px)}
@@ -166,6 +177,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="#journey">How it works</a>
       <a href="#services">How we work</a>
+      <a href="#story">Why Be Outside</a>
       <a href="#about">About Stu</a>
       <a class="btn" href="#contact">Book a session <span class="arr">→</span></a>
     </nav>
@@ -325,6 +337,18 @@
 
 
 
+
+<section class="story-walk" id="story">
+  <div class="story-photo grain"><img src="images/film-san-juan-kayaks.jpg" alt="Boats pulled up on a sandbar below red cliffs on the San Juan River, shot on film" loading="lazy"></div>
+  <div class="story-copy">
+    <p class="eyebrow">Why "Be Outside"</p>
+    <h2>The point isn't the tool. <em>It's the time.</em></h2>
+    <p class="body">Be Outside is named for what the hours are for. Every engagement starts with the work that keeps your people stuck at their desks, and ends with a plan for where the recovered time goes: to customers, to students, to each other, or simply outside.</p>
+    <p class="body">It's also how we work. Sessions are hands-on and built around your real workflow, with breathing room built in. Stu spent years taking his classes out of the classroom to learn. The same idea now shapes how he helps schools and businesses work.</p>
+    <p class="quote">Don't wait for summer vacation.</p>
+    <p style="margin-top:28px"><a class="tlink" href="#contact">Book a working session →</a></p>
+  </div>
+</section>
 
 <section class="sec" id="about">
   <div class="wrap about">
