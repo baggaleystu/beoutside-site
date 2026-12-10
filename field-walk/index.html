@@ -80,7 +80,7 @@ body.fac .facbar{display:flex}
 .wp.done .num,.wp.here .num{fill:#fff}
 .wp .lbl{font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.07em;text-transform:uppercase;fill:var(--muted);text-anchor:middle}
 .wp.here .lbl{fill:var(--route)}
-@media (max-width:800px){.wp .lbl{display:none}.route svg{height:56px}}
+@media (max-width:480px){.wp .lbl{font-size:10px;letter-spacing:.04em}}
 </style>
 <nav class="route" aria-label="Survey route"><svg id="routeSvg" role="list"></svg></nav>
 
@@ -171,23 +171,32 @@ body.fac .station h2{font-size:clamp(34px,4.4vw,50px)}
   </aside>
 </section>
 
-<!-- 1 OBSERVE -->
+<!-- 1 MAP -->
 <section class="station" data-i="1" aria-labelledby="h1">
   <div>
-    <p class="kicker ml"><b>WP 01</b> Observe · Current-state workflow</p>
+    <p class="kicker ml"><b>WP 01</b> Map · Current-state workflow</p>
     <h2 id="h1">Map the workflow <em>as it really runs.</em></h2>
-    <p class="lead">Think back to the last time <strong data-show="need">this task</strong> happened. List each step in order, including handoffs, waiting, copying and workarounds. Describe what happened, not what should happen.</p>
+    <p class="lead">Think back to the last time <strong data-show="need">this task</strong> happened. List each step in order, including handoffs, waiting and workarounds. Describe what happened, not what should happen.</p>
     <div class="sheet">
       <label class="q">Current-state steps</label>
       <ol id="steps" class="steps"></ol>
       <button class="soft" type="button" id="addStep">+ Add a step</button>
+      <label class="q gap" for="w1" style="margin-top:22px">Why does it take as long as it does?</label>
+      <textarea id="w1" data-k="w1" placeholder="We start from a blank page every time"></textarea>
+      <label class="q gap" for="rem">What process do you already have that runs smoothly and feels similar?</label>
+      <div class="chips" id="remEx">
+        <button class="chip" type="button">A checklist we already follow</button>
+        <button class="chip" type="button">A template someone else maintains</button>
+        <button class="chip" type="button">A recipe with the same steps every time</button>
+      </div>
+      <textarea id="rem" data-k="rem" placeholder="Our field trip checklist"></textarea>
     </div>
-    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next id="noticeNext">Continue →</button></div>
+    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next id="noticeNext">Choose a focus step →</button></div>
   </div>
   <aside class="side">
-    <div class="facnote"><b>Facilitator</b><ul><li>Ask them to show you the last real example, on screen if possible.</li><li>Listen for waiting, re-typing and "then I check with…"</li><li>Ask what already works and should stay.</li></ul></div>
-    <figure class="panel"><img src="../images/film-iris.jpg" alt="An iris in close detail"><figcaption class="cap ml"><span>WP 01</span><span>Observe</span></figcaption></figure>
-    <div class="panel"><div class="body"><b>Observe before you fix</b>The real workflow is rarely the documented one. Capturing it honestly shows where time and attention actually go.</div></div>
+    <div class="facnote"><b>Facilitator</b><ul><li>Ask them to show you the last real example, on screen if possible.</li><li>Listen for waiting, re-typing and "then I check with…"</li><li>The similar process they name usually decides the tool's format: a checklist, a template or a recipe.</li></ul></div>
+    <figure class="panel"><img src="../images/film-iris.jpg" alt="An iris in close detail"><figcaption class="cap ml"><span>WP 01</span><span>Map</span></figcaption></figure>
+    <div class="panel"><div class="body"><b>Observe before you fix</b>Workflows rarely run the way they're documented. Mapping what actually happens shows where the time and attention go.</div></div>
   </aside>
 </section>
 <style>
@@ -198,60 +207,13 @@ body.fac .station h2{font-size:clamp(34px,4.4vw,50px)}
 .steps .x:hover{background:var(--paper)}
 </style>
 
-<!-- 2 QUESTION -->
-<section class="station" data-i="2" aria-labelledby="h2">
+<!-- 2 FOCUS -->
+<section class="station full" data-i="2" aria-labelledby="h2">
   <div>
-    <p class="kicker ml"><b>WP 02</b> Question · Opportunity framing</p>
-    <h2 id="h2">Ask the questions <em>that open options.</em></h2>
-    <p class="lead">Good opportunity questions come before solutions. Answer one or two.</p>
-    <div class="sheet">
-      <label class="q" for="w1">Why does this take as long as it does?</label><textarea id="w1" data-k="w1" placeholder="We rewrite the same sections every week"></textarea>
-      <label class="q gap" for="w2">What would change if a solid first draft were already done?</label><textarea id="w2" data-k="w2" placeholder="I'd spend my time checking instead of starting from a blank page"></textarea>
-      <label class="q gap" for="w3">Who else does a version of this task?</label><textarea id="w3" data-k="w3" placeholder="Every grade-level team writes their own"></textarea>
-    </div>
-    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next>Continue →</button></div>
-  </div>
-  <aside class="side">
-    <div class="facnote"><b>Facilitator</b><ul><li>Stay curious. Don't solve yet.</li><li>"Who else does this?" often turns one tool into a team tool.</li></ul></div>
-    <figure class="panel"><img src="../images/film-hawthorn-sky.jpg" alt="Hawthorn branches against an open sky"><figcaption class="cap ml"><span>WP 02</span><span>Question</span></figcaption></figure>
-    <div class="panel"><div class="body"><b>Frame before you build</b>Open questions keep a team from locking onto the first idea, and often show the same problem exists across several roles.</div></div>
-  </aside>
-</section>
-
-<!-- 3 CONNECT -->
-<section class="station" data-i="3" aria-labelledby="h3">
-  <div>
-    <p class="kicker ml"><b>WP 03</b> Connect · Proven patterns</p>
-    <h2 id="h3">Find a pattern <em>that already works.</em></h2>
-    <p class="lead">The best solutions borrow from processes your people already trust. Name one that runs smoothly, at work or anywhere else.</p>
-    <div class="sheet">
-      <label class="q" for="rem">This is similar to…</label>
-      <div class="chips" id="remEx">
-        <button class="chip" type="button">a checklist we already follow</button>
-        <button class="chip" type="button">a template someone else maintains</button>
-        <button class="chip" type="button">a recipe with the same steps every time</button>
-        <button class="chip" type="button">a colleague who always has a first draft ready</button>
-      </div>
-      <textarea id="rem" data-k="rem" placeholder="Our field trip checklist"></textarea>
-      <label class="q gap" for="rem2">What makes that process reliable?</label>
-      <textarea id="rem2" data-k="rem2" placeholder="Same steps every time, and we only fill in what's new"></textarea>
-    </div>
-    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next>Choose a focus step →</button></div>
-  </div>
-  <aside class="side">
-    <div class="facnote"><b>Facilitator</b><ul><li>Their answer here becomes the shape of the tool: a checklist, a template, a recipe.</li><li>Ask: "What would make this as easy as that?"</li></ul></div>
-    <figure class="panel"><img src="../images/film-rabbitbrush.jpg" alt="Rabbitbrush in autumn"><figcaption class="cap ml"><span>WP 03</span><span>Connect</span></figcaption></figure>
-    <div class="panel"><div class="body"><b>Reuse what's trusted</b>A familiar pattern lowers the learning curve and makes adoption far more likely than a brand-new system.</div></div>
-  </aside>
-</section>
-
-<!-- 4 FOCUS -->
-<section class="station full" data-i="4" aria-labelledby="h4">
-  <div>
-    <p class="kicker ml"><b>WP 04</b> Focus · Scope one step</p>
-    <h2 id="h4">Scope <em>one</em> step. That's the summit.</h2>
-    <p class="lead">Don't try to fix the whole workflow at once. Pick the single step that costs the most time or attention. Then mark up the map: circle, annotate or draw on it with a finger, mouse or stylus.</p>
-    <div class="facnote" style="margin-bottom:16px"><b>Facilitator</b>Hand them the iPad and let them circle it. Ask: "If only this step got easier, would it be worth it?"</div>
+    <p class="kicker ml"><b>WP 02</b> Focus · Scope one step</p>
+    <h2 id="h2">Scope <em>one</em> step. That's the summit.</h2>
+    <p class="lead">Pick the step that costs the most time or attention. Mark up the map with a finger, mouse or stylus, then look at what the playbook recommends for that kind of work.</p>
+    <div class="facnote" style="margin-bottom:16px"><b>Facilitator</b>Hand them the iPad and let them circle the step. Ask: "If only this step got easier, would it be worth it?" Then read "Human responsibility" aloud and ask which AI tools their organization has approved.</div>
     <div class="chips" id="pick" role="group" aria-label="Choose a focus step"></div>
     <div class="mapwrap">
       <svg id="sketchSvg" aria-hidden="true"></svg>
@@ -262,11 +224,15 @@ body.fac .station h2{font-size:clamp(34px,4.4vw,50px)}
         <button class="soft" type="button" id="clearBtn">Clear markup</button>
       </div>
     </div>
-    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next id="sketchNext">Open the playbook →</button></div>
+    <div id="guideWrap" hidden>
+      <article class="guide sheet" id="guide" style="margin-top:24px"></article>
+      <p class="hint" style="margin-top:12px">A different use case fits better?</p><div id="otherGuides" class="chips"></div>
+    </div>
+    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next id="sketchNext">Build it together →</button></div>
   </div>
 </section>
 <style>
-.mapwrap{position:relative;height:clamp(440px,60vh,640px);background:var(--sheet);border:1px solid var(--line);border-radius:3px;overflow:hidden;-webkit-user-select:none;user-select:none}
+.mapwrap{position:relative;height:clamp(420px,56vh,600px);background:var(--sheet);border:1px solid var(--line);border-radius:3px;overflow:hidden;-webkit-user-select:none;user-select:none}
 .mapwrap svg,.mapwrap canvas{position:absolute;inset:0;width:100%;height:100%}
 .mapwrap canvas{touch-action:none;cursor:crosshair}
 .tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -286,25 +252,6 @@ body.fac .station h2{font-size:clamp(34px,4.4vw,50px)}
 .m-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;fill:var(--slate)}
 .m-tag{font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .m-n{font:700 12px 'Barlow Condensed',sans-serif;fill:var(--slate)}
-</style>
-
-<!-- 5 PLAYBOOK -->
-<section class="station" data-i="5" aria-labelledby="h5">
-  <div>
-    <p class="kicker ml"><b>WP 05</b> Research · Solution playbook</p>
-    <h2 id="h5">What the playbook says about <em data-show="picked">this step</em></h2>
-    <p class="lead">Each playbook entry comes from the patterns Stu sees most often in schools and businesses: how to recognize the opportunity, where AI can assist, what stays with people, and where to start.</p>
-    <article class="guide sheet" id="guide"></article>
-    <p class="hint" style="margin-top:12px">A different use case fits better?</p><div id="otherGuides" class="chips"></div>
-    <div class="actions"><button class="soft" type="button" data-prev>Back to the map</button><button class="go" type="button" data-next>Design the roles →</button></div>
-  </div>
-  <aside class="side">
-    <div class="facnote"><b>Facilitator</b><ul><li>Read "Human responsibility" aloud. It builds trust.</li><li>Ask what their organization's AI and privacy rules are, and which tools are approved.</li></ul></div>
-    <figure class="panel"><img src="../images/film-petunias-pansies.jpg" alt="Petunias and pansies in a garden bed"><figcaption class="cap ml"><span>WP 05</span><span>Research</span></figcaption></figure>
-    <div class="panel"><div class="body"><b>Evidence over excitement</b>Every recommendation pairs an AI use with a named human responsibility and a safeguard. That's what keeps a tool useful and trusted.</div></div>
-  </aside>
-</section>
-<style>
 .guide .uc{font-size:13px;color:var(--route);margin-bottom:6px}
 .guide h3{font-size:30px;margin-bottom:16px}
 .guide dl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);border-top:1px solid var(--line)}
@@ -313,49 +260,25 @@ body.fac .station h2{font-size:clamp(34px,4.4vw,50px)}
 @media (max-width:600px){.guide dl{grid-template-columns:1fr}.guide dt{border-bottom:0;padding-bottom:0}}
 </style>
 
-<!-- 6 ROLES -->
-<section class="station" data-i="6" aria-labelledby="h6">
+<!-- 3 BUILD -->
+<section class="station" data-i="3" aria-labelledby="h3">
   <div>
-    <p class="kicker ml"><b>WP 06</b> Design · Human and AI roles</p>
-    <h2 id="h6">Decide who does what, <em>and what's protected.</em></h2>
-    <p class="lead">Assign a role to each step, name the review checkpoint, and decide where the recovered time should go.</p>
+    <p class="kicker ml"><b>WP 03</b> Build · Roles and first tool</p>
+    <h2 id="h3">Build the first version <em>together.</em></h2>
+    <p class="lead">Decide what people and AI each do. Your answers become tool instructions you can edit together, paste into the AI tool your organization has approved, and test.</p>
     <div class="sheet">
       <label class="q">Role for each step</label>
       <p class="hint">Tap to change: <b>AI-assisted</b> (a person reviews), <b>Human-led</b>, or <b>No change</b>.</p>
       <ul class="roles" id="roles"></ul>
-      <label class="q gap" for="guard">Human review checkpoint: what must a person always verify?</label>
+      <label class="q gap" for="guard">What must a person always check before it's used?</label>
       <textarea id="guard" data-k="guard"></textarea>
-      <label class="q gap" for="timeFor">Reinvestment: where should the recovered time go?</label>
+      <label class="q gap" for="timeFor">Where should the recovered time go?</label>
       <div class="chips" id="timeEx">
         <button class="chip" type="button">More time with students</button><button class="chip" type="button">Customers and clients</button><button class="chip" type="button">Team development</button><button class="chip" type="button">Time outside and at home</button>
       </div>
       <textarea id="timeFor" data-k="timeFor" placeholder="An extra hour each Friday with my team"></textarea>
     </div>
-    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next>Build it together →</button></div>
-  </div>
-  <aside class="side">
-    <div class="facnote"><b>Facilitator</b><ul><li>Most steps stay "No change." That's normal.</li><li>Get a specific answer on the review checkpoint. It goes straight into the tool's rules.</li></ul></div>
-    <div class="panel" style="height:380px;position:relative"><svg id="miniSketch" style="position:absolute;inset:0;width:100%;height:100%" aria-label="Your workflow map"></svg></div>
-    <div class="panel"><div class="body"><b>Keep people in charge</b>AI-assisted steps show in sage on your map. Each one still has a person who reviews it before anything goes out.</div></div>
-  </aside>
-</section>
-<style>
-.roles{list-style:none;padding:0;border-top:1px solid var(--line)}
-.roles li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.roles .t b{font:700 14px 'Barlow Condensed',sans-serif;color:var(--route);margin-right:8px}
-.roles .t.star::after{content:'Focus';margin-left:8px;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--route);border:1px solid var(--route);padding:1px 6px;border-radius:2px}
-.role{flex:none;border-radius:3px;border:1px solid var(--line);background:var(--sheet);padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;min-width:118px}
-.role[data-r=ai]{background:var(--sage);border-color:var(--sage);color:#fff}
-.role[data-r=you]{background:var(--slate);border-color:var(--slate);color:var(--paper)}
-</style>
-
-<!-- 7 BUILD -->
-<section class="station" data-i="7" aria-labelledby="h7">
-  <div>
-    <p class="kicker ml"><b>WP 07</b> Build · Co-create the first tool</p>
-    <h2 id="h7">Build the first version <em>together.</em></h2>
-    <p class="lead">Your answers have been turned into tool instructions. Edit them together until they sound right. Then copy them into the AI tool your organization has approved, try them on sample data, and note what to change.</p>
-    <div class="sheet">
+    <div class="sheet gap">
       <div class="row">
         <div><label class="q" for="tone">Voice and tone</label><input type="text" id="tone" data-k="tone" placeholder="Warm, clear and brief"></div>
         <div><label class="q" for="format">Output format</label><input type="text" id="format" data-k="format" placeholder="Short email with three sections"></div>
@@ -370,29 +293,35 @@ body.fac .station h2{font-size:clamp(34px,4.4vw,50px)}
     <div class="sheet gap">
       <label class="q">Test it before you trust it</label>
       <ul class="checks" id="checks">
-        <li><label><input type="checkbox" data-c="typ"> Tried a typical example with fictional or de-identified data</label></li>
-        <li><label><input type="checkbox" data-c="edge"> Tried a messy edge case (missing info, unusual request)</label></li>
-        <li><label><input type="checkbox" data-c="acc"> Checked the output for accuracy against what we know</label></li>
-        <li><label><input type="checkbox" data-c="flag"> Confirmed it flags missing details instead of guessing</label></li>
-        <li><label><input type="checkbox" data-c="priv"> Confirmed no private names or data were used</label></li>
+        <li><label><input type="checkbox" data-c="typ"> Tried a typical example with made-up data</label></li>
+        <li><label><input type="checkbox" data-c="edge"> Tried a messy example (missing info, unusual request)</label></li>
+        <li><label><input type="checkbox" data-c="acc"> Checked it for accuracy, and that it asks instead of guessing</label></li>
       </ul>
-      <label class="q gap" for="testNotes">What worked, and what to change next</label>
-      <textarea id="testNotes" data-k="testNotes" placeholder="Good structure. Too formal. Needs to ask for the lunch menu if it's missing."></textarea>
+      <label class="q gap" for="testNotes">What worked, and what to change</label>
+      <textarea id="testNotes" data-k="testNotes" placeholder="Good structure. Too formal. Should ask for the lunch menu if it's missing."></textarea>
       <label class="q gap" for="first">Pilot: how we'll try it for real</label>
       <textarea id="first" data-k="first"></textarea>
     </div>
     <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next>Generate field report →</button></div>
   </div>
   <aside class="side">
-    <div class="facnote"><b>Facilitator</b><ul><li>Open their approved AI tool on a second screen or tab.</li><li>Paste the instructions, then a made-up example. Read the result together.</li><li>Edit the instructions here, not in the AI tool, so the report keeps the final version.</li><li>Run the edge case. It's where trust is earned.</li></ul></div>
+    <div class="facnote"><b>Facilitator</b><ul><li>Most steps stay "No change." That's normal.</li><li>Get a specific answer on what a person checks. It goes straight into the tool's rules.</li><li>Open their approved AI tool in a second tab. Paste the instructions, then a made-up example, and read the result together.</li><li>Make edits here, not in the AI tool, so the report keeps the final version.</li></ul></div>
+    <div class="panel" style="height:360px;position:relative"><svg id="miniSketch" style="position:absolute;inset:0;width:100%;height:100%" aria-label="Your workflow map"></svg></div>
     <div class="panel"><div class="body"><b>Copy and paste, on purpose</b>These instructions work in ChatGPT, Claude, Gemini, Copilot or MagicSchool, so you can use whatever your organization already approves. Nothing you type here is sent to an AI service.</div></div>
-    <div class="panel"><div class="body"><b>Never use real private data while testing</b>Use made-up names and examples until your organization has approved the tool for real information.</div></div>
+    <div class="panel"><div class="body"><b>Never test with real private data</b>Use made-up names and examples until your organization has approved the tool for real information.</div></div>
   </aside>
 </section>
 <style>
+.roles{list-style:none;padding:0;border-top:1px solid var(--line)}
+.roles li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.roles .t b{font:700 14px 'Barlow Condensed',sans-serif;color:var(--route);margin-right:8px}
+.roles .t.star::after{content:'Focus';margin-left:8px;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--route);border:1px solid var(--route);padding:1px 6px;border-radius:2px}
+.role{flex:none;border-radius:3px;border:1px solid var(--line);background:var(--sheet);padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;min-width:118px}
+.role[data-r=ai]{background:var(--sage);border-color:var(--sage);color:#fff}
+.role[data-r=you]{background:var(--slate);border-color:var(--slate);color:var(--paper)}
 .buildhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .buildhead .soft{min-height:40px;padding:8px 12px;font-size:14px}
-.prompt{min-height:340px;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper)}
+.prompt{min-height:300px;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper)}
 .checks{list-style:none;padding:0}
 .checks li{padding:8px 0;border-bottom:1px dashed var(--line)}
 .checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:16px}
@@ -400,10 +329,10 @@ body.fac .station h2{font-size:clamp(34px,4.4vw,50px)}
 </style>
 
 <!-- 8 REPORT -->
-<section class="station full" data-i="8" aria-labelledby="h8">
+<section class="station full" data-i="4" aria-labelledby="h4">
   <div>
     <p class="kicker ml"><b>Summit</b> Deliverable · Field report</p>
-    <h2 id="h8">Your field report <em>is ready.</em></h2>
+    <h2 id="h4">Your field report <em>is ready.</em></h2>
     <p class="lead">Share it with your team, keep it as a planning record, or send it to Stu. He'll review it and reply with a recommended next step.</p>
     <article class="report sheet" id="report"></article>
     <div class="actions">
@@ -467,7 +396,7 @@ footer a{color:var(--slate)}
 
 <script>
 {
-const STOPS=["Trailhead","Observe","Question","Connect","Focus","Playbook","Roles","Build","Report"];
+const STOPS=["Trailhead","Map","Focus","Build","Report"];
 const LAST=STOPS.length-1;
 const EX={classroom:["Writing feedback on student work","The weekly family newsletter","Creating leveled reading passages","Planning next week's lessons"],
  school:["Turning screener data into intervention groups","Staff meeting notes and follow-ups","Coverage and scheduling","Compliance reports for the district"],
@@ -534,7 +463,7 @@ const GENERAL={id:"general",name:"General workflow support",marks:"The task repe
 
 const fresh=()=>({i:0,max:0,setting:"",steps:["","",""],picked:-1,roles:{},guide:"",ink:"",id:"BO-"+Math.random().toString(36).slice(2,6).toUpperCase(),prompt:"",promptEdited:false,checks:{}});
 let S=fresh();
-try{const s=JSON.parse(localStorage.getItem("bo-fieldsurvey")||"null");if(s&&typeof s==="object")S=Object.assign(fresh(),s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("bo-fieldsurvey")||"null");if(s&&typeof s==="object"){S=Object.assign(fresh(),s);if(S.i>4||S.max>4){S.i=Math.min(S.i,4);S.max=Math.min(S.max,4)}}}catch(e){}
 const save=()=>{try{localStorage.setItem("bo-fieldsurvey",JSON.stringify(S))}catch(e){}};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -565,7 +494,7 @@ function drawTopo(){const t=$("#topo"),W=innerWidth,H=innerHeight;t.setAttribute
 
 /* route strip */
 const routeSvg=$("#routeSvg");
-function routePts(){const W=routeSvg.clientWidth||1000,H=routeSvg.clientHeight||92,m=Math.min(30,W*.04);routeSvg.setAttribute("viewBox",`0 0 ${W} ${H}`);return STOPS.map((_,i)=>[m+i*((W-2*m)/LAST),H*.42+Math.sin(i*1.05+.4)*H*.17])}
+function routePts(){const W=routeSvg.clientWidth||1000,H=routeSvg.clientHeight||92,m=W<520?38:30;routeSvg.setAttribute("viewBox",`0 0 ${W} ${H}`);return STOPS.map((_,i)=>[m+i*((W-2*m)/LAST),H*.42+Math.sin(i*1.05+.4)*H*.17])}
 function seg(P,upto){let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<=upto;i++){const[a,b]=P[i-1],[c,e]=P[i];const mx=(a+c)/2;d+=` C${mx},${b} ${mx},${e} ${c},${e}`}return d}
 function drawRoute(){
  const P=routePts();
@@ -622,7 +551,7 @@ function workflowMap(svg,o={}){
 }
 function renderPick(){
  $("#pick").innerHTML=realSteps().map((s,k)=>`<button class="chip" type="button" data-p="${s.i}" aria-pressed="${s.i===S.picked}">${pad2(k+1)} · ${esc(s.t)}</button>`).join("");
- $$("#pick .chip").forEach(c=>c.addEventListener("click",()=>{S.picked=+c.dataset.p;S.guide="";if(!S.promptEdited)S.prompt="";save();renderPick();workflowMap($("#sketchSvg"));gate()}));
+ $$("#pick .chip").forEach(c=>c.addEventListener("click",()=>{S.picked=+c.dataset.p;S.guide="";if(!S.promptEdited)S.prompt="";save();renderPick();workflowMap($("#sketchSvg"));renderGuide();gate()}));
 }
 
 /* markup pad */
@@ -645,6 +574,7 @@ function matchGuide(){
  return best||GENERAL;
 }
 function renderGuide(){
+ const gw=$("#guideWrap");if(gw)gw.hidden=S.picked<0;
  const g=matchGuide();
  $("#guide").innerHTML=`<p class="uc ml">Playbook entry · Use case</p><h3>${esc(g.name)}</h3><dl>
  <dt>Signals</dt><dd>${esc(g.marks)}</dd><dt>Commonly found in</dt><dd>${esc(g.habitat)}</dd>
@@ -675,7 +605,7 @@ function buildPrompt(){
  L.push("");L.push("YOUR JOB");
  L.push(`Help me with this step: ${pk?pk.t:"[focus step]"}. Specifically, ${g.job}.`);
  if(aiSteps.length>1)L.push(`You may also help with: ${aiSteps.filter(t=>!pk||t!==pk.t).join("; ")}.`);
- if(val("rem"))L.push(`Work like ${val("rem")}${val("rem2")?": "+val("rem2"):""}.`);
+ if(val("rem"))L.push(`Follow the pattern of something that already works for us: ${val("rem")}.`);
  L.push("");L.push("WHAT I'LL GIVE YOU");
  L.push(val("inputs")||"My notes for this time, pasted below these instructions.");
  L.push("");L.push("WHAT TO GIVE BACK");
@@ -706,26 +636,24 @@ function reportText(){
  const g=matchGuide(),st=realSteps(),pk=st.find(s=>s.i===S.picked);const ck=Object.values(S.checks).filter(Boolean).length;
  return [`BE OUTSIDE FIELD REPORT · ${S.id}`,`Need: ${val("need")}`,`Organization: ${SETL[S.setting]||""}`,`Frequency: ${val("often")} · Time each: ${val("long")} · Who: ${val("who")}`,"",
  "CURRENT-STATE WORKFLOW",...st.map((s,k)=>`${k+1}. ${s.t}${s.i===S.picked?"  [FOCUS]":""}${S.roles[s.i]&&S.roles[s.i]!=="same"?"  ["+RL[S.roles[s.i]]+"]":""}`),"",
- "OPPORTUNITY QUESTIONS",val("w1")&&`Why it takes this long: ${val("w1")}`,val("w2")&&`If a first draft were done: ${val("w2")}`,val("w3")&&`Who else does this: ${val("w3")}`,"",
- "PROVEN PATTERN",val("rem"),val("rem2")&&`Why it works: ${val("rem2")}`,"",
+ `WHY IT TAKES THIS LONG: ${val("w1")}`,`SIMILAR PROCESS THAT WORKS: ${val("rem")}`,"",
  `FOCUS STEP: ${pk?pk.t:""}`,`PLAYBOOK: ${g.name}`,`Where AI assists: ${g.ai}`,`Human responsibility: ${g.human}`,`Safeguards: ${g.watch}`,"",
  `HUMAN REVIEW CHECKPOINT: ${val("guard")||g.human}`,`REINVESTMENT: ${val("timeFor")}`,"",
  "TOOL INSTRUCTIONS (v1)",S.prompt||buildPrompt(),"",
- `TESTING: ${ck} of 5 checks complete`,val("testNotes")&&`Notes: ${val("testNotes")}`,`PILOT: ${val("first")||g.first}`,"",
+ `TESTING: ${ck} of 3 checks complete`,val("testNotes")&&`Notes: ${val("testNotes")}`,`PILOT: ${val("first")||g.first}`,"",
  "RECOMMENDED NEXT STEP: Run the pilot with sample data first. Record how long the task takes today and again after two weeks. A person stays responsible for every final decision."].filter(x=>x!==false&&x!==undefined).join("\n");
 }
 function renderReport(){
  const g=matchGuide(),st=realSteps(),pk=st.find(s=>s.i===S.picked);const date=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});const ck=Object.values(S.checks).filter(Boolean).length;
- const qa=[["Why it takes this long",val("w1")],["If a first draft were done",val("w2")],["Who else does this",val("w3")]].filter(x=>x[1]);
  $("#report").innerHTML=`<div class="rp-head"><div><p class="k ml">Be Outside · Field report</p><h3>${esc(val("need"))}</h3></div><div class="rp-meta">Report ${esc(S.id)}<br>${esc(date)}<br>Prepared with Be Outside</div></div>
  <div class="rp-facts"><div><span>Organization</span><b>${esc(SETL[S.setting]||"—")}</b></div><div><span>Frequency</span><b>${esc(val("often")||"—")}</b></div><div><span>Time each</span><b>${esc(val("long")||"—")}</b></div><div><span>Who</span><b>${esc(val("who")||"—")}</b></div></div>
  <div class="rp-grid">
   <div><h4>Current-state workflow</h4><ol>${st.map((s,k)=>{const r=S.roles[s.i];return `<li><b>${pad2(k+1)}</b><span>${esc(s.t)}${s.i===S.picked?" ▲":""}</span>${r&&r!=="same"?`<span class="tag ${r}">${RL[r]}</span>`:""}</li>`}).join("")}</ol></div>
-  <div><h4>Opportunity questions</h4>${qa.map(([q,a])=>`<p><strong>${esc(q)}:</strong> ${esc(a)}</p>`).join("")||"<p>—</p>"}
-   <h4 style="margin-top:16px">Proven pattern</h4><p>${esc(val("rem")||"—")}${val("rem2")?". "+esc(val("rem2")):""}</p></div>
+  <div><h4>Why it takes this long</h4><p>${esc(val("w1")||"—")}</p>
+   <h4 style="margin-top:16px">Similar process that works</h4><p>${esc(val("rem")||"—")}</p></div>
   <div class="rp-wide rp-map"><svg id="rpMap"></svg>${S.ink?`<img src="${S.ink}" alt="Map markup from the session">`:""}</div>
   <div><h4>Focus step</h4><p>${esc(pk?pk.t:"—")}</p><h4 style="margin-top:16px">Playbook: ${esc(g.name)}</h4><p><strong>AI assists:</strong> ${esc(g.ai)}</p><p><strong>Human responsibility:</strong> ${esc(g.human)}</p><p><strong>Safeguards:</strong> ${esc(g.watch)}</p></div>
-  <div><h4>Human review checkpoint</h4><p>${esc(val("guard")||g.human)}</p><h4 style="margin-top:16px">Reinvestment of recovered time</h4><p>${esc(val("timeFor")||"—")}</p><h4 style="margin-top:16px">Testing</h4><p>${ck} of 5 checks complete${val("testNotes")?". "+esc(val("testNotes")):""}</p></div>
+  <div><h4>Human review checkpoint</h4><p>${esc(val("guard")||g.human)}</p><h4 style="margin-top:16px">Reinvestment of recovered time</h4><p>${esc(val("timeFor")||"—")}</p><h4 style="margin-top:16px">Testing</h4><p>${ck} of 3 checks complete${val("testNotes")?". "+esc(val("testNotes")):""}</p></div>
   <div class="rp-wide"><h4>Tool instructions · version 1</h4><div class="rp-prompt">${esc(S.prompt||buildPrompt())}</div></div>
   <div class="rp-wide rp-next"><h4>Pilot and next step</h4><p>${esc(val("first")||g.first)}</p><p>Record how long the task takes today, then measure again after two weeks. A person stays responsible for every final decision.</p></div>
  </div>
@@ -753,18 +681,17 @@ function show(i){
  $$(".station").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
  $$("[data-show]").forEach(el=>{const k=el.dataset.show;const t=k==="picked"?(S.steps[S.picked]||"").trim():val(k);el.textContent=t||(k==="picked"?"this step":"this task")});
  if(i===1)renderSteps();
- if(i===4){renderPick();requestAnimationFrame(()=>{workflowMap($("#sketchSvg"));sizePad()})}
- if(i>=5)renderGuide();
- if(i===6){renderRoles();requestAnimationFrame(()=>workflowMap($("#miniSketch"),{tags:true,mini:true}))}
- if(i===7)renderBuild();
- if(i===8)renderReport();
+ if(i===2){renderPick();requestAnimationFrame(()=>{workflowMap($("#sketchSvg"));sizePad()})}
+ if(i>=2)renderGuide();
+ if(i===3){renderRoles();renderBuild();requestAnimationFrame(()=>workflowMap($("#miniSketch"),{tags:true,mini:true}))}
+ if(i===4)renderReport();
  drawRoute();gate();
  const h=$(`.station[data-i="${i}"] h2`);if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}
  scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 $$("[data-next]").forEach(b=>b.addEventListener("click",()=>show(Math.min(S.i+1,LAST))));
 $$("[data-prev]").forEach(b=>b.addEventListener("click",()=>show(Math.max(S.i-1,0))));
-let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{drawTopo();drawRoute();if(S.i===4){workflowMap($("#sketchSvg"));sizePad()}if(S.i===6)workflowMap($("#miniSketch"),{tags:true,mini:true});if(S.i===8)workflowMap($("#rpMap"),{tags:true})},120)});ro.observe(document.body);
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{drawTopo();drawRoute();if(S.i===2){workflowMap($("#sketchSvg"));sizePad()}if(S.i===3)workflowMap($("#miniSketch"),{tags:true,mini:true});if(S.i===4)workflowMap($("#rpMap"),{tags:true})},120)});ro.observe(document.body);
 bindFields();renderSetting();renderNeedEx();drawTopo();show(Math.min(S.i,LAST));
 }
 </script>
