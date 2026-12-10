@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Walk | Be Outside</title>
+<meta name="claude:search" content="An interactive field walk that guides a visitor, step by step, from naming a need in their work to a finished field page sketching one workflow and how AI could help. It looks like a hand-kept nature journal on paper, with a winding trail map across the top, taped film photos, pencil sketching and trail stamps for each stop. Similar to a guided worksheet or a design-thinking canvas.">
+<meta name="description" content="Take a Field Walk through your own work: notice, wonder, sketch one task, check the field guide, and publish a field page you can act on. A Be Outside experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, a teacher walking beside you
+   IDEA: a field journal kept on a nature walk; the site is the walk
+   PICTURE: a winding trail map of eight stops, and the visitor's own sketch page
+   COLOUR and TYPE: forest slate, sage, sand on paper; Playfair for headings, Inter body, Caveat for the visitor's handwriting
+   LAYOUT: one stop per screen; trail map on top; journal page below with taped photos */
+:root{color-scheme:light dark;
+--paper:light-dark(#F7F4EF,#1B231F);--page:light-dark(#FFFDF8,#232D28);--ink:light-dark(#1E2820,#EDE7DA);--muted:light-dark(#5E655F,#B5B9AE);
+--slate:light-dark(#2C3A35,#D8EDE5);--sage:light-dark(#6B8C7A,#8FB3A0);--sand:light-dark(#C9B89A,#C9B89A);--dusk:light-dark(#8B7355,#D2B98F);
+--line:light-dark(#E3DBCC,#3A4740);--pencil:light-dark(#3B403C,#E6E0D2);--tape:light-dark(rgba(201,184,154,.55),rgba(201,184,154,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.08;text-wrap:balance;color:var(--slate)}
+.hand{font-family:Caveat,cursive;font-size:1.25em;line-height:1.25;color:var(--pencil)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+h2[tabindex]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,16px)}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:var(--slate);text-decoration:none}
+.top a.back{font-size:14px;color:var(--muted);text-decoration:none}
+.top a.back:hover{color:var(--slate)}
+</style>
+<header class="top">
+  <a class="brand" href="/">Be Outside</a>
+  <a class="back" href="/">← Back to beoutside.life</a>
+</header>
+
+<style>
+.trail{padding:0 max(5vw,16px);position:sticky;top:0;z-index:20;background:linear-gradient(var(--paper) 78%,transparent)}
+.trail svg{display:block;width:100%;height:96px;overflow:visible}
+.trail .path{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 10}
+.trail .walked{fill:none;stroke:var(--sage);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
+.stop{cursor:pointer}
+.stop circle{fill:var(--page);stroke:var(--line);stroke-width:2.5;transition:fill .3s,stroke .3s,r .3s}
+.stop.done circle{fill:var(--sage);stroke:var(--sage)}
+.stop.here circle{fill:var(--sand);stroke:var(--slate);r:15}
+.stop.locked{cursor:default}
+.stop text{font:600 11px Inter,sans-serif;fill:var(--muted);text-anchor:middle}
+.stop.here text{fill:var(--slate)}
+.stop .n{font:700 11px Inter,sans-serif;fill:var(--slate);dominant-baseline:central}
+.stop.done .n{fill:#fff}
+@media (max-width:700px){.stop text.lbl{display:none}.trail svg{height:56px}.stop circle{r:10}.stop.here circle{r:12}}
+</style>
+<nav class="trail" aria-label="Field Walk stops">
+  <svg id="map" role="list"></svg>
+</nav>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:8px max(5vw,16px) 80px}
+.station{display:none;animation:rise .5s ease both}
+.station.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;font-weight:600;color:var(--dusk);margin-bottom:10px}
+.station h2{font-size:clamp(34px,5.2vw,60px);font-weight:900;margin-bottom:16px}
+.station h2 em{font-weight:400}
+.lead{font-size:18px;color:var(--muted);max-width:60ch;margin-bottom:24px}
+.journal{position:relative;background:var(--page);border-radius:4px;padding:30px 28px 26px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px}
+.journal::before{content:'';position:absolute;top:-10px;left:42px;width:96px;height:24px;background:var(--tape);transform:rotate(-4deg)}
+label.q{display:block;font-weight:600;color:var(--slate);margin:6px 0 8px}
+.hint{font-size:14px;color:var(--muted);margin:-2px 0 10px}
+textarea,input[type=text],input[type=number]{width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);padding:6px 2px 8px;font-family:Caveat,cursive;font-size:26px;line-height:1.3;color:var(--pencil);resize:vertical}
+textarea{min-height:68px}
+textarea:focus,input:focus{outline:none;border-bottom-color:var(--sage)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 14px;font-size:15px;cursor:pointer;min-height:44px;transition:border-color .2s,background .2s,transform .15s}
+.chip:hover{border-color:var(--sage);transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:var(--slate);color:var(--paper);border-color:var(--slate)}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.row>div{flex:1 1 160px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.go{background:var(--slate);color:var(--paper);border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:16px;cursor:pointer;min-height:48px;transition:transform .15s,background .2s}
+.go:hover{transform:translateY(-2px)}
+.go:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.soft{background:none;border:1.5px solid var(--line);border-radius:999px;padding:12px 20px;font-size:15px;cursor:pointer;min-height:48px;color:var(--slate)}
+.soft:hover{border-color:var(--sage)}
+.side{position:relative}
+.snap{position:relative;background:#fff;padding:10px 10px 38px;box-shadow:0 14px 34px -18px rgba(0,0,0,.45);transform:rotate(2deg);margin:10px 8px 30px}
+.snap:nth-of-type(2){transform:rotate(-3deg);margin-left:22%}
+.snap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.snap figcaption{position:absolute;left:14px;right:14px;bottom:8px;font-family:Caveat,cursive;font-size:21px;color:#3B403C}
+.snap::before{content:'';position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:var(--tape);transform:rotate(3deg)}
+.note{background:var(--page);border-left:4px solid var(--sand);padding:16px 18px;margin-top:8px;font-size:15px;color:var(--muted)}
+.note b{color:var(--slate)}
+@media (max-width:860px){.station.on{grid-template-columns:1fr}.side{order:-1}.snap{max-width:420px}.snap:nth-of-type(2){display:none}}
+</style>
+<main id="walk">
+
+<!-- 0 TRAILHEAD -->
+<section class="station" data-i="0" aria-labelledby="h0">
+  <div>
+    <p class="kicker">Trailhead · Find your need</p>
+    <h2 id="h0">Every good walk starts with <em>why you came.</em></h2>
+    <p class="lead">Before we look at any tools, name the part of your work that feels heavy. This walk takes about 10 minutes, and you'll leave with a field page you can use.</p>
+    <div class="journal">
+      <label class="q">Where do you work?</label>
+      <div class="chips" id="setting" role="group" aria-label="Where do you work">
+        <button class="chip" type="button" data-v="classroom">In a classroom</button>
+        <button class="chip" type="button" data-v="school">Leading a school or district</button>
+        <button class="chip" type="button" data-v="business">Running a business or team</button>
+      </div>
+      <label class="q" for="need">If a helper could take one part of your week, what would it be?</label>
+      <p class="hint">Tap an example or write your own.</p>
+      <div class="chips" id="needEx"></div>
+      <textarea id="need" data-k="need" placeholder="Writing the weekly parent newsletter…"></textarea>
+      <div class="row" style="margin-top:14px">
+        <div><label class="q" for="often">How often?</label><input type="text" id="often" data-k="often" placeholder="Every Friday"></div>
+        <div><label class="q" for="long">How long each time?</label><input type="text" id="long" data-k="long" placeholder="About 2 hours"></div>
+      </div>
+    </div>
+    <div class="actions"><button class="go" type="button" data-next>Start walking</button></div>
+  </div>
+  <aside class="side">
+    <figure class="snap"><img src="../images/film-white-flowers-golden.jpg" alt="White wildflowers in golden light"><figcaption>Start where you are.</figcaption></figure>
+    <p class="note"><b>Why start with a need?</b> On a nature walk, kids notice more when they have a question. Tools come later. Your work comes first.</p>
+  </aside>
+</section>
+
+<!-- 1 NOTICE -->
+<section class="station" data-i="1" aria-labelledby="h1">
+  <div>
+    <p class="kicker">Stop 1 · Notice</p>
+    <h2 id="h1">What did you <em>see</em> the last time it happened?</h2>
+    <p class="lead">Walk back through the last real time you did <span class="hand" data-show="need">this task</span>. List each step, just as it happened, in order. Include the waiting, the copying and the workarounds.</p>
+    <div class="journal">
+      <label class="q">I noticed…</label>
+      <ol id="steps" class="steps"></ol>
+      <button class="soft" type="button" id="addStep">+ Add a step</button>
+    </div>
+    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next id="noticeNext">Keep walking</button></div>
+  </div>
+  <aside class="side">
+    <figure class="snap"><img src="../images/film-iris.jpg" alt="An iris up close"><figcaption>Look closer than usual.</figcaption></figure>
+    <p class="note"><b>Notice, don't fix.</b> Just write what happened. "Open last week's file. Copy the dates. Wait for Jen's numbers."</p>
+  </aside>
+</section>
+<style>
+.steps{list-style:none;padding:0;counter-reset:s;margin-bottom:12px}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--sage);display:grid;place-items:center;font:600 13px Inter;color:var(--sage)}
+.steps input{font-size:24px}
+.steps .x{flex:none;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;width:40px;height:40px;border-radius:50%}
+.steps .x:hover{background:var(--paper)}
+</style>
+
+<!-- 2 WONDER -->
+<section class="station" data-i="2" aria-labelledby="h2">
+  <div>
+    <p class="kicker">Stop 2 · Wonder</p>
+    <h2 id="h2">Now let yourself <em>wonder.</em></h2>
+    <p class="lead">Good questions come before good tools. Finish one or two of these, or write your own.</p>
+    <div class="journal">
+      <label class="q" for="w1">I wonder why…</label><textarea id="w1" data-k="w1" placeholder="…we rewrite the same sections every week"></textarea>
+      <label class="q" for="w2" style="margin-top:12px">I wonder what would happen if…</label><textarea id="w2" data-k="w2" placeholder="…the first draft was already waiting for me"></textarea>
+      <label class="q" for="w3" style="margin-top:12px">I wonder who else…</label><textarea id="w3" data-k="w3" placeholder="…does this same task on our team"></textarea>
+    </div>
+    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next>Keep walking</button></div>
+  </div>
+  <aside class="side">
+    <figure class="snap"><img src="../images/film-hawthorn-sky.jpg" alt="Hawthorn branches against the sky"><figcaption>Look up for a minute.</figcaption></figure>
+  </aside>
+</section>
+
+<!-- 3 REMINDS ME OF -->
+<section class="station" data-i="3" aria-labelledby="h3">
+  <div>
+    <p class="kicker">Stop 3 · It reminds me of</p>
+    <h2 id="h3">What does this <em>remind</em> you of?</h2>
+    <p class="lead">Connections are where ideas come from. Think of something that already runs smoothly, at work or at home.</p>
+    <div class="journal">
+      <label class="q" for="rem">This reminds me of…</label>
+      <div class="chips" id="remEx">
+        <button class="chip" type="button">a recipe card I follow every time</button>
+        <button class="chip" type="button">a checklist I never have to think about</button>
+        <button class="chip" type="button">a template someone else made</button>
+        <button class="chip" type="button">a coworker who always has a first draft ready</button>
+      </div>
+      <textarea id="rem" data-k="rem" placeholder="…the checklist we use for field trips"></textarea>
+      <label class="q" for="rem2" style="margin-top:12px">What makes that one work?</label>
+      <textarea id="rem2" data-k="rem2" placeholder="Same steps every time, and I just fill in the blanks"></textarea>
+    </div>
+    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next>Find a place to sit</button></div>
+  </div>
+  <aside class="side">
+    <figure class="snap"><img src="../images/film-rabbitbrush.jpg" alt="Rabbitbrush in fall"><figcaption>Patterns repeat.</figcaption></figure>
+  </aside>
+</section>
+
+<!-- 4 SIT AND SKETCH -->
+<section class="station" data-i="4" aria-labelledby="h4">
+  <div class="wide">
+    <p class="kicker">Stop 4 · Sit and sketch</p>
+    <h2 id="h4">Pick <em>one</em> thing to sketch closely.</h2>
+    <p class="lead">On a walk we don't sketch the whole forest, just one plant. Choose the one step that costs you the most. Then sketch it: draw, circle, or scribble right on the page.</p>
+    <div class="chips" id="pick" role="group" aria-label="Choose one step"></div>
+    <div class="sketchwrap journal" id="sketchwrap">
+      <svg id="sketchSvg" aria-hidden="true"></svg>
+      <canvas id="pad" aria-label="Sketch pad. Draw with your finger, mouse or pen."></canvas>
+      <div class="tools">
+        <button class="soft" type="button" id="penBtn" aria-pressed="true">✎ Pencil</button>
+        <button class="soft" type="button" id="eraseBtn" aria-pressed="false">Eraser</button>
+        <button class="soft" type="button" id="clearBtn">Clear my drawing</button>
+      </div>
+    </div>
+    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next id="sketchNext">Open the field guide</button></div>
+  </div>
+</section>
+<style>
+.station[data-i="4"].on,.station[data-i="7"].on{grid-template-columns:1fr}
+.sketchwrap{position:relative;height:clamp(420px,58vh,620px);padding:0;background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:22px 22px}
+.sketchwrap svg,.sketchwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.sketchwrap{-webkit-user-select:none;user-select:none}
+.sketchwrap canvas{touch-action:none;cursor:crosshair}
+.tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tools .soft{background:var(--page);min-height:44px;padding:8px 14px;font-size:14px}
+.tools .soft[aria-pressed=true]{border-color:var(--slate);color:var(--slate);font-weight:600}
+.sk-line{fill:none;stroke:var(--pencil);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 8;opacity:.5}
+.sk-stone{fill:var(--page);stroke:var(--pencil);stroke-width:1.6}
+.sk-txt{font-family:Caveat,cursive;font-size:21px;fill:var(--pencil)}
+.sk-big{fill:none;stroke:var(--dusk);stroke-width:2.4}
+.sk-bigtxt{font-family:Caveat,cursive;font-size:30px;font-weight:700;fill:var(--slate)}
+.sk-tag{font:600 12px Inter,sans-serif}
+.sk-title{font-family:'Playfair Display',serif;font-size:22px;font-style:italic;fill:var(--slate)}
+</style>
+
+<!-- 5 FIELD GUIDE -->
+<section class="station" data-i="5" aria-labelledby="h5">
+  <div>
+    <p class="kicker">Stop 5 · Check the field guide</p>
+    <h2 id="h5">What does the field guide say about <em class="hand" data-show="picked">this step</em>?</h2>
+    <p class="lead">Every field guide entry tells you how to recognize something, where it lives and what to watch out for. Here's the entry that best fits the step you sketched.</p>
+    <article class="guide journal" id="guide"></article>
+    <p class="hint" style="margin-top:12px">Not the right entry? <span id="otherGuides" class="chips" style="display:inline-flex;margin:6px 0 0"></span></p>
+    <div class="actions"><button class="soft" type="button" data-prev>Back to my sketch</button><button class="go" type="button" data-next>Add to my sketch</button></div>
+  </div>
+  <aside class="side">
+    <figure class="snap"><img src="../images/film-petunias-pansies.jpg" alt="Petunias and pansies"><figcaption>Know what you're looking at.</figcaption></figure>
+  </aside>
+</section>
+<style>
+.guide h3{font-size:28px;margin-bottom:4px}
+.guide .latin{font-family:Caveat,cursive;font-size:22px;color:var(--dusk);margin-bottom:12px}
+.guide dl{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px 18px;line-height:1.5}
+.guide dt{font-weight:600;color:var(--slate);font-size:14px;padding-top:2px}
+.guide dd{font-size:16px}
+@media (max-width:600px){.guide dl{grid-template-columns:1fr}.guide dd{margin-bottom:6px}}
+</style>
+
+<!-- 6 ADD TO SKETCH -->
+<section class="station" data-i="6" aria-labelledby="h6">
+  <div>
+    <p class="kicker">Stop 6 · Add to your sketch</p>
+    <h2 id="h6">Now add what you <em>learned.</em></h2>
+    <p class="lead">Go back to your sketch with the field guide in hand. Mark who does what, and decide the smallest thing worth trying.</p>
+    <div class="journal">
+      <label class="q">For each step, who leads?</label>
+      <p class="hint">Tap to switch: <b>AI drafts</b> (you still check it), <b>You decide</b>, or <b>Keep as is</b>.</p>
+      <ul class="roles" id="roles"></ul>
+      <label class="q" for="guard" style="margin-top:16px">What must a person always check?</label>
+      <textarea id="guard" data-k="guard" placeholder="Dates, names, anything we promise a family"></textarea>
+      <label class="q" for="first" style="margin-top:12px">The smallest thing I could try first</label>
+      <textarea id="first" data-k="first" placeholder="Turn my bullet notes into a first draft, using fake notes to test it"></textarea>
+      <label class="q" for="timeFor" style="margin-top:12px">If this worked, I'd spend the time back on…</label>
+      <div class="chips" id="timeEx">
+        <button class="chip" type="button">a walk outside</button><button class="chip" type="button">my students</button><button class="chip" type="button">my customers</button><button class="chip" type="button">dinner at home</button><button class="chip" type="button">my team</button>
+      </div>
+      <textarea id="timeFor" data-k="timeFor" placeholder="…lunch with my team on Fridays"></textarea>
+    </div>
+    <div class="actions"><button class="soft" type="button" data-prev>Back</button><button class="go" type="button" data-next>Publish my field page</button></div>
+  </div>
+  <aside class="side">
+    <div class="journal mini"><svg id="miniSketch" aria-label="Your sketch"></svg></div>
+    <p class="note" style="margin-top:16px"><b>Your sketch updates as you go.</b> Green tags are where AI could draft. Sand tags stay in your hands.</p>
+  </aside>
+</section>
+<style>
+.roles{list-style:none;padding:0}
+.roles li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.roles .t{font-family:Caveat,cursive;font-size:24px;color:var(--pencil)}
+.roles .t.star::after{content:' ★';color:var(--dusk);font-size:18px}
+.role{flex:none;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;min-width:108px}
+.role[data-r=ai]{background:var(--sage);border-color:var(--sage);color:#fff}
+.role[data-r=you]{background:var(--sand);border-color:var(--sand);color:#2C3A35}
+.mini{padding:0;height:360px}
+.mini svg{width:100%;height:100%}
+</style>
+
+<!-- 7 PUBLISH -->
+<section class="station" data-i="7" aria-labelledby="h7">
+  <div>
+    <p class="kicker">Stop 7 · Publish</p>
+    <h2 id="h7">Your field page is <em>ready.</em></h2>
+    <p class="lead">Kids publish their field journals so others can learn from them. Save yours, share it with your team, or send it to Stu and he'll write back with a next step.</p>
+    <article class="fieldpage journal" id="fieldpage"></article>
+    <div class="actions">
+      <button class="go" type="button" id="sendBtn">Send my field page to Stu</button>
+      <button class="soft" type="button" id="printBtn">Print or save as PDF</button>
+      <button class="soft" type="button" id="copyBtn">Copy as text</button>
+      <button class="soft" type="button" id="againBtn">Start a new walk</button>
+    </div>
+    <div id="sendBox" class="journal" hidden style="margin-top:18px">
+      <form id="sendForm" name="field-walk" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="field-walk">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <input type="hidden" name="fieldpage" id="fieldText">
+        <div class="row">
+          <div><label class="q" for="fname">Your name</label><input type="text" id="fname" name="name" required autocomplete="name"></div>
+          <div><label class="q" for="femail">Email</label><input type="text" id="femail" name="email" required autocomplete="email" inputmode="email"></div>
+        </div>
+        <p class="hint" style="margin-top:10px">Only your typed answers are sent, not your drawing. Please leave out student, client or customer names.</p>
+        <div class="actions"><button class="go" type="submit">Send to Stu</button><span id="sendMsg" role="status" class="hint"></span></div>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+.fieldpage{padding:34px clamp(20px,4vw,48px) 30px}
+.fp-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--slate);padding-bottom:12px;margin-bottom:18px}
+.fp-head h3{font-size:clamp(26px,3.4vw,38px)}
+.fp-head .meta{font-size:14px;color:var(--muted);text-align:right}
+.fp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 36px}
+.fp-grid h4{font:600 13px Inter,sans-serif;color:var(--dusk);margin-bottom:6px}
+.fp-grid p,.fp-grid li{font-family:Caveat,cursive;font-size:23px;line-height:1.3;color:var(--pencil)}
+.fp-grid ol{padding-left:22px}
+.fp-sketch{grid-column:1/-1;background:var(--paper);border-radius:4px;height:340px;position:relative}
+.fp-sketch svg,.fp-sketch img{position:absolute;inset:0;width:100%;height:100%}
+.stamps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stamp{width:62px;height:62px;border-radius:50%;border:2px dashed var(--sage);display:grid;place-items:center;text-align:center;font:700 9px/1.15 Inter;color:var(--sage);transform:rotate(-8deg);text-transform:uppercase;letter-spacing:.04em;padding:6px}
+@media (max-width:700px){.fp-grid{grid-template-columns:1fr}}
+@media print{.top,.trail,.actions,#sendBox,.kicker,.lead,.station h2{display:none!important}body{background:#fff}.fieldpage{box-shadow:none;background-image:none}main{padding:0}}
+</style>
+
+</main>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--slate)}
+</style>
+<footer><span><strong style="color:var(--slate)">Be Outside</strong> · Stu Baggaley, Learning Design, Technology &amp; AI Consultant</span><span>Don't wait for summer vacation. · <a href="/time-audit/">Time Audit</a> · <a href="/">Home</a></span></footer>
+
+<script>
+{
+const STOPS=['Trailhead','Notice','Wonder','Reminds me of','Sketch','Field guide','Add to sketch','Publish'];
+const EX={classroom:['Writing feedback on student work','The weekly parent newsletter','Making leveled reading passages','Planning next week\'s lessons'],
+ school:['Turning screener data into intervention groups','Staff meeting notes and follow-ups','Scheduling and coverage','Reports for the district'],
+ business:['Following up after client meetings','Writing quotes and estimates','Scheduling shifts','Answering the same customer questions']};
+const GUIDE=[
+ {id:'write',name:'The Recurring Draft',latin:'Scriptum repetitum',keys:['email','newsletter','letter','message','follow','reply','post','note','write','announce','update'],
+  marks:'You write something similar every week, from notes or a template, and the first sentence is the hardest part.',
+  habitat:'Newsletters, follow-up emails, parent notes, announcements, meeting recaps.',
+  ai:'Turn your bullet notes into a first draft in your voice and format.',
+  human:'Every fact, date, promise and the final tone. You hit send.',
+  watch:'Drafts that sound confident but guess at details. Never paste names or private information into a tool your school or business hasn\'t approved.',
+  first:'Write five bullet notes from a made-up week and ask for a draft in your template. Compare it to one you wrote.'},
+ {id:'feedback',name:'The Feedback Loop',latin:'Responsum rubricae',keys:['feedback','grade','grading','rubric','essay','writing','score','assess','revise','comment'],
+  marks:'You give the same kinds of comments again and again, and students wait days for them.',
+  habitat:'Writing feedback, rubric scoring, exit tickets, practice checks.',
+  ai:'A first pass against your rubric, with comments students can act on right away.',
+  human:'The final grade, and what you know about each student.',
+  watch:'Bias, and student privacy rules (FERPA and your district\'s data agreements). Test on samples you wrote yourself.',
+  first:'Paste your rubric and one sample you wrote, and see whether its feedback matches yours.'},
+ {id:'plan',name:'The Planning Thicket',latin:'Consilium densum',keys:['lesson','plan','planning','unit','curriculum','passage','level','standard','agenda','training'],
+  marks:'You rebuild plans, passages or agendas from scratch, and checking standards eats an evening.',
+  habitat:'Lesson plans, leveled texts, PD agendas, training outlines.',
+  ai:'Outlines, leveled versions and a check against the Utah Core or your standards.',
+  human:'Shaping it for the people in front of you.',
+  watch:'Made-up facts and wrong standards codes. Check every claim.',
+  first:'Ask for one passage at three reading levels on a topic you know well, then check it.'},
+ {id:'data',name:'The Data Pile',latin:'Numeri accumulati',keys:['data','report','scores','screener','spreadsheet','numbers','groups','intervention','sales','inventory'],
+  marks:'You copy numbers between sheets and sort them by hand to see who needs what.',
+  habitat:'Screener data, intervention groups, sales reports, inventory counts.',
+  ai:'Sorting, summarizing and flagging patterns so you can see the picture faster.',
+  human:'What the numbers mean, and every decision about a person.',
+  watch:'Math errors. Spot-check totals, and use de-identified data while you explore.',
+  first:'Make a fake sheet of 20 rows and ask for groups and a one-paragraph summary.'},
+ {id:'schedule',name:'The Calendar Knot',latin:'Nodus temporis',keys:['schedule','scheduling','calendar','shift','coverage','meeting','booking','appointment'],
+  marks:'Every change ripples, and you\'re the only one who can untangle it.',
+  habitat:'Shifts, coverage, meetings, appointments.',
+  ai:'Options that fit the rules you give it.',
+  human:'Priorities, fairness and the final call.',
+  watch:'Rules it ignores. Write your rules down first.',
+  first:'List your rules and three people\'s availability, and ask for two schedule options.'},
+ {id:'forms',name:'The Paperwork Moss',latin:'Charta ubique',keys:['quote','estimate','invoice','form','order','paperwork','permission','application','contract'],
+  marks:'You fill in the same blanks on the same forms, and small mistakes cost time.',
+  habitat:'Quotes, estimates, invoices, permission forms, orders.',
+  ai:'Filling a template from your notes and flagging anything missing.',
+  human:'Prices, terms and anything you sign.',
+  watch:'It should never invent a price or a term. It should flag gaps instead.',
+  first:'Give it a blank template and a fake job, and ask it to list what\'s missing.'},
+ {id:'answer',name:'The Echoing Question',latin:'Quaestio iterata',keys:['question','questions','answer','faq','customer','parent','call','support'],
+  marks:'People ask the same questions, and you answer them one at a time.',
+  habitat:'Customer questions, parent questions, front desk, support inboxes.',
+  ai:'Drafting answers from your own approved FAQ.',
+  human:'Anything new, sensitive or personal.',
+  watch:'Answers that go beyond what you\'ve approved.',
+  first:'Write your top ten questions and answers, then test it with a few new ones.'}
+];
+const GENERAL={id:'general',name:'The Everyday Task',latin:'Opus cotidianum',marks:'It repeats, it follows a pattern, and you can say when it\'s done.',habitat:'Almost anywhere work repeats.',ai:'A first draft, a sort or a checklist that gets you started.',human:'Judgment, relationships and the final say.',watch:'Private information and confident guesses.',first:'Try it on a made-up example before real work.'};
+
+let S={i:0,max:0,setting:'',steps:['','',''],picked:-1,roles:{},guide:'',ink:''};
+try{const s=JSON.parse(localStorage.getItem('bo-fieldwalk')||'null');if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('bo-fieldwalk',JSON.stringify(S))}catch(e){}};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=k=>(S[k]||'').trim();
+
+/* trail map */
+const map=$('#map');
+function pts(){const W=map.clientWidth||1000,H=map.clientHeight||96,m=Math.min(40,W*.05);map.setAttribute('viewBox',`0 0 ${W} ${H}`);return STOPS.map((_,i)=>{const x=m+i*((W-2*m)/(STOPS.length-1));const y=H*.45+Math.sin(i*1.15)*H*.18;return[x,y]})}
+function drawMap(){
+ const P=pts();let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,e]=P[i];const mx=(a+c)/2;d+=` C${mx},${b} ${mx},${e} ${c},${e}`}
+ map.innerHTML=`<path class="path" d="${d}"/><path class="walked" id="walked" d="${d}"/>`+P.map(([x,y],i)=>{
+  const cls=i===S.i?'here':i<=S.max?'done':'locked';
+  return `<g class="stop ${cls}" role="listitem" tabindex="${i<=S.max?0:-1}" data-go="${i}" aria-label="${STOPS[i]}${i===S.i?', current stop':''}"><circle cx="${x}" cy="${y}" r="13"/><text class="n" x="${x}" y="${y}" text-anchor="middle">${i===0?'⌂':i}</text><text class="lbl" x="${x}" y="${y+32}">${STOPS[i]}</text></g>`}).join('');
+ const w=$('#walked'),L=w.getTotalLength();w.style.strokeDasharray=L;w.style.strokeDashoffset=L*(1-S.max/(STOPS.length-1));
+ $$('.stop').forEach(g=>{const go=()=>{const n=+g.dataset.go;if(n<=S.max)show(n)};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+}
+
+/* fields */
+$$('[data-k]').forEach(el=>{el.value=S[el.dataset.k]||'';el.addEventListener('input',()=>{S[el.dataset.k]=el.value;save();gate()})});
+function chipFill(groupSel,target){$$(groupSel+' .chip').forEach(c=>c.addEventListener('click',()=>{const t=$(target);t.value=c.textContent;S[t.dataset.k]=t.value;save();gate()}))}
+function renderNeedEx(){const ex=EX[S.setting]||EX.classroom;$('#needEx').innerHTML=ex.map(t=>`<button class="chip" type="button">${esc(t)}</button>`).join('');chipFill('#needEx','#need')}
+$$('#setting .chip').forEach(c=>{c.setAttribute('aria-pressed',c.dataset.v===S.setting);c.addEventListener('click',()=>{S.setting=c.dataset.v;$$('#setting .chip').forEach(o=>o.setAttribute('aria-pressed',o===c));renderNeedEx();save();gate()})});
+renderNeedEx();chipFill('#remEx','#rem');chipFill('#timeEx','#timeFor');
+
+/* steps */
+function renderSteps(){
+ $('#steps').innerHTML=S.steps.map((s,i)=>`<li><input type="text" value="${esc(s)}" data-s="${i}" aria-label="Step ${i+1}" placeholder="${['Open last week\'s version','Copy in the new dates','Wait for numbers from a coworker','Rewrite the intro','Check it and send'][i]||'Another step'}"><button class="x" type="button" data-del="${i}" aria-label="Remove step ${i+1}">×</button></li>`).join('');
+ $$('#steps input').forEach(inp=>inp.addEventListener('input',()=>{S.steps[+inp.dataset.s]=inp.value;save();gate()}));
+ $$('#steps .x').forEach(b=>b.addEventListener('click',()=>{S.steps.splice(+b.dataset.del,1);if(!S.steps.length)S.steps=[''];S.picked=-1;save();renderSteps();gate()}));
+}
+$('#addStep').addEventListener('click',()=>{if(S.steps.length<10){S.steps.push('');save();renderSteps();$$('#steps input').pop().focus()}});
+const realSteps=()=>S.steps.map((t,i)=>({t:t.trim(),i})).filter(s=>s.t);
+
+/* gates */
+function gate(){
+ $('[data-i="0"] [data-next]').disabled=!(S.setting&&val('need'));
+ $('#noticeNext').disabled=realSteps().length<2;
+ $('#sketchNext').disabled=S.picked<0||!S.steps[S.picked]?.trim();
+}
+
+/* sketch drawing (auto) */
+function sketchSVG(svg,opts={}){
+ const W=svg.clientWidth||800,H=svg.clientHeight||480,st=realSteps();if(!st.length){svg.innerHTML='';return}
+ const n=st.length,pad=Math.max(96,W*.11),y0=H*.62,amp=Math.min(60,H*.1);
+ const small0=W<560;
+ const P=small0?st.map((s,k)=>[W*(k%2?0.68:0.32),Math.min(H-50,H*.42+k*((H*.55)/Math.max(1,n-1)))]):st.map((s,k)=>[pad+k*((W-2*pad)/Math.max(1,n-1||1)),y0+Math.sin(k*1.3)*amp]);
+ if(n===1)P[0]=[W/2,y0];
+ let d=`M${P[0][0]},${P[0][1]}`;for(let k=1;k<n;k++){const[a,b]=P[k-1],[c,e]=P[k];d+=` Q${(a+c)/2},${Math.min(b,e)-40} ${c},${e}`}
+ const small=W<560;
+ let out=`<text class="sk-title" x="24" y="40">${esc(val('need')||'My task')}</text><path class="sk-line" d="${d}"/>`;
+ st.forEach((s,k)=>{const[x,y]=P[k];const pick=s.i===S.picked;const r=pick?0:16;const lim=small?16:Math.max(12,Math.floor((W-2*pad)/Math.max(1,n-1)/11));const lbl=s.t.length>lim?s.t.slice(0,lim-1)+'…':s.t;
+  if(pick){const bx=Math.min(Math.max(x,small?W/2:150),W-(small?W/2:150)),by=small?110:Math.max(110,y-170);
+   out+=`<ellipse class="sk-big" cx="${x}" cy="${y}" rx="34" ry="26" transform="rotate(-6 ${x} ${y})"/><path class="sk-big" d="M${x},${y-28} Q${(x+bx)/2-30},${(y+by)/2} ${bx},${by+40}" stroke-dasharray="4 6"/>`
+   +`<ellipse class="sk-big" cx="${bx}" cy="${by}" rx="${small?118:150}" ry="52" style="stroke-width:3"/><text class="sk-bigtxt" x="${bx}" y="${by+9}" text-anchor="middle">${esc(s.t.length>28?s.t.slice(0,27)+'…':s.t)}</text>`;}
+  out+=`<path class="sk-stone" d="M${x-18},${y+4} q4,-16 18,-17 q16,0 19,15 q-2,12 -19,13 q-15,0 -18,-11z"/><text class="sk-txt" x="${x}" y="${y+40}" text-anchor="middle">${esc(lbl)}</text>`;
+  const r2=S.roles[s.i];if(opts.tags&&r2&&r2!=='same'){const ai=r2==='ai';out+=`<g transform="translate(${x-44},${y-48})"><rect width="88" height="24" rx="12" fill="${ai?'var(--sage)':'var(--sand)'}"/><text class="sk-tag" x="44" y="16" text-anchor="middle" fill="${ai?'#fff':'#2C3A35'}">${ai?'AI drafts':'You decide'}</text></g>`}
+ });
+ svg.innerHTML=out;
+}
+function renderPick(){
+ $('#pick').innerHTML=realSteps().map(s=>`<button class="chip" type="button" data-p="${s.i}" aria-pressed="${s.i===S.picked}">${esc(s.t)}</button>`).join('');
+ $$('#pick .chip').forEach(c=>c.addEventListener('click',()=>{S.picked=+c.dataset.p;S.guide='';save();renderPick();sketchSVG($('#sketchSvg'));gate()}));
+}
+
+/* freehand pad */
+const pad=$('#pad'),ctx=pad.getContext('2d');let drawing=false,erase=false,last=null;
+function sizePad(){const r=pad.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;pad.width=r.width*dpr;pad.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(S.ink){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=S.ink}}
+const pos=e=>{const r=pad.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+pad.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);pad.setPointerCapture(e.pointerId)});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.globalCompositeOperation=erase?'destination-out':'source-over';ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--pencil')||'#3B403C';ctx.lineWidth=erase?22:(e.pressure&&e.pointerType==='pen'?1+e.pressure*3:2.4);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+const endDraw=()=>{if(!drawing)return;drawing=false;try{S.ink=pad.toDataURL('image/png');save()}catch(e){}};
+pad.addEventListener('pointerup',endDraw);pad.addEventListener('pointercancel',endDraw);
+$('#penBtn').addEventListener('click',()=>{erase=false;$('#penBtn').setAttribute('aria-pressed','true');$('#eraseBtn').setAttribute('aria-pressed','false')});
+$('#eraseBtn').addEventListener('click',()=>{erase=true;$('#eraseBtn').setAttribute('aria-pressed','true');$('#penBtn').setAttribute('aria-pressed','false')});
+$('#clearBtn').addEventListener('click',()=>{ctx.clearRect(0,0,pad.width,pad.height);S.ink='';save()});
+
+/* field guide */
+function matchGuide(){
+ if(S.guide)return GUIDE.find(g=>g.id===S.guide)||GENERAL;
+ const text=((S.steps[S.picked]||'')+' '+val('need')).toLowerCase();let best=null,score=0;
+ GUIDE.forEach(g=>{const s=g.keys.reduce((n,k)=>n+(text.includes(k)?1:0),0);if(s>score){score=s;best=g}});
+ return best||GENERAL;
+}
+function renderGuide(){
+ const g=matchGuide();
+ $('#guide').innerHTML=`<h3>${esc(g.name)}</h3><p class="latin">${esc(g.latin)}</p><dl>
+ <dt>Field marks</dt><dd>${esc(g.marks)}</dd><dt>Where it lives</dt><dd>${esc(g.habitat)}</dd>
+ <dt>Where AI can help</dt><dd>${esc(g.ai)}</dd><dt>What stays human</dt><dd>${esc(g.human)}</dd>
+ <dt>Watch out for</dt><dd>${esc(g.watch)}</dd><dt>Try this first</dt><dd>${esc(g.first)}</dd></dl>`;
+ $('#otherGuides').innerHTML=GUIDE.filter(o=>o.id!==g.id).map(o=>`<button class="chip" type="button" data-g="${o.id}">${esc(o.name)}</button>`).join('');
+ $$('#otherGuides .chip').forEach(c=>c.addEventListener('click',()=>{S.guide=c.dataset.g;save();renderGuide()}));
+ if(!val('first')&&g.first){$('#first').placeholder=g.first}
+ if(!val('guard')){$('#guard').placeholder=g.human}
+}
+
+/* roles */
+const ROLE=['same','ai','you'],RL={same:'Keep as is',ai:'AI drafts',you:'You decide'};
+function renderRoles(){
+ $('#roles').innerHTML=realSteps().map(s=>{const r=S.roles[s.i]||'same';return `<li><span class="t ${s.i===S.picked?'star':''}">${esc(s.t)}</span><button class="role" type="button" data-s="${s.i}" data-r="${r}">${RL[r]}</button></li>`}).join('');
+ $$('.role').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.s,r=ROLE[(ROLE.indexOf(S.roles[i]||'same')+1)%3];S.roles[i]=r;save();renderRoles();sketchSVG($('#miniSketch'),{tags:true})}));
+}
+
+/* field page */
+function fieldText(){
+ const g=matchGuide(),st=realSteps();
+ return [`FIELD PAGE: ${val('need')}`,`Setting: ${{classroom:'Classroom',school:'School or district',business:'Business or team'}[S.setting]||''}`,`How often: ${val('often')}  ·  How long: ${val('long')}`,'',
+ 'I NOTICED',...st.map((s,k)=>`${k+1}. ${s.t}${s.i===S.picked?'  ★ sketched':''}${S.roles[s.i]&&S.roles[s.i]!=='same'?'  ['+RL[S.roles[s.i]]+']':''}`),'',
+ 'I WONDERED',val('w1')&&`Why ${val('w1')}`,val('w2')&&`What if ${val('w2')}`,val('w3')&&`Who else ${val('w3')}`,'',
+ 'IT REMINDS ME OF',val('rem'),val('rem2'),'',`FIELD GUIDE: ${g.name}`,`AI can help: ${g.ai}`,`Stays human: ${g.human}`,'',
+ 'A PERSON ALWAYS CHECKS',val('guard'),'','SMALLEST FIRST TRY',val('first')||g.first,'','TIME BACK GOES TO',val('timeFor')].filter(x=>x!==false&&x!==undefined).join('\n');
+}
+function renderPage(){
+ const g=matchGuide(),st=realSteps(),d=new Date();const date=d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+ const li=a=>a.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('');
+ $('#fieldpage').innerHTML=`<div class="fp-head"><h3>${esc(val('need'))}</h3><div class="meta">Field page · ${esc(date)}<br>${esc(val('often'))}${val('often')&&val('long')?' · ':''}${esc(val('long'))}</div></div>
+ <div class="fp-grid">
+  <div><h4>I noticed</h4><ol>${st.map(s=>`<li>${esc(s.t)}${s.i===S.picked?' ★':''}</li>`).join('')}</ol></div>
+  <div><h4>I wondered</h4><ul style="padding-left:20px">${li([val('w1')&&'why '+val('w1'),val('w2')&&'what if '+val('w2'),val('w3')&&'who else '+val('w3')])}</ul>
+   <h4 style="margin-top:14px">It reminds me of</h4><p>${esc(val('rem'))}${val('rem2')?' — '+esc(val('rem2')):''}</p></div>
+  <div class="fp-sketch"><svg id="fpSketch"></svg>${S.ink?`<img src="${S.ink}" alt="My drawing">`:''}</div>
+  <div><h4>Field guide: ${esc(g.name)}</h4><p>AI can help: ${esc(g.ai)}</p><p>Stays human: ${esc(g.human)}</p></div>
+  <div><h4>A person always checks</h4><p>${esc(val('guard'))||'—'}</p><h4 style="margin-top:14px">Smallest first try</h4><p>${esc(val('first')||g.first)}</p><h4 style="margin-top:14px">Time back goes to</h4><p>${esc(val('timeFor'))||'—'}</p></div>
+ </div>
+ <div class="stamps">${['Noticed','Wondered','Connected','Sketched','Looked it up','Added on','Published'].map(t=>`<span class="stamp">${t}</span>`).join('')}</div>`;
+ requestAnimationFrame(()=>sketchSVG($('#fpSketch'),{tags:true}));
+ $('#fieldText').value=fieldText();
+}
+$('#printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}});
+$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(fieldText());$('#copyBtn').textContent='Copied ✓'}catch(e){$('#copyBtn').textContent='Copy didn\'t work here'}setTimeout(()=>$('#copyBtn').textContent='Copy as text',2200)});
+$('#sendBtn').addEventListener('click',()=>{$('#sendBox').hidden=false;$('#fname').focus()});
+$('#againBtn').addEventListener('click',()=>{if(!confirmAgain())return;try{localStorage.removeItem('bo-fieldwalk')}catch(e){}location.reload()});
+function confirmAgain(){const b=$('#againBtn');if(b.dataset.sure){return true}b.dataset.sure='1';b.textContent='Tap again to clear this walk';setTimeout(()=>{delete b.dataset.sure;b.textContent='Start a new walk'},3000);return false}
+$('#sendForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('#sendMsg');$('#fieldText').value=fieldText();
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;msg.textContent='Sent. Stu will write back soon.';f.querySelector('button[type=submit]').disabled=true}
+ catch(err){msg.textContent='That didn\'t send from here. Please copy your field page and email it to stu@beoutside.life.'}});
+
+/* navigation */
+function show(i){
+ S.i=i;S.max=Math.max(S.max,i);save();
+ $$('.station').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));
+ $$('[data-show]').forEach(el=>{const k=el.dataset.show;const t=k==='picked'?(S.steps[S.picked]||'').trim():val(k);if(t)el.textContent=t});
+ if(i===1)renderSteps();
+ if(i===4){renderPick();requestAnimationFrame(()=>{sketchSVG($('#sketchSvg'));sizePad()})}
+ if(i===5)renderGuide();
+ if(i===6){renderRoles();requestAnimationFrame(()=>sketchSVG($('#miniSketch'),{tags:true}))}
+ if(i===7)renderPage();
+ drawMap();gate();
+ const h=$(`.station[data-i="${i}"] h2`);if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+ scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ if(location.hash!=='#stop-'+i)history.replaceState(null,'','#stop-'+i);
+}
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>show(Math.min(S.i+1,7))));
+$$('[data-prev]').forEach(b=>b.addEventListener('click',()=>show(Math.max(S.i-1,0))));
+const ro=new ResizeObserver(()=>{if(S.i===4){sketchSVG($('#sketchSvg'));sizePad()}if(S.i===6)sketchSVG($('#miniSketch'),{tags:true});drawMap()});ro.observe(document.body);
+const hm=location.hash.match(/^#stop-(\d)$/);show(hm&&+hm[1]<=S.max?+hm[1]:S.i);
+}
+</script>
+</body>
+</html>
