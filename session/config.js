@@ -10,7 +10,7 @@ window.TIME_AUDIT_CONFIG = {
 
   // ── Scoring ────────────────────────────────────────────────
   // AI-fit score = repeats + mistake cost + energy drain (0–6).
-  // "If AI got it wrong": an easy fix scores high, serious scores 0.
+  // "How critical is getting it right?": low stakes scores high, critical scores 0.
   scoring: {
     repetitive: { yes: 2, somewhat: 1, no: 0 },
     risk: { easy: 2, check: 1, serious: 0 },
