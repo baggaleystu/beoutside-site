@@ -159,6 +159,24 @@
 .price-row.has-f .fnd small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .price-notes{list-style:none;margin:22px 0 0;padding:0;color:var(--muted);font-size:15px}
 .price-notes li{margin:4px 0}
+.fstrip{margin:0 0 22px;padding:12px 16px;border-left:3px solid var(--clay);background:var(--card);font-size:15.5px;max-width:760px}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.way{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.way .k{font:400 clamp(24px,2.2vw,30px)/1.1 var(--serif);color:var(--head,var(--forest));margin:0}
+.way .d{color:var(--muted);font-size:15.5px;margin:0;flex:1}
+.way .p{margin:6px 0 0}
+.way .p b{display:block;font:400 clamp(22px,2vw,26px) var(--serif);color:var(--clay)}
+.way .p small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ways-extra{margin:18px 0 0;color:var(--muted);font-size:15.5px}
+.allprices{margin-top:26px;border-top:1px solid var(--line)}
+.allprices summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:14px;font:600 14px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+.allprices summary::-webkit-details-marker{display:none}
+.allprices summary::after{content:"+";font-size:20px;font-weight:400}
+.allprices[open] summary::after{content:"–"}
+.allprices .founding{margin-top:18px}
+@media (prefers-color-scheme:dark){html:not(.light-only) .allprices summary{color:var(--sand)}html:not(.light-only) .way .k{color:#F1F1F1}}
+@media (max-width:980px){.ways{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ways{grid-template-columns:1fr}.way{padding:20px 18px}}
 @media (max-width:760px){.price-group{grid-template-columns:1fr}.price-group>h3{padding-top:14px}}
 .svc-extra{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
 .svc-extra p:last-child{color:var(--muted);font-size:17px;max-width:70ch}
@@ -177,7 +195,7 @@
 @media (max-width:900px){.svc{grid-template-columns:1fr}.svc article,.svc article:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
 
 /* promises */
-.prom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);counter-reset:p}
+.prom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);counter-reset:p}
 .prom li{list-style:none;counter-increment:p;border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
 .prom li::before{content:counter(p,decimal-leading-zero);display:block;font:400 28px var(--serif);color:var(--sand);margin-bottom:14px}
 .prom b{display:block;font:400 22px/1.2 var(--serif);color:#fff;margin-bottom:8px}
@@ -315,6 +333,10 @@
 @media (max-width:420px){.site-nav .btn{padding:14px 16px;letter-spacing:.08em}.site-nav .btn .arr{display:none}}
 /* Keep the breathing button off the contact form on small screens */
 .leaf-btn.tuck{opacity:0;pointer-events:none;transform:translateY(12px)}
+
+/* Video loops: still image first, play when on screen, never for reduced motion */
+video.hero-bg{animation:none;object-position:74% 50%}
+.photo-band video.photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -325,7 +347,6 @@
     <nav class="site-nav" aria-label="Main">
       <a href="#journey">How it works</a>
       <a href="#build-for-you">We build it</a>
-      <a href="#services">How we work</a>
       <a href="#pricing">Pricing</a>
       <a href="#story">Why Be Outside</a>
       <a href="#about">About Stu</a>
@@ -334,7 +355,6 @@
         <div class="mnav-panel">
           <a href="#journey">How it works</a>
           <a href="#build-for-you">We build it</a>
-          <a href="#services">How we work</a>
           <a href="#pricing">Pricing</a>
           <a href="#story">Why Be Outside</a>
           <a href="#about">About Stu</a>
@@ -348,12 +368,12 @@
 
 <main>
 <section class="hero-walk grain">
-  <img class="hero-bg" src="images/mt-naomi-trail.webp" alt="" fetchpriority="high">
+  <video class="hero-bg loopvid" src="/video/trail.mp4" poster="/video/trail.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">A working session for your team</p>
       <h1>What could you do with a little more <em>breathing room?</em></h1>
-      <p class="lead">For businesses, schools and teams: find the work that keeps pulling your people back to their desks, build AI tools and workflows around how you actually work, with your team or for it, and put the time back where it matters.</p>
+      <p class="lead">Find the busywork. Build the tool together. Put the hours back where they matter.</p>
       <div class="btns">
         <a class="btn" href="#contact">Book a working session <span class="arr">→</span></a>
         <a class="btn line" href="#journey">See how it works</a>
@@ -378,22 +398,22 @@
     <div class="sec-head">
       <p class="eyebrow">The journey</p>
       <h2>Start with your world. Build from there.</h2>
-      <p class="lead">Most consultants build something and leave. We build it with your people, so the skill stays when I go.</p>
+      <p class="lead">We build it with your people, so the skill stays when I go.</p>
     </div>
       <article class="wstep" data-s="0">
         <img class="wstep-img" src="images/san-juan-canyon.webp" alt="The San Juan River winding through a sandstone canyon" loading="lazy">
-        <p class="n">01</p><h3>Notice the friction</h3><p>We list the recurring work, rate it, and see exactly where the hours go and which tasks are worth solving first.</p><p class="cap">Stop 1 · Time Audit</p>
+        <p class="n">01</p><h3>Notice the friction</h3><p>See where the hours go.</p><p class="cap">Stop 1 · Time Audit</p>
       </article>
       <article class="wstep" data-s="1">
         <img class="wstep-img" src="images/river-rafts-dawn.webp" alt="Rafts tied up at the river's edge at dawn" loading="lazy">
-        <p class="n">02</p><h3>Build the workflow together</h3><p>We map one real workflow, decide what people and AI each do, and build the first piece of it together in the same session.</p><p class="cap">Stop 2 · Build it together</p>
+        <p class="n">02</p><h3>Build the workflow together</h3><p>Build the first piece in the room.</p><p class="cap">Stop 2 · Build it together</p>
       </article>
       <article class="wstep" data-s="2">
         <img class="wstep-img" src="images/mt-naomi-hike.webp" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy">
-        <p class="n">03</p><h3>Use the time well</h3><p>We decide where the recovered hours go, to customers, your team or your students, and measure whether it worked.</p><p class="cap">Stop 3 · Use the time well</p>
+        <p class="n">03</p><h3>Use the time well</h3><p>Put the hours somewhere that matters.</p><p class="cap">Stop 3 · Use the time well</p>
       </article>
     <div class="jlinks">
-      <p>We walk through all three together, with your team, in one working session. No technical background needed.</p>
+      <p>One session. No tech background needed.</p>
       <a class="btn" href="#contact">Book a working session <span class="arr">→</span></a>
     </div>
   </div>
@@ -405,19 +425,19 @@
     <div class="sec-head">
       <p class="eyebrow">Or we'll build it for you</p>
       <h2>Custom tools and workflows, <em>built and handed over.</em></h2>
-      <p class="lead">Some teams want to learn to build. Others just want the problem solved. Stu designs and builds the tool or workflow, tests it with your people, and hands it over with training, so you own it.</p>
+      <p class="lead">Want it solved, not learned? Stu builds it, tests it with your people, and hands it over.</p>
     </div>
     <ol class="bfy-steps">
-      <li><b>Scope</b>A working session to map the workflow and agree on exactly what gets built.</li>
-      <li><b>Build</b>Stu builds it around the tools you already use: forms, spreadsheets, email, your LMS or CRM.</li>
-      <li><b>Test</b>Your people try it on real, non-sensitive work, and we fix what doesn't fit.</li>
-      <li><b>Hand over</b>Training, a short how-to, and the files. It's yours.</li>
+      <li><b>Scope</b>Agree on what gets built.</li>
+      <li><b>Build</b>Around the tools you already use.</li>
+      <li><b>Test</b>Your people try it. We fix what doesn't fit.</li>
+      <li><b>Hand over</b>Training and files. It's yours.</li>
     </ol>
     <p class="eyebrow" style="margin:clamp(48px,6vw,80px) 0 20px">Things Stu has built</p>
     <div class="bfy-proof">
-      <article><p class="k">Tool · Classroom</p><h3>Writing feedback tool</h3><p>Students paste a draft and get a score and specific next steps by category, while they're still ready to revise. Stu designed it; AI wrote the code.</p></article>
-      <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>An AI workflow that runs a full set of courses against the Utah Core and flags the weak spots to plan around. A colleague now uses it too.</p></article>
-      <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community feed for Utah teachers, run by learning teams. Built from scratch with AI and live today.</p><a class="tlink" href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
+      <article><p class="k">Tool · Classroom</p><h3>Writing feedback tool</h3><p>Students get a clear next step while they can still revise.</p></article>
+      <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
+      <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community app for Utah teachers. Built with AI, live today.</p><a class="tlink" href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
     </div>
     <div class="jlinks" style="border-color:rgba(0,0,0,.1)"><p>Have a workflow that should run itself?</p><a class="btn" href="#contact">Talk about a build <span class="arr">→</span></a></div>
   </div>
@@ -428,8 +448,8 @@
     <div>
       <p class="eyebrow sand">Proof it works</p>
       <h2>Built with the people who do the work.</h2>
-      <p>This approach started with Stu's sixth graders. They needed specific writing feedback while they were still ready to revise, so he designed a feedback tool for them, and AI wrote the code. Students got a clear next step right when they needed it, and went back and revised for real.</p>
-      <p>Same approach for your team: start with the work your people know best, build a tool they trust, and keep a person in charge of every decision.</p>
+      <p>It started with Stu's sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
+      <p>Same approach for your team. A person stays in charge of every decision.</p>
     </div>
     <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
     <div class="mock" id="mock" aria-hidden="true">
@@ -493,48 +513,31 @@
 
 
 <section class="photo-band grain" aria-label="AI takes the busywork. You take the walk.">
-  <img class="photo" src="images/bears-ears-ridge.webp" alt="A red-rock ridgeline above a green river valley in southern Utah" loading="lazy">
+  <video class="photo loopvid" src="/video/asters.mp4" poster="/video/asters.webp" muted loop playsinline preload="none" aria-label="Purple asters along a mountain trail"></video>
   <div class="wrap"><p>AI takes the busywork.<br><em>You take the walk.</em></p></div>
-</section>
-
-<section class="sec band" id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">How we work</p>
-      <h2>Ways to work together</h2>
-      <p class="lead">Learn to build it with your team, or have it built for you. Either way, your people end up owning the tools.</p>
-    </div>
-    <h3 class="svc-group">Build it with you</h3>
-    <div class="svc">
-      <article><p class="eyebrow">Flagship · Businesses &amp; teams</p><h3>Team Working Session</h3><p>Your team maps a real workflow and builds its first AI workflow together, then learns to build the next one on its own.</p><p class="foot">Half-day or full-day</p></article>
-      <article><p class="eyebrow">Schools</p><h3>Build-Your-Own-Workflow Workshop</h3><p>Teachers and staff build an AI workflow for a real school need in one day, with student privacy built in.</p><p class="foot">Half-day or full-day</p></article>
-      <article><p class="eyebrow">Schools &amp; districts · Ongoing</p><h3>Cohorts &amp; District Partnerships</h3><p>Coaches, leaders or whole districts build tools over a semester or a year, ending with a showcase of what people made.</p><p class="foot">Customized to you</p></article>
-    </div>
-    <h3 class="svc-group">Build it for you</h3>
-    <div class="svc two">
-      <article><p class="eyebrow">Custom build</p><h3>Tools &amp; Apps</h3><p>A tool built for one job your team does every week: feedback, quotes, reports, onboarding, scheduling.</p><p class="foot">Scoped together, then built</p></article>
-      <article><p class="eyebrow">Custom build</p><h3>Workflows &amp; Automations</h3><p>Connect the forms, spreadsheets and email you already use, so the routine steps run themselves and people handle the decisions.</p><p class="foot">Built on tools you already have</p></article>
-    </div>
-    <div class="svc-extra"><p class="eyebrow">Also</p><p><b>Retreats &amp; keynotes.</b> A working session paired with a guided walk in Cache Valley, or the talk <em>Don't Wait for Summer Vacation</em> for your conference.</p></div>
-    <p class="muted" style="font-size:16px;margin-top:28px;max-width:70ch">Every session builds in breathing room: a short breathing practice, a stretch, or a walk outside. It's shaped by Breathe for Change's Human Intelligence framework, where Stu earned his yoga and SEL facilitator certification.</p>
-  </div>
 </section>
 
 <section class="sec" id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Pricing</p>
+      <p class="eyebrow">Ways to work together</p>
       <h2>Clear prices. <em>No surprises.</em></h2>
-      <p class="lead">Start with one working session. Every build ends with a check-in, so you see the hours you got back.</p>
+      <p class="lead">Build it with us, or have it built. Either way, you own it.</p>
     </div>
-    <div class="founding" id="founding" hidden>
-      <p class="badge">Founding client</p>
-      <div><h3 id="foundingHead">30% off your first project</h3><p id="foundingTerms"></p></div>
-      <p class="spots" id="foundingSpots"></p>
-    </div>
-    <div class="price-groups" id="priceGroups"></div>
-    <ul class="price-notes" id="priceNotes"></ul>
-    <p style="margin-top:26px"><a class="btn" href="#contact">Book a working session <span class="arr">→</span></a></p>
+    <p class="fstrip" id="fstrip" hidden></p>
+    <div class="ways" id="ways"></div>
+    <p class="ways-extra"><b>Also:</b> retreats with a guided walk in Cache Valley, and the keynote <em>Don't Wait for Summer Vacation</em>.</p>
+    <details class="allprices">
+      <summary>See every price</summary>
+      <div class="founding" id="founding" hidden>
+        <p class="badge">Founding client</p>
+        <div><h3 id="foundingHead">30% off your first project</h3><p id="foundingTerms"></p></div>
+        <p class="spots" id="foundingSpots"></p>
+      </div>
+      <div class="price-groups" id="priceGroups"></div>
+      <ul class="price-notes" id="priceNotes"></ul>
+    </details>
+    <p style="margin-top:30px"><a class="btn" href="#contact">Book a working session <span class="arr">→</span></a></p>
   </div>
 </section>
 
@@ -546,10 +549,8 @@
     </div>
     <ol class="prom">
       <li><b>You stay in charge.</b><span>AI drafts. People decide.</span></li>
-      <li><b>You learn to build it.</b><span>The skill stays after the session ends.</span></li>
       <li><b>Your data stays safe.</b><span>We start with sample data and follow your privacy rules.</span></li>
       <li><b>Time back means time back.</b><span>We measure the hours, then protect them for people.</span></li>
-      <li><b>Every session breathes.</b><span>Breathing room is part of the plan, not an afterthought.</span></li>
     </ol>
     <p class="prom-note">Aligned with the values of <a href="https://prohumanai.utah.gov/" target="_blank" rel="noopener">Utah's Pro-Human AI Initiative</a>.</p>
   </div>
@@ -563,8 +564,8 @@
   <div class="story-copy">
     <p class="eyebrow">Why "Be Outside"</p>
     <h2>The point isn't the tool. <em>It's the time.</em></h2>
-    <p class="body">Be Outside is named for what the hours are for. Every engagement starts with the work that keeps your people stuck at their desks, and ends with a plan for where the recovered time goes: to customers, to students, to each other, or simply outside.</p>
-    <p class="body">It's also how we work. Sessions are hands-on and built around your real workflow, with breathing room built in. Stu spent years taking his classes out of the classroom to learn. The same idea now shapes how he helps schools and businesses work.</p>
+    <p class="body">Be Outside is named for what the hours are for: customers, students, each other, or simply outside.</p>
+    <p class="body">Stu spent years taking his classes outside to learn. Same idea, new work.</p>
     <p class="quote">Don't wait for summer vacation to feel like yourself again. The time is already in your week.</p>
     <p style="margin-top:28px"><a class="tlink" href="#contact">Book a working session →</a></p>
   </div>
@@ -577,8 +578,8 @@
       <h2>Hi, I'm Stu Baggaley.</h2>
       <p class="role">Learning Design, Technology &amp; AI Consultant for schools, districts &amp; businesses</p>
       <figure class="stu grain"><img class="photo" src="images/stu-on-trail.webp" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
-      <p class="body">I've spent more than 15 years teaching 2nd, 4th and 6th grade. I mentored more than 30 student teachers, served as a school leader in educational technology, built my own classroom tools with AI, and took hundreds of students down the San Juan River.</p>
-      <p class="body">I'm a Breathe for Change certified yoga and SEL facilitator, so my sessions teach human intelligence alongside artificial intelligence. The best tools don't come from vendors. They come from the people who know the work.</p>
+      <p class="body">15+ years in the classroom. 30+ student teachers mentored. Hundreds of students taken down the San Juan River. I build tools with AI, and I help people build their own.</p>
+      <p class="body">The best tools don't come from vendors. They come from the people who know the work.</p>
       <div class="creds">
         <div><b>M.Ed. Learning &amp; Technology</b>Western Governors University · Ed Tech Endorsement</div>
         <div><b>B.A. Elementary Education</b>Utah State University</div>
@@ -702,6 +703,13 @@
   return '<div class="price-group"><h3>'+esc(g.label)+'</h3><div>'+its.map(function(it){var fd=open?P.priceText(it,true):null;
    return '<div class="price-row'+(fd?" has-f":"")+'"><div><h4>'+esc(it.name)+'</h4><p>'+esc(it.desc)+'</p></div><div class="amt"><span class="std">'+esc(P.priceText(it,false))+'</span>'+(fd?'<span class="fnd"><small>'+esc(f.label)+'</small>'+esc(fd)+'</span>':'')+'</div></div>'}).join("")+'</div></div>'}).join("");
  document.getElementById("priceNotes").innerHTML=P.notes.map(function(n){return "<li>"+esc(n)+"</li>"}).join("");
+ var WAYS={start:["Start here","A 90-minute session: find the hours, build the first piece."],build:["Build","Workflows and custom tools, built and handed over."],train:["Train","Staff training, homeschool workshops and ready-to-use kits."],support:["Support","Office hours and updates as your tools grow."]};
+ function low(its,fd){var best=null;its.forEach(function(it){if(it.unit==="hour"||it.unit==="family")return;var v=fd?(it.foundingRange?it.foundingRange[0]:it.foundingFrom!=null?it.foundingFrom:it.founding):(it.range?it.range[0]:it.from!=null?it.from:it.price);if(v==null)return;if(!best||v<best.v)best={v:v,it:it}});return best}
+ document.getElementById("ways").innerHTML=P.groups.map(function(g){var its=P.items.filter(function(it){return it.group===g.key}),w=WAYS[g.key]||[g.label,""];
+  var sd=low(its,false),fd=open?low(its,true):null,many=its.filter(function(it){return it.unit!=="hour"}).length>1,per=function(b){return b&&b.it.unit==="month"?"/mo":""};
+  var main=fd||sd,price=main?(many?"from ":"")+P.money(main.v)+per(main):"";
+  return '<article class="way"><p class="k">'+esc(w[0])+'</p><p class="d">'+esc(w[1])+'</p><p class="p"><b>'+esc(price)+'</b>'+(fd&&sd?'<small>'+esc(f.label.toLowerCase())+' · standard '+(many?"from ":"")+esc(P.money(sd.v)+per(sd))+'</small>':'')+'</p></article>'}).join("");
+ var fs=document.getElementById("fstrip");if(open){fs.hidden=false;fs.innerHTML='<b>Founding clients:</b> '+f.percent+'% off your first project, through '+esc(P.untilText())+' · '+f.spotsLeft+' of '+f.spots+' spots open'}
 })();
 </script>
 <script>
@@ -770,6 +778,12 @@ build();
 <script>
 (function(){var m=document.querySelector('.mnav');if(m){m.addEventListener('click',function(e){if(e.target.closest('.mnav-panel a'))m.open=false});document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})}
 var lb=document.getElementById('leafBtn'),f=document.querySelector('#contact form');if(lb&&f&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){lb.classList.toggle('tuck',en.isIntersecting&&window.innerWidth<900)})},{threshold:0.05}).observe(f)}})();
+</script>
+
+<script>
+(function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,slow=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+document.querySelectorAll('video.loopvid').forEach(function(v){if(reduce||slow){v.removeAttribute('autoplay');v.pause();v.preload='none';return}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.15}).observe(v)}else v.play()})})();
 </script>
 </body>
 </html>
