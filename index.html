@@ -180,14 +180,77 @@
 .thanks{display:none;font:400 30px var(--serif);color:var(--forest)}
 @media (max-width:820px){.contact,.contact .row{grid-template-columns:1fr}}
 
-/* breathe */
-.breathe-btn{position:fixed;right:22px;bottom:22px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-size:14px;color:var(--forest);cursor:pointer;box-shadow:0 10px 30px -16px rgba(0,0,0,.4)}
-.breathe{position:fixed;inset:0;z-index:100;background:rgba(29,42,35,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff}
-.breathe.on{display:flex}
-.breathe-circle{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--sand),rgba(214,188,142,.2));transform:scale(.6);transition:transform 4s ease-in-out}
-.breathe-word{font:400 38px var(--serif)}
-.breathe-count{font-size:15px;opacity:.75}
-.breathe-close{position:absolute;top:24px;right:24px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:10px 18px;border-radius:2px;cursor:pointer}
+/* breathe: a leaf in the corner opens a short guided breath */
+.leaf-btn{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;border:0;background:var(--forest);color:#F2DDB4;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -12px rgba(16,24,19,.55);transition:transform .3s ease,background .3s}
+.leaf-btn:hover{transform:translateY(-2px) rotate(-6deg);background:var(--deep)}
+.leaf-btn svg{width:26px;height:26px}
+.leaf-btn::after{content:"Take a breath";position:absolute;right:68px;white-space:nowrap;background:var(--card);color:var(--forest);font:500 13px var(--sans);padding:8px 12px;border:1px solid var(--line);opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.leaf-btn:hover::after,.leaf-btn:focus-visible::after{opacity:1;transform:none}
+.leaf-btn .pulse{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(242,221,180,.5);animation:leafpulse 4.5s ease-in-out infinite}
+@keyframes leafpulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.28);opacity:0}}
+@media (max-width:520px){.leaf-btn{right:14px;bottom:14px;width:52px;height:52px}}
+
+.bx{position:fixed;inset:0;z-index:200;display:none;color:#EEF2EC;background:radial-gradient(ellipse at 50% 38%,#33463D 0%,#1D2A23 62%,#141D18 100%);overflow:hidden}
+.bx.on{display:flex;flex-direction:column;animation:bxin .5s ease both}
+@keyframes bxin{from{opacity:0}to{opacity:1}}
+.bx::before{content:"";position:absolute;inset:0;background:url(images/topo.svg) center/cover no-repeat;opacity:.06;filter:invert(1);pointer-events:none}
+.bx-top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,40px)}
+.bx-top .eyebrow{color:var(--sand)}
+@media (max-width:520px){.bx-top .eyebrow{font-size:11px;letter-spacing:.2em}.bx-top .eyebrow span{display:none}}
+.bx-x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:10px 18px;font:500 14px var(--sans);cursor:pointer;min-height:44px}
+.bx-x:hover{border-color:#fff}
+.bx-stage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:0 0 28px}
+
+/* choose */
+.bx-choose{width:100%;display:flex;flex-direction:column;align-items:center}
+.bx-choose h2{color:#fff;font-size:clamp(32px,4vw,50px);text-align:center;margin-bottom:8px}
+.bx-choose>p{color:#C9D3CB;font-size:16px;text-align:center;margin-bottom:28px;padding:0 20px}
+.bx-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:8px calc(50% - min(170px,41vw)) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bx-track::-webkit-scrollbar{display:none}
+.bx-card{flex:0 0 min(340px,82vw);scroll-snap-align:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);backdrop-filter:blur(6px);padding:28px 26px 24px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .35s ease,background .35s,border-color .35s,opacity .35s;opacity:.55;transform:scale(.94)}
+.bx-card.active{opacity:1;transform:none;background:rgba(255,255,255,.09);border-color:rgba(214,188,142,.55)}
+.bx-card .k{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sand);margin-bottom:12px}
+.bx-card h3{color:#fff;font-size:30px;margin-bottom:10px}
+.bx-card p:not(.k){color:#C9D3CB;font-size:15px;line-height:1.6;margin-bottom:18px;min-height:72px}
+.bx-pattern{display:flex;gap:6px;align-items:flex-end;height:38px}
+.bx-pattern i{display:block;background:rgba(214,188,142,.75);border-radius:2px;height:var(--h);flex:var(--w) 0 0;min-width:6px}
+.bx-pattern i.hold{background:rgba(255,255,255,.28)}
+.bx-pattern i.out{background:rgba(143,179,160,.8)}
+.bx-legend{display:flex;justify-content:space-between;margin-top:8px;font:500 12px var(--sans);color:#AEB9B1}
+.bx-nav{display:flex;align-items:center;gap:16px;margin:4px 0 22px}
+.bx-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:18px;cursor:pointer}
+.bx-dots{display:flex;gap:8px}
+.bx-dots b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,transform .3s}
+.bx-dots b.on{background:var(--sand);transform:scale(1.25)}
+.bx-len{display:flex;gap:8px;margin-bottom:22px}
+.bx-len button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:none;color:#DDE4DE;font:500 14px var(--sans);cursor:pointer}
+.bx-len button[aria-pressed=true]{background:#EEF2EC;color:var(--forest);border-color:#EEF2EC}
+.bx-len .note{align-self:center;font-size:13px;color:#AEB9B1;margin-left:6px}
+.bx-go{background:var(--sand);color:var(--deep);border:0;border-radius:999px;padding:16px 34px;font:600 14px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:52px}
+.bx-go:hover{background:#E3CC9F}
+
+/* practice */
+.bx-run{display:none;flex-direction:column;align-items:center}
+.bx.running .bx-choose{display:none}.bx.running .bx-run{display:flex}
+.bx-orb{position:relative;width:min(340px,74vw);aspect-ratio:1}
+.bx-orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bx-ring{transform-origin:50% 50%;transform:scale(.55);transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.35,1)}
+.bx-ring circle{fill:none}
+.bx-glow{fill:url(#bxg)}
+.bx-track-c{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1.5}
+.bx-prog{fill:none;stroke:var(--sand);stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.bx-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.bx-word{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);color:#fff;letter-spacing:-.02em;transition:opacity .4s}
+.bx-sec{font:500 15px var(--sans);color:var(--sand);margin-top:10px;min-height:20px}
+.bx-cue{margin-top:30px;font-size:17px;color:#C9D3CB;text-align:center;min-height:52px;max-width:34ch;padding:0 18px;line-height:1.55}
+.bx-meta{margin-top:10px;font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#8FA197}
+.bx-run .bx-x{margin-top:26px}
+.bx-done{display:none;text-align:center}
+.bx.done .bx-run{display:none}.bx.done .bx-done{display:block}
+.bx-done h2{color:#fff;font-size:clamp(34px,4vw,52px);margin-bottom:12px}
+.bx-done p{color:#C9D3CB;font-size:17px;margin-bottom:28px}
+.bx-done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.bx-ring{transition:none!important}.leaf-btn .pulse{display:none}}
 </style>
 </head>
 <body>
@@ -479,13 +542,48 @@
   </div>
 </footer>
 
-<button class="breathe-btn" type="button" id="breatheBtn" aria-haspopup="dialog">Take a breath</button>
-<div class="breathe" id="breathe" role="dialog" aria-modal="true" aria-labelledby="breatheWord">
-  <button class="breathe-close" type="button" id="breatheClose">Close</button>
-  <div class="breathe-circle" id="breatheCircle"></div>
-  <p class="breathe-word" id="breatheWord">Ready?</p>
-  <p class="breathe-count" id="breatheCount">Six slow breaths · 1 minute</p>
+<button class="leaf-btn" type="button" id="leafBtn" aria-haspopup="dialog" aria-label="Take a breath">
+  <span class="pulse" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14-.3 9-5.8 14-14 14z"/><path d="M5 19c3.2-3.4 6.2-6.3 9.5-9"/></svg>
+</button>
+<div class="bx" id="bx" role="dialog" aria-modal="true" aria-label="Take a breath">
+  <div class="bx-top"><p class="eyebrow">Be Outside<span> · Take a breath</span></p><button class="bx-x" type="button" data-close>Close</button></div>
+  <div class="bx-stage">
+    <div class="bx-choose">
+      <h2>Take a breath.</h2>
+      <p>Swipe to choose a practice. Breathe in through your nose; out through your nose or mouth.</p>
+      <div class="bx-track" id="bxTrack" role="listbox" aria-label="Breathing practices"></div>
+      <div class="bx-nav"><button type="button" id="bxPrev" aria-label="Previous practice">←</button><div class="bx-dots" id="bxDots"></div><button type="button" id="bxNext" aria-label="Next practice">→</button></div>
+      <div class="bx-len" id="bxLen" role="group" aria-label="Length"></div>
+      <button class="bx-go" type="button" id="bxGo">Begin</button>
+    </div>
+    <div class="bx-run" aria-live="polite">
+      <div class="bx-orb">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><radialGradient id="bxg"><stop offset="0" stop-color="#E9D3A6" stop-opacity=".55"/><stop offset=".55" stop-color="#8FB3A0" stop-opacity=".22"/><stop offset="1" stop-color="#8FB3A0" stop-opacity="0"/></radialGradient></defs>
+          <circle class="bx-track-c" cx="100" cy="100" r="96"/>
+          <circle class="bx-prog" id="bxProg" cx="100" cy="100" r="96" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+          <g class="bx-ring" id="bxRing">
+            <circle class="bx-glow" cx="100" cy="100" r="92"/>
+            <circle cx="100" cy="100" r="84" stroke="rgba(242,221,180,.55)" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="66" stroke="rgba(242,221,180,.3)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="48" stroke="rgba(242,221,180,.18)" stroke-width="1"/>
+          </g>
+        </svg>
+        <div class="bx-center"><p class="bx-word" id="bxWord">Ready</p><p class="bx-sec" id="bxSec"></p></div>
+      </div>
+      <p class="bx-cue" id="bxCue"></p>
+      <p class="bx-meta" id="bxMeta"></p>
+      <button class="bx-x" type="button" id="bxStop">Stop</button>
+    </div>
+    <div class="bx-done">
+      <h2>Nicely done.</h2>
+      <p id="bxDoneMsg">Notice how you feel right now.</p>
+      <div class="row"><button class="bx-go" type="button" id="bxAgain">Another round</button><button class="bx-x" type="button" data-close>Back to the page</button></div>
+    </div>
+  </div>
 </div>
+
 
 <script>
 {
@@ -502,12 +600,59 @@ const W=[...document.querySelectorAll(".wstep")],WP=[...document.querySelectorAl
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.s;W.forEach(w=>w.classList.toggle("on",w===e.target));WP.forEach(p=>p.classList.toggle("on",p.dataset.s===k))}})},{rootMargin:"-45% 0px -45% 0px"});W.forEach(w=>io.observe(w))}else W.forEach(w=>w.classList.add("on"));
 const band=document.querySelector(".photo-band img");
 if(band&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)band.style.transform=`translateY(${(r.top-innerHeight/2)*-.08}px) scale(1.12)`;tk=false})},{passive:true})}
-const ov=document.getElementById("breathe"),c=document.getElementById("breatheCircle"),w=document.getElementById("breatheWord"),n=document.getElementById("breatheCount"),btn=document.getElementById("breatheBtn");let t=[];
-function stop(){t.forEach(clearTimeout);t=[];ov.classList.remove("on");c.style.transform="scale(.6)";w.textContent="Ready?";n.textContent="Six slow breaths · 1 minute";btn.focus()}
-btn.addEventListener("click",()=>{ov.classList.add("on");document.getElementById("breatheClose").focus();for(let i=0;i<6;i++){t.push(setTimeout(()=>{w.textContent="Breathe in";n.textContent=`Breath ${i+1} of 6`;c.style.transform="scale(1)"},i*10000+600));t.push(setTimeout(()=>{w.textContent="Breathe out";c.style.transform="scale(.6)"},i*10000+5600))}t.push(setTimeout(()=>{w.textContent="Nice. That's a minute back.";n.textContent=""},60600))});
-document.getElementById("breatheClose").addEventListener("click",stop);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))stop()});
 }
+/* breathe */
+{
+const P=[
+ {id:"three",k:"Settle",name:"Three-part breath",desc:"Fill the belly, then the chest, then sip in a little more up to the collarbones. Let it all go.",
+  phases:[["Belly",3,.74,"in","Breathe in slowly and let your belly fill."],["Chest",2,.9,"in","Keep breathing in, into your chest."],["Collarbones",1,1,"in","Sip in a little more, up to your collarbones."],["Pause",1.5,1,"hold","Pause at the top."],["Let it go",6,.55,"out","Exhale it all. Soften your jaw. Drop your shoulders."]]},
+ {id:"46",k:"Slow down",name:"4-6 breathing",desc:"In for four, out for six. A longer out-breath tells your body it's safe to slow down.",
+  phases:[["Breathe in",4,1,"in","In through your nose."],["Breathe out",6,.55,"out","A long, slow breath out."]]},
+ {id:"box",k:"Steady",name:"Box breathing",desc:"Four counts in, hold, out, hold. Even and steady, like walking the four sides of a square.",
+  phases:[["Breathe in",4,1,"in","In through your nose."],["Hold",4,1,"hold","Hold gently. Stay soft."],["Breathe out",4,.55,"out","Out, slow and even."],["Hold",4,.55,"hold","Rest at the bottom."]]},
+ {id:"478",k:"Wind down",name:"4-7-8 breathing",desc:"In for four, hold for seven, out for eight. Deeply calming. Four rounds is plenty.",rounds:4,
+  phases:[["Breathe in",4,1,"in","Quietly in through your nose."],["Hold",7,1,"hold","Hold. Let your shoulders soften."],["Breathe out",8,.55,"out","Slowly out through your mouth."]]}];
+const LENS=[1,3,5];
+const $=s=>document.getElementById(s),ov=$("bx"),track=$("bxTrack"),dots=$("bxDots"),lenBox=$("bxLen"),ring=$("bxRing"),prog=$("bxProg"),word=$("bxWord"),sec=$("bxSec"),cue=$("bxCue"),meta=$("bxMeta"),leaf=$("leafBtn");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=0,len=1,timers=[],tick=null,lastFocus=null;
+const cycleSec=p=>p.phases.reduce((s,x)=>s+x[1],0);
+function patternHTML(p){const tot=cycleSec(p);return `<div class="bx-pattern" aria-hidden="true">${p.phases.map(([l,s,sc,t])=>`<i class="${t}" style="--w:${(s/tot*100).toFixed(1)}%;--h:${t==="out"?40:t==="hold"?(sc>.7?100:30):Math.round(sc*100)}%"></i>`).join("")}</div><div class="bx-legend"><span>${p.phases.map(x=>Math.round(x[1]*10)/10).join(" · ")} sec</span><span>${p.rounds?p.rounds+" rounds":"one breath = "+Math.round(cycleSec(p))+" sec"}</span></div>`}
+track.innerHTML=P.map((p,i)=>`<button class="bx-card" type="button" role="option" data-i="${i}"><p class="k">${p.k}</p><h3>${p.name}</h3><p>${p.desc}</p>${patternHTML(p)}</button>`).join("");
+dots.innerHTML=P.map(()=>"<b></b>").join("");
+const cards=[...track.children];
+function setActive(i){cur=Math.max(0,Math.min(P.length-1,i));cards.forEach((c,k)=>{c.classList.toggle("active",k===cur);c.setAttribute("aria-selected",k===cur)});[...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));renderLen()}
+function goTo(i){setActive(i);cards[cur].scrollIntoView({behavior:reduce?"auto":"smooth",inline:"center",block:"nearest"})}
+let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,k)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=k}});if(best!==cur)setActive(best)},60)},{passive:true});
+cards.forEach((c,k)=>c.addEventListener("click",()=>k===cur?start():goTo(k)));
+$("bxPrev").addEventListener("click",()=>goTo(cur-1));$("bxNext").addEventListener("click",()=>goTo(cur+1));
+function renderLen(){const p=P[cur];if(p.rounds){lenBox.innerHTML=`<span class="note">${p.rounds} rounds · about ${Math.round(p.rounds*cycleSec(p))} seconds</span>`;return}
+ lenBox.innerHTML=LENS.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===len}">${m} min</button>`).join("");
+ lenBox.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{len=+b.dataset.m;renderLen()}))}
+function clear(){timers.forEach(clearTimeout);timers=[];clearInterval(tick)}
+function setRing(scale,secs){ring.style.transitionDuration=reduce?"0s":secs+"s";ring.style.transform=`scale(${scale})`}
+function sweep(secs){prog.style.transition="none";prog.style.strokeDashoffset="100";prog.getBoundingClientRect();prog.style.transition=`stroke-dashoffset ${secs}s linear`;prog.style.strokeDashoffset="0"}
+function start(){
+ clear();const p=P[cur],cs=cycleSec(p),rounds=p.rounds||Math.max(1,Math.round(len*60/cs));
+ ov.classList.remove("done");ov.classList.add("running");
+ word.textContent="Get comfortable";sec.textContent="";cue.textContent="Sit tall. Let your eyes close or soften.";meta.textContent=p.name;setRing(.55,.8);prog.style.transition="none";prog.style.strokeDashoffset="100";
+ let t=2500;
+ for(let r=0;r<rounds;r++)p.phases.forEach(([label,s,scale,type,c])=>{
+  timers.push(setTimeout(()=>{word.textContent=label;cue.textContent=c;meta.textContent=`${p.name} · breath ${r+1} of ${rounds}`;setRing(scale,s);sweep(s);
+   clearInterval(tick);let left=Math.ceil(s);sec.textContent=left;tick=setInterval(()=>{left--;sec.textContent=left>0?left:""},1000)},t));t+=s*1000});
+ timers.push(setTimeout(()=>{clear();ov.classList.remove("running");ov.classList.add("done");setRing(.55,1);$("bxDoneMsg").textContent=`That was ${Math.round(rounds*cs/60*10)/10} minutes back. Notice how you feel right now.`;$("bxAgain").focus()},t+300));
+ $("bxStop").focus();
+}
+$("bxGo").addEventListener("click",start);$("bxAgain").addEventListener("click",()=>{ov.classList.remove("done");start()});
+$("bxStop").addEventListener("click",()=>{clear();ov.classList.remove("running","done");setRing(.55,.6);$("bxGo").focus()});
+function open(){lastFocus=document.activeElement;ov.classList.add("on");document.body.style.overflow="hidden";ov.classList.remove("running","done");requestAnimationFrame(()=>goTo(cur));$("bxGo").focus()}
+function close(){clear();ov.classList.remove("on","running","done");document.body.style.overflow="";(lastFocus||leaf).focus()}
+leaf.addEventListener("click",open);ov.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",close));
+document.addEventListener("keydown",e=>{if(!ov.classList.contains("on"))return;if(e.key==="Escape")close();if(!ov.classList.contains("running")&&!ov.classList.contains("done")){if(e.key==="ArrowRight")goTo(cur+1);if(e.key==="ArrowLeft")goTo(cur-1)}
+ if(e.key==="Tab"){const f=[...ov.querySelectorAll("button")].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+setActive(0);
+}
+
 </script>
 </body>
 </html>
