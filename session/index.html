@@ -118,6 +118,16 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 .rank .pick{min-height:46px;padding:10px 18px;border:1.5px solid var(--forest);background:var(--card);font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--forest)}
 .rank .pick[aria-pressed=true]{background:var(--forest);color:var(--paper)}
 .rank .pick.built::after{content:" ✓"}
+.rank li{position:relative;transition:opacity .25s,background .25s,box-shadow .25s}
+.rank.has-pick li:not(.chosen){opacity:.62}
+.rank.has-pick li:not(.chosen):hover{opacity:1}
+.rank li.chosen{background:var(--card);box-shadow:0 0 0 2px var(--sand),0 14px 30px -18px rgba(30,40,32,.45);padding-left:16px;padding-right:16px;margin:10px -16px;border-bottom-color:transparent;animation:lift .35s ease-out}
+@keyframes lift{from{transform:translateY(6px) scale(.99)}to{transform:none}}
+.rank .ribbon{position:absolute;top:-11px;left:14px;background:var(--clay);color:#fff;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 10px}
+.rank .best{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap;border:1px solid var(--clay);color:var(--clay)}
+.rank .pick[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:#fff}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
+@media (prefers-reduced-motion:reduce){.rank li.chosen{animation:none}}
 .rank .pick.ghost{border-style:dashed;border-width:1px;font-size:12px;min-height:40px;margin-left:10px}
 .rp-flow{white-space:normal;line-height:1.7;padding:14px 18px;background:var(--paper);border-left:3px solid var(--sage)}
 .est{font-size:13px;color:var(--muted);margin-top:14px}
@@ -182,8 +192,10 @@ textarea.newflow{min-height:150px;font:15px/1.6 var(--sans)}
 .fswitch #foundingInfo{display:block;color:var(--muted);font-size:13.5px}
 .nextlist{list-style:none;margin:0;padding:0}
 .nextlist .ng{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);padding:16px 0 6px}
-.nextlist label{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer;min-height:44px}
-.nextlist input{width:20px;height:20px;accent-color:var(--forest)}
+.nextlist label{display:grid;grid-template-columns:26px 1fr auto;gap:10px 14px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer;min-height:44px}
+.nextlist input{width:20px;height:20px;margin-top:2px;accent-color:var(--forest)}
+.nextlist .nm{font-weight:600}
+.nextlist .nd{grid-column:2/-1;display:block;font-weight:400;font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:-6px;max-width:60ch}
 .nextlist .pr{text-align:right;white-space:nowrap}
 .nextlist .pr .stdp{display:block;color:var(--muted);font-size:12.5px}
 .nexttotal{margin-top:14px;font-weight:600}
@@ -271,6 +283,9 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
  html:not(.light-only) .save-quiet{color:var(--head)}
  html:not(.light-only) .task,html:not(.light-only) .seg button,html:not(.light-only) .role,html:not(.light-only) .buildhead button{background:#262626;border-color:rgba(255,255,255,.1)}
  html:not(.light-only) .task-top .field{background:#1E1E1E}
+ html:not(.light-only) .rank li.chosen{background:#262626;box-shadow:0 0 0 2px var(--sand)}
+ html:not(.light-only) .rank .ribbon{background:var(--sand);color:#141414}
+ html:not(.light-only) .rank .best{border-color:var(--sand);color:var(--sand)}
  html:not(.light-only) .seg button[aria-pressed=true],html:not(.light-only) .rank .pick[aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:#141414}
  html:not(.light-only) label.q,html:not(.light-only) .rates p,html:not(.light-only) .tally b,html:not(.light-only) .addtask,html:not(.light-only) .rank .nm,html:not(.light-only) .playbook b,html:not(.light-only) .buildhead button,html:not(.light-only) .plan-sec>h4,html:not(.light-only) .facbar button,html:not(.light-only) .facbar label,html:not(.light-only) details.more summary{color:var(--head)}
  html:not(.light-only) .rank .pick{background:transparent;border-color:rgba(255,255,255,.35);color:var(--head)}
@@ -530,7 +545,7 @@ const GENERAL={name:"General workflow support",ai:"A first draft, a sort or a ch
 function guideFor(t,d){const text=norm(((d&&d.steps[d.picked])||"")+" "+(t?t.name:""));let best=null,sc=0;for(const g of GUIDE){const s=g.keys.reduce((n,k)=>n+(text.includes(k)?1:0),0);if(s>sc){sc=s;best=g}}return best||GENERAL}
 
 /* ---------- state ---------- */
-const blank=()=>({next:[],founding:true,favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
+const blank=()=>({cheered:false,next:[],founding:true,favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
 const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:"",kind:"both",newFlow:"",templates:"",sketchImg:""});
 const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,risk:RISK.includes(t.risk)?t.risk:({no:"easy",somewhat:"check",yes:"serious"}[t.humanTouch]||guessRisk(t.name)),riskSet:t.riskSet!=null?!!t.riskSet:RISK.includes(t.risk),cat:CATS.some(c=>c.key===t.cat)?t.cat:""});
 function load(raw){const b=blank();if(!raw||typeof raw!=="object")return b;const a=Object.assign(b,raw);a.audience=CFG.audiences[a.audience]?a.audience:AUD_ORDER[0];a.tasks=Array.isArray(a.tasks)?a.tasks.map(cleanTask):[];a.designs=a.designs&&typeof a.designs==="object"?a.designs:{};a.timeChoices=Array.isArray(a.timeChoices)?a.timeChoices.map(String):[];a.i=Math.min(+a.i||0,4);a.max=Math.min(+a.max||0,4);return a}
@@ -586,17 +601,35 @@ $("#addTask").addEventListener("click",()=>{A.tasks.push(cleanTask({}));save();r
 function totals(){let total=0,back=0,pending=0;A.tasks.forEach(t=>{total+=num(t.hours);back+=wonBack(t);if(t.name.trim()&&!isScored(t))pending++});return{total,back,pending,weeks:aud(A.audience).weeksPerYear}}
 function tally(){const s=totals();$("#tally").innerHTML=`<span><b>${named().length}</b> tasks · <b>${hrs(s.total)}</b> hours a week listed</span>${s.pending?`<span>${s.pending} still to rate</span>`:""}`}
 
+/* ---------- confetti: leaves and sparks ---------- */
+function confetti(el,opt){opt=opt||{};if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0},ox=r.left+r.width/2,oy=r.top+r.height/2;
+ const cv=document.createElement("canvas"),dpr=Math.min(devicePixelRatio||1,2);cv.className="confetti";cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;document.body.appendChild(cv);
+ const g=cv.getContext("2d");g.scale(dpr,dpr);const cs=getComputedStyle(document.documentElement);
+ const cols=["--clay","--sand","--sage","--forest"].map(v=>cs.getPropertyValue(v).trim()||"#AE6E57").concat(["#E7C878"]);
+ const P=[];for(let k=0;k<(opt.n||46);k++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.25,sp=3.5+Math.random()*5.5;
+  P.push({x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,rot:Math.random()*6.3,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[k%cols.length],leaf:Math.random()<.6,life:0})}
+ const t0=performance.now();
+ function leaf(p){g.beginPath();g.moveTo(0,-p.s);g.quadraticCurveTo(p.s*.9,0,0,p.s);g.quadraticCurveTo(-p.s*.9,0,0,-p.s);g.fill()}
+ function spark(p){g.fillRect(-p.s*.35,-p.s*.35,p.s*.7,p.s*.7)}
+ (function tick(now){const t=(now-t0)/1000;g.clearRect(0,0,innerWidth,innerHeight);
+  P.forEach(p=>{p.vy+=.22;p.vx*=.985;p.vy*=.985;p.x+=p.vx+Math.sin(t*4+p.rot)*.6;p.y+=p.vy;p.rot+=p.vr;
+   g.save();g.globalAlpha=Math.max(0,1-Math.max(0,t-.9)/.6);g.translate(p.x,p.y);g.rotate(p.rot);g.fillStyle=p.c;p.leaf?leaf(p):spark(p);g.restore()});
+  if(t<1.5)requestAnimationFrame(tick);else cv.remove()})(t0)}
+
 /* ---------- 1 choose ---------- */
 function ranked(){return named().filter(t=>num(t.hours)&&isScored(t)).sort((a,b)=>wonBack(b)-wonBack(a)||num(b.hours)-num(a.hours))}
 function renderChoose(){
  const s=totals(),R=ranked(),max=Math.max(...R.map(t=>num(t.hours)),1);
  if(!A.focus||!A.tasks.some(t=>t.id===A.focus)){const top=R.find(t=>wonBack(t)>0);A.focus=top?top.id:"";save()}
  $("#big").innerHTML=`<div><b>${hrs(s.total)}</b><span>hours a week on these tasks</span></div><div><b>${hrs(s.back)}</b><span>hours a week you could get back</span></div><div><b>${hrs(Math.round(s.back*s.weeks))}</b><span>hours over a ${esc(aud(A.audience).yearLabel)}</span></div>`;
- $("#rank").innerHTML=R.map(t=>{const b=band(t),w=wonBack(t),d=A.designs[t.id],built=d&&d.prompt;return `<li><div><p class="nm">${esc(t.name)}<span class="band-tag ${b.key}">${esc(b.label)}</span></p>
+ const best=R.find(t=>wonBack(t)>0);
+ $("#rank").classList.toggle("has-pick",!!focusTask());
+ $("#rank").innerHTML=R.map(t=>{const b=band(t),w=wonBack(t),d=A.designs[t.id],built=d&&d.prompt,on=A.focus===t.id;return `<li class="${on?"chosen":""}">${on?'<span class="ribbon">★ Our first build</span>':""}<div><p class="nm">${esc(t.name)}<span class="band-tag ${b.key}">${esc(b.label)}</span>${best&&best.id===t.id?'<span class="best">Best bet</span>':""}</p>
   <p class="meta">${hrs(num(t.hours))} h/week${w?` · about ${hrs(w)} h back`:""}</p>${w?`<p class="idea"><b>Tool idea:</b> ${esc(ideaFor(t.name,A.audience))}</p>`:""}</div>
-  ${b.key!=="human"?`<button class="pick${built?" built":""}" type="button" data-p="${t.id}" aria-pressed="${A.focus===t.id}">${A.focus===t.id?"Building this":"Build this"}</button>`:`<span class="meta">Keep it human</span><button class="pick ghost" type="button" data-p="${t.id}" aria-pressed="${A.focus===t.id}">${A.focus===t.id?"Building this":"Build anyway"}</button>`}
+  ${b.key!=="human"?`<button class="pick${built?" built":""}" type="button" data-p="${t.id}" aria-pressed="${on}">${on?"★ Our pick":"Pick this one"}</button>`:`<span class="meta">Keep it human</span><button class="pick ghost" type="button" data-p="${t.id}" aria-pressed="${on}">${on?"★ Our pick":"Pick anyway"}</button>`}
   <div class="bar"><i class="${b.key}" style="width:${num(t.hours)/max*100}%"></i></div></li>`}).join("")||"<li>Rate at least one task to see results.</li>";
- $$("#rank .pick").forEach(b=>b.addEventListener("click",()=>{A.focus=b.dataset.p;save();renderChoose()}));
+ $$("#rank .pick").forEach(b=>b.addEventListener("click",()=>{const was=A.focus;A.focus=b.dataset.p;save();renderChoose();if(was!==A.focus){const nb=document.querySelector(`#rank .pick[data-p="${A.focus}"]`);if(nb)confetti(nb)}}));
  $("#est").textContent=`Estimate: great candidates ${Math.round(CFG.scoring.bands[0].winBack*100)}% of their hours back, possible ones ${Math.round(CFG.scoring.bands[1].winBack*100)}%. Your real numbers come from trying it.`;
  gate();
 }
@@ -782,7 +815,7 @@ function post(extra,onOk){if(sending)return;const st=$("#status");
  .finally(()=>{clearTimeout(timer);sending=false;$("#send").disabled=false;mailLabel()})}
 $("#send").addEventListener("click",()=>post(null,()=>"Saved to the sheet. Nothing was sent to the client."));
 $("#mailBtn").addEventListener("click",()=>{const e=A.email.trim();if(!okEmail(e))return;
- post({action:"email",key:MAILKEY,to:e,email_subject:`Your Be Outside plan${A.org.trim()?": "+A.org.trim():""}`,email_text:emailText()},()=>{A.emailedAt=new Date().toISOString();save();return `Sent to ${e}. Stu has a copy, and it's saved to the sheet.`})});
+ post({action:"email",key:MAILKEY,to:e,email_subject:`Your Be Outside plan${A.org.trim()?": "+A.org.trim():""}`,email_text:emailText()},()=>{A.emailedAt=new Date().toISOString();save();setTimeout(()=>confetti($("#mailBtn"),{n:60}),60);return `Sent to ${e}. Stu has a copy, and it's saved to the sheet.`})});
 
 /* ---------- next steps & prices (from /pricing.js) ---------- */
 const PR=window.BO_PRICING||null;
@@ -796,7 +829,7 @@ function quote(){const f=useF(),items=chosen().map(it=>{const fp=f?PR.priceText(
 function renderNext(){const P=$("#nextPanel");if(!PR){P.hidden=true;return}P.hidden=false;
  const sw=$("#foundingRow");sw.hidden=!fOpen();if(fOpen()){$("#foundingOn").checked=useF();$("#foundingInfo").textContent=`${PR.founding.percent}% off the first project · through ${PR.untilText()} · ${PR.founding.spotsLeft} of ${PR.founding.spots} spots open`}
  $("#nextList").innerHTML=PR.groups.map(g=>`<li class="ng"><span>${esc(g.label)}</span></li>`+PR.items.filter(it=>it.group===g.key).map(it=>{const on=(A.next||[]).includes(it.id),fp=useF()?PR.priceText(it,true):null;
-  return `<li><label><input type="checkbox" data-next="${it.id}"${on?" checked":""}><span class="nm">${esc(it.name)}</span><span class="pr">${fp?`<b>${esc(fp)}</b> <small class="stdp">standard ${esc(PR.priceText(it,false))}</small>`:`<b>${esc(PR.priceText(it,false))}</b>`}</span></label></li>`}).join("")).join("");
+  return `<li><label><input type="checkbox" data-next="${it.id}"${on?" checked":""}><span class="nm">${esc(it.name)}</span><span class="pr">${fp?`<b>${esc(fp)}</b> <small class="stdp">standard ${esc(PR.priceText(it,false))}</small>`:`<b>${esc(PR.priceText(it,false))}</b>`}</span>${it.desc?`<small class="nd">${esc(it.desc)}</small>`:""}</label></li>`}).join("")).join("");
  $$("#nextList input").forEach(c=>c.addEventListener("change",()=>{const id=c.dataset.next;A.next=(A.next||[]).filter(x=>x!==id);if(c.checked)A.next.push(id);save();renderPlan();renderNextTotal()}));
  renderNextTotal()}
 function renderNextTotal(){const q=quote();$("#nextTotal").textContent=q.items.length?`${q.items.length} item${q.items.length>1?"s":""} · ${q.total?PR.money(q.total):""}${q.total?q.extra:q.extra.replace(/^ plus /,"")}${q.f?" · founding client prices":""}`:"Nothing ticked yet."}
@@ -829,7 +862,7 @@ const SCENES=[
 function gate(){
  const n=named(),scored=n.filter(t=>num(t.hours)&&isScored(t)).length,pending=n.filter(t=>!isScored(t)||!num(t.hours)).length;
  $("#next0").disabled=!scored;$("#why0").textContent=!n.length?"Add at least one task.":!scored?"Add hours and rate at least one task.":pending?`${pending} task${pending>1?"s":""} not rated yet, which is OK.`:"";
- const ft=focusTask();$("#next1").disabled=!ft;$("#why1").textContent=ft?"":"Choose a task to build.";
+ const ft=focusTask();$("#next1").disabled=!ft;$("#why1").textContent=ft?"":"Pick a task to build.";$("#next1").innerHTML=ft&&ft.name.trim()?`Let's build: ${esc(ft.name.trim().length>34?ft.name.trim().slice(0,32)+"…":ft.name.trim())} <span class="arr">→</span>`:'Build it together <span class="arr">→</span>';
 }
 function show(i){
  A.i=i;A.max=Math.max(A.max,i);save();
@@ -841,7 +874,7 @@ function show(i){
  if(i===1)renderChoose();
  if(i===2)renderBuild();
  if(i===3)renderTime();
- if(i===4){renderPlan();renderNext()}
+ if(i===4){renderPlan();renderNext();if(!A.cheered){A.cheered=true;save();setTimeout(()=>confetti($("#h4")||null,{n:70}),350)}}
  gate();
  const h=$(`#h${i}`);if(h)h.focus({preventScroll:true});
  if(scrollY>$(".scene").offsetHeight*.6)scrollTo({top:$(".scene").offsetTop,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
