@@ -344,8 +344,8 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
     <h2 id="h2" tabindex="-1">Build: <em id="buildName">your task</em></h2>
     <p class="sub">Sketch it first, then pull out the key steps. Your answers become a plan the client can use this week.</p>
     <div class="panel">
-      <label class="q" style="margin-top:0">What are we building together?</label>
-      <div class="seg" id="kind" role="group" aria-label="What we're building"><button type="button" data-kind="ai">AI instructions</button><button type="button" data-kind="flow">A better workflow</button><button type="button" data-kind="both">Both</button></div>
+      <label class="q" style="margin-top:0">What are we building?</label>
+      <div class="seg" id="kind" role="group" aria-label="What we're building"><button type="button" data-kind="ai">A tool</button><button type="button" data-kind="flow">A workflow · people</button><button type="button" data-kind="both">A workflow · with AI</button></div>
       <p class="hint" id="kindHint" style="margin-top:10px"></p>
     </div>
     <div class="panel">
@@ -636,8 +636,8 @@ function renderBuild(){const t=focusTask(),d=D();if(!t||!d)return;$("#buildName"
 /* sketch pad (session/sketch.js) */
 const SK=window.BOSketch?BOSketch.create($("#sketch"),{onChange:ops=>{const d=D();if(d){d.sketch=ops;save()}},getSteps:()=>{const d=D();return d?real(d).map(x=>x.t):[]}}):null;
 const drawMap=()=>{if(SK)SK.refreshSteps()};
-const KINDS={ai:"AI instructions",flow:"A better workflow",both:"AI instructions and a better workflow"};
-const KHINT={ai:"Instructions for the AI tool they already use, built from the steps.",flow:"No AI needed: cut handoffs, shorten waits, add templates and checklists.",both:"A better workflow, with AI instructions for the step that hurts most."};
+const KINDS={ai:"Tool",flow:"Workflow (people)",both:"Workflow (with AI)"};
+const KHINT={ai:"AI instructions for one job, in the tool they already use.",flow:"No AI. Fewer handoffs, shorter waits, simple templates.",both:"A better workflow, with AI on the step that hurts most."};
 const kindOf=d=>KINDS[d&&d.kind]?d.kind:"both",hasAI=d=>kindOf(d)!=="flow",hasFlow=d=>kindOf(d)!=="ai";
 function renderKind(){const d=D();if(!d)return;const k=kindOf(d);$$("#kind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kind===k));$("#kindHint").textContent=KHINT[k];$("#aiPanel").hidden=!hasAI(d);$("#flowPanel").hidden=!hasFlow(d)}
 $$("#kind button").forEach(b=>b.addEventListener("click",()=>{const d=D();if(!d)return;d.kind=b.dataset.kind;save();renderKind()}));
