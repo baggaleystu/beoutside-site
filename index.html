@@ -159,8 +159,9 @@
 @media (max-width:1000px){.prom{grid-template-columns:1fr 1fr}}@media (max-width:560px){.prom{grid-template-columns:1fr}}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.about figure{aspect-ratio:4/5}
+.about{max-width:900px}
+.about figure.stu{float:left;width:clamp(120px,18vw,190px);aspect-ratio:4/5;margin:6px clamp(20px,2.6vw,32px) 12px 0;border-radius:2px;overflow:hidden}
+.about .creds{clear:both}
 .about h2{margin:18px 0 10px}
 .about .role{font-size:17px;color:var(--clay);font-weight:500;margin-bottom:26px}
 .about p.body{font-size:18px;line-height:1.75;color:var(--muted);max-width:62ch}
@@ -170,7 +171,7 @@
 .creds b{display:block;color:var(--forest);font-weight:600;font-size:16px}
 .work{margin-top:28px;font-size:16px;color:var(--muted)}
 .work a{color:var(--clay);font-weight:600;text-decoration:none}
-@media (max-width:860px){.about{grid-template-columns:1fr}.about figure{max-width:420px}.creds{grid-template-columns:1fr}}
+@media (max-width:860px){.creds{grid-template-columns:1fr}}
 
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px)}
@@ -488,11 +489,11 @@
 
 <section class="sec" id="about">
   <div class="wrap about">
-    <figure class="stu grain"><img class="photo" src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
     <div>
       <p class="eyebrow">Your guide</p>
       <h2>Hi, I'm Stu Baggaley.</h2>
       <p class="role">Learning Design, Technology &amp; AI Consultant for schools, districts &amp; businesses</p>
+      <figure class="stu grain"><img class="photo" src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
       <p class="body">I've spent more than 15 years teaching 2nd, 4th and 6th grade. I mentored more than 30 student teachers, served as a school leader in educational technology, built my own classroom tools with AI, and took hundreds of students down the San Juan River.</p>
       <p class="body">I'm a Breathe for Change certified yoga and SEL facilitator, so my sessions teach human intelligence alongside artificial intelligence. The best tools don't come from vendors. They come from the people who know the work.</p>
       <div class="creds">
