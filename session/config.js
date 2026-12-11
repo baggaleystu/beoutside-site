@@ -9,10 +9,11 @@
 window.TIME_AUDIT_CONFIG = {
 
   // ── Scoring ────────────────────────────────────────────────
-  // AI-fit score = repetitive + human touch + energy drain (0–6).
+  // AI-fit score = repeats + mistake cost + energy drain (0–6).
+  // "If AI got it wrong": an easy fix scores high, serious scores 0.
   scoring: {
     repetitive: { yes: 2, somewhat: 1, no: 0 },
-    humanTouch: { yes: 0, somewhat: 1, no: 2 },
+    risk: { easy: 2, check: 1, serious: 0 },
     // Energy drain 1–5, scaled to 0–2 points.
     energy: { 1: 0, 2: 1, 3: 1, 4: 2, 5: 2 },
 
@@ -63,6 +64,23 @@ window.TIME_AUDIT_CONFIG = {
     },
   },
 
+  // ── Kinds of work (for the insights in your Sheet) ────────
+  // Each task gets the first kind whose words appear in its name.
+  // It can be changed with one tap in the walkthrough.
+  categories: [
+    { key: "social",     label: "Social & marketing",      words: ["social", "instagram", "facebook", "tiktok", "marketing", "post", "ad "] },
+    { key: "feedback",   label: "Feedback & grading",      words: ["grade", "grading", "feedback", "rubric", "essay", "assess", "review"] },
+    { key: "comms",      label: "Emails & messages",       words: ["email", "newsletter", "letter", "message", "follow", "reply", "parent", "family", "families", "announce", "inbox", "update"] },
+    { key: "data",       label: "Data & reports",          words: ["data", "report", "screener", "spreadsheet", "numbers", "sales", "inventory", "summary", "groups"] },
+    { key: "planning",   label: "Planning & materials",    words: ["lesson", "plan", "unit", "curriculum", "material", "passage", "worksheet", "slides", "onboard", "training", "guide"] },
+    { key: "scheduling", label: "Scheduling",              words: ["schedul", "calendar", "shift", "coverage", "booking", "appointment", "meeting"] },
+    { key: "documents",  label: "Documents & paperwork",   words: ["quote", "proposal", "bid", "estimate", "invoice", "form", "order", "paperwork", "contract", "iep", "504"] },
+    { key: "questions",  label: "Repeat questions",        words: ["question", "faq", "customer", "support", "call"] },
+    { key: "other",      label: "Other",                   words: [] },
+  ],
+
+  teamSizes: ["Just me", "2–10", "11–50", "51–250", "250+"],
+
   // ── Tool ideas for tasks people type themselves ───────────
   // If a task's name contains any of these words, it gets this idea.
   // Checked top to bottom; the first match wins.
@@ -92,6 +110,8 @@ window.TIME_AUDIT_CONFIG = {
     url: "https://script.google.com/macros/s/AKfycbwjgUEv7mT_EcN8xutxUiqZhVwWloudoFkXQv8Ux4r-L1ZhUuRznVTDnGbuSl6icA/exec",
     buttonLabel: "Send to Stu",
     who: "Stu at Be Outside",
+    // Days until Stu's check-in, shown on the plan and in the Sheet.
+    followUpDays: 14,
   },
 
   // ── "What will you do with the time?" ─────────────────────

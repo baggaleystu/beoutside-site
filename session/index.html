@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light-only">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
@@ -76,9 +76,12 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 .task-top{display:grid;grid-template-columns:minmax(0,1fr) 130px 44px;gap:10px;align-items:center}
 .task-top .field{background:var(--card)}
 .task .x{background:none;border:0;font-size:24px;color:var(--muted);cursor:pointer;height:44px}
-.rates{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:10px 26px;margin-top:14px;align-items:start}
+.rates{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:14px;align-items:flex-start}
+.rates .seg{flex-wrap:nowrap}
+.catsel{min-height:42px;padding:8px 10px;font-size:14px;background:var(--card);max-width:220px}
+
 .rates p{font-size:13px;font-weight:600;color:var(--forest);margin-bottom:6px}
-@media (max-width:760px){.rates{grid-template-columns:1fr}.task-top{grid-template-columns:minmax(0,1fr) 92px 40px}}
+@media (max-width:760px){.task-top{grid-template-columns:minmax(0,1fr) 92px 40px}.rates .seg button{padding:8px 10px}}
 .tally{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--muted)}
 .tally b{color:var(--forest)}
 .addtask{background:none;border:1px dashed var(--sage);padding:12px 18px;font-size:15px;color:var(--forest);cursor:pointer;min-height:48px}
@@ -108,9 +111,23 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 
 /* build */
 .steps{list-style:none;counter-reset:s;margin-bottom:12px}
-.steps li{counter-increment:s;display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.steps li::before{content:counter(s,decimal-leading-zero);flex:none;width:30px;font:400 20px var(--serif);color:var(--clay)}
-.steps .x{flex:none;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;width:44px;height:44px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr) 44px;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{border-top:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:400 20px var(--serif);color:var(--clay)}
+.steps .x{background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;width:44px;height:44px}
+.steps .tags{grid-column:2/4;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.steps .tags>div{display:flex;align-items:center;gap:8px}
+.steps .tags small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.steps .seg button{min-height:38px;padding:6px 11px;font-size:13px}
+.steps .star{margin-left:auto;min-height:38px;padding:6px 12px;border:1px dashed var(--clay);background:none;color:var(--clay);font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.steps .star[aria-pressed=true]{background:var(--clay);border:1px solid var(--clay);color:#fff}
+.steps li.on input{border-color:var(--clay)}
+@media (max-width:600px){.steps .star{margin-left:0}.steps .tags>div{flex-direction:column;align-items:flex-start;gap:4px}.steps .seg{flex-wrap:nowrap}.steps li{grid-template-columns:26px minmax(0,1fr) 40px}}
+.flownote{margin:16px 0 0;padding:14px 18px;border-left:3px solid var(--clay);background:var(--paper);font-size:15.5px;line-height:1.6}
+.flownote b{color:var(--clay)}
+details.more{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+details.more summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--forest);min-height:32px;list-style-position:outside}
+.basebox{display:flex;align-items:center;gap:12px}.basebox .field{max-width:140px}.basebox span{color:var(--muted)}
 .roles{list-style:none;border-top:1px solid var(--line)}
 .roles li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .roles .t b{font:400 18px var(--serif);color:var(--clay);margin-right:10px}
@@ -173,7 +190,36 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 .status{font-size:15px;margin-top:12px}
 .status.ok{color:var(--sage);font-weight:600}.status.warn{color:#9B3D2A}
 @media (max-width:760px){.plan-sec{grid-template-columns:1fr;gap:8px}.plan-head{grid-template-columns:1fr}.plan-meta{text-align:left}}
-@media print{.site-head,.scene,.facbar,.nav-row,.send-panel,.site-foot,.facnote{display:none!important}body{background:#fff}.panel{border:0;padding:0}.rp-prompt{max-height:none}}
+@media print{.site-head,.scene,.facbar,.nav-row,.send-panel,.site-foot,.facnote{display:none!important}body{background:#fff}.panel{border:0;padding:0}.rp-prompt{max-height:none}
+ html:not(.light-only){--paper:#F4F1EA;--card:#FBFAF6;--band:#E8E3D6;--forest:#2C3A35;--deep:#1D2A23;--ink:#1E2820;--muted:#58625B;--line:#DAD4C6;--sage:#667D6B;--sagelt:#E7EBE4;--clay:#AE6E57;--sand:#D6BC8E;--head:#2C3A35;color-scheme:light}}
+/* dark mode: same principles as the homepage — neutral near-black, lighter surfaces for depth,
+   soft white text, sand for buttons and selected answers, clay for the step you start with */
+@media screen and (prefers-color-scheme:dark){
+ html:not(.light-only) .panel{border-color:transparent}
+ html:not(.light-only) .task,html:not(.light-only) .seg button,html:not(.light-only) .role,html:not(.light-only) .buildhead button{background:#262626;border-color:rgba(255,255,255,.1)}
+ html:not(.light-only) .task-top .field{background:#1E1E1E}
+ html:not(.light-only) .seg button[aria-pressed=true],html:not(.light-only) .rank .pick[aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:#141414}
+ html:not(.light-only) label.q,html:not(.light-only) .rates p,html:not(.light-only) .tally b,html:not(.light-only) .addtask,html:not(.light-only) .rank .nm,html:not(.light-only) .playbook b,html:not(.light-only) .buildhead button,html:not(.light-only) .plan-sec>h4,html:not(.light-only) .facbar button,html:not(.light-only) .facbar label,html:not(.light-only) details.more summary{color:var(--head)}
+ html:not(.light-only) .rank .pick{background:transparent;border-color:rgba(255,255,255,.35);color:var(--head)}
+ html:not(.light-only) .facbar button,html:not(.light-only) .facbar label{background:#1E1E1E;border-color:rgba(255,255,255,.2)}
+ html:not(.light-only) .band-tag.human,html:not(.light-only) .tag.you{background:#3A3A3A;color:var(--head)}
+ html:not(.light-only) .band-tag.great{background:var(--clay);color:#141414}
+ html:not(.light-only) .facnote,html:not(.light-only) .playbook{background:#262626;border-left-color:var(--sand)}
+ html:not(.light-only) .facnote b,html:not(.light-only) .playbook .pt{color:var(--sand)}
+ html:not(.light-only) .flownote{background:#262626}
+ html:not(.light-only) textarea.prompt,html:not(.light-only) .rp-prompt{background:#161616;color:#EDEDED;border-color:rgba(255,255,255,.12)}
+ html:not(.light-only) .big{border-color:transparent;background:#1E1E1E}
+ html:not(.light-only) .bar{background:#2A2A2A}
+ html:not(.light-only) .plan-head{border-bottom-color:rgba(255,255,255,.3)}
+ html:not(.light-only) .steps .star[aria-pressed=true]{color:#141414}
+ html:not(.light-only) .status.warn{color:#F0A08A}
+ html:not(.light-only) .mapwrap,html:not(.light-only) .rp-map{background:#161616;border-color:rgba(255,255,255,.1)}
+ html:not(.light-only) .m-grid{stroke:#232323}html:not(.light-only) .m-c{stroke:#4A4438}html:not(.light-only) .m-ci{stroke:#6B614E}
+ html:not(.light-only) .m-wp{fill:#161616;stroke:var(--sand)}html:not(.light-only) .m-wpn{fill:var(--sand)}
+ html:not(.light-only) .m-lbl{fill:#E6E6E6}html:not(.light-only) .m-halo{stroke:#161616}
+ html:not(.light-only) .tools button{background:#262626;color:var(--head)}
+ html:not(.light-only) .scene img{filter:brightness(.9)}
+}
 </style>
 </head>
 <body>
@@ -199,7 +245,7 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
   <div class="wrap">
     <p class="kicker" id="kicker">The Time Audit walkthrough</p>
     <h1 id="sceneTitle">Find the hours. <em>Build the flow.</em></h1>
-    <p class="lead" id="sceneLead">List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. About 20–40 minutes, no technical background needed.</p>
+    <p class="lead" id="sceneLead">List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. About 20 minutes, no technical background needed.</p>
     <p class="handoff" id="handoff"></p>
     <nav class="stops" aria-label="Walkthrough stops">
       <button class="stop" type="button" data-go="0"><b>01</b><span>Notice</span></button>
@@ -221,7 +267,7 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
   <!-- 0 NOTICE -->
   <section class="screen" data-i="0" aria-labelledby="h0">
     <h2 id="h0" tabindex="-1">Where does your week go?</h2>
-    <p class="sub">List the recurring tasks that take the most time or energy. Rate each one quickly. There are no wrong answers.</p>
+    <p class="sub">List the recurring tasks that take the most time or energy. Three quick taps each. There are no wrong answers.</p>
     <p class="facnote"><b>Facilitator</b>Start with "What's one task you'd hand off tomorrow if you could?" Aim for 4–8 tasks, in their words.</p>
     <div class="panel">
       <div class="row3">
@@ -229,6 +275,7 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
         <div><label class="q" for="org">Organization</label><input class="field" id="org" data-k="org" autocomplete="organization"></div>
         <div><label class="q">Setting</label><div class="seg" id="audience" role="group" aria-label="Setting"></div></div>
       </div>
+      <label class="q">Team size</label><div class="seg" id="size" role="group" aria-label="Team size"></div>
     </div>
     <div class="panel">
       <h3>Your tasks</h3>
@@ -244,7 +291,7 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
   <!-- 1 CHOOSE -->
   <section class="screen" data-i="1" aria-labelledby="h1">
     <h2 id="h1" tabindex="-1">Here's where the time is.</h2>
-    <p class="sub">The tasks that repeat, drain your energy and don't need your personal touch are the best place to start. Choose one to build together.</p>
+    <p class="sub">The tasks that repeat, drain your energy and are easy to fix when AI gets them wrong are the best place to start. Choose one to build together.</p>
     <p class="facnote"><b>Facilitator</b>Read the top two out loud. Ask: "If only one of these got easier, which would you feel most?"</p>
     <div class="big" id="big"></div>
     <div class="panel"><ul class="rank" id="rank"></ul><p class="est" id="est"></p></div>
@@ -254,53 +301,43 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
   <!-- 2 BUILD -->
   <section class="screen" data-i="2" aria-labelledby="h2">
     <h2 id="h2" tabindex="-1">Build: <em id="buildName">your task</em></h2>
-    <p class="sub">Map how it runs today, pick the one step to start with, and decide what people and AI each do. Your answers become instructions you can paste into the AI tool your organization already uses.</p>
+    <p class="sub">Walk through the last time this happened, step by step. Tap who does each step and whether it waits. Then pick the one step to start with. Your answers become instructions for the AI tool your organization already uses.</p>
     <div class="panel">
       <h3>How it runs today</h3>
-      <p class="hint">Think of the last time it happened. Include waiting, handoffs and workarounds.</p>
-      <p class="facnote"><b>Facilitator</b>Ask them to pull up the last real example. Listen for re-typing and "then I check with…"</p>
+      <p class="hint">Include the waiting and the handoffs. That's usually where the time hides.</p>
+      <p class="facnote"><b>Facilitator</b>Ask them to pull up the last real example. Listen for re-typing, "then I wait for…" and "then I check with…"</p>
       <ol class="steps" id="steps"></ol>
       <button class="addtask" type="button" id="addStep">+ Add a step</button>
-      <label class="q" for="w1">Why does it take as long as it does?</label>
-      <input class="field" id="w1" data-d="w1" placeholder="We start from a blank page every time">
-    </div>
-    <div class="panel">
-      <h3>Start with one step</h3>
-      <p class="hint">Which step costs the most time or attention? Circle it on the map if you like.</p>
-      <div class="chips" id="pick" role="group" aria-label="Choose a step to start with"></div>
-      <div class="mapwrap">
-        <svg id="mapSvg" aria-hidden="true"></svg>
-        <canvas id="pad" aria-label="Markup area. Draw with your finger, mouse or stylus."></canvas>
-        <div class="tools"><button type="button" id="penBtn" aria-pressed="true">✎ Draw</button><button type="button" id="eraseBtn" aria-pressed="false">Eraser</button><button type="button" id="clearBtn">Clear</button></div>
-      </div>
+      <p class="flownote" id="flowNote" hidden></p>
       <div class="playbook" id="playbook" hidden></div>
-    </div>
-    <div class="panel">
-      <h3>Who does what</h3>
-      <p class="hint">Tap to change: <b>AI-assisted</b> (a person reviews), <b>Human-led</b>, or <b>No change</b>.</p>
-      <ul class="roles" id="roles"></ul>
       <label class="q" for="guard">What must a person always check before it's used?</label>
       <input class="field" id="guard" data-d="guard">
-      <label class="q" for="rem">What already runs smoothly that feels similar?</label>
-      <div class="chips" id="remEx"><button class="choice" type="button">A checklist we already follow</button><button class="choice" type="button">A template someone keeps up to date</button><button class="choice" type="button">A recipe with the same steps every time</button></div>
-      <input class="field" id="rem" data-d="rem" placeholder="Our job-site checklist">
-      <div class="row2" style="margin-top:14px"><input class="field" id="tone" data-d="tone" placeholder="Voice (warm, clear, brief)" aria-label="Voice and tone"><input class="field" id="format" data-d="format" aria-label="Output format"></div>
+      <details class="more" id="mapMore"><summary>Draw on the map (optional)</summary>
+        <div class="mapwrap">
+          <svg id="mapSvg" aria-hidden="true"></svg>
+          <canvas id="pad" aria-label="Markup area. Draw with your finger, mouse or stylus."></canvas>
+          <div class="tools"><button type="button" id="penBtn" aria-pressed="true">✎ Draw</button><button type="button" id="eraseBtn" aria-pressed="false">Eraser</button><button type="button" id="clearBtn">Clear</button></div>
+        </div>
+      </details>
     </div>
     <div class="panel">
       <div class="buildhead"><h3 style="margin:0">Your tool instructions</h3><button type="button" id="regen">Rebuild from my answers</button></div>
-      <p class="hint">Edit together until it sounds right. Then copy it into ChatGPT, Claude, Gemini, Copilot or MagicSchool and try it.</p>
+      <p class="hint">Edit together until it sounds right. Try it in ChatGPT, Claude, Gemini, Copilot or MagicSchool with a made-up example. You can email it to them from the last stop.</p>
       <p class="facnote"><b>Facilitator</b>Open their approved AI tool in a second tab. Paste the instructions, then a made-up example, and read the result together. Make edits here so the plan keeps the final version.</p>
       <textarea class="field prompt" id="prompt" spellcheck="false" aria-label="Tool instructions"></textarea>
-      <div class="copyrow"><button class="btn" type="button" id="copyPrompt">Copy instructions</button><span class="hint" id="copyMsg" role="status" style="margin:0"></span></div>
+      <div class="copyrow"><button class="btn line" type="button" id="copyPrompt">Copy instructions</button><span class="hint" id="copyMsg" role="status" style="margin:0"></span></div>
       <p class="note-safe">Nothing you type on this page is sent to an AI service. Test with made-up examples until your organization approves the tool for real information.</p>
-      <label class="q">Try it before you trust it</label>
-      <ul class="checks" id="checks">
-        <li><label><input type="checkbox" data-c="typ"> Tried a typical example with made-up data</label></li>
-        <li><label><input type="checkbox" data-c="edge"> Tried a messy example (missing info, an odd request)</label></li>
-        <li><label><input type="checkbox" data-c="acc"> Checked it for accuracy, and that it asks instead of guessing</label></li>
-      </ul>
-      <label class="q" for="testNotes">What worked, and what to change</label>
-      <input class="field" id="testNotes" data-d="testNotes" placeholder="Good structure. Too formal. Should ask for the job address if it's missing.">
+      <details class="more"><summary>Fine-tune and test (optional)</summary>
+        <div class="row2" style="margin-top:14px"><input class="field" id="tone" data-d="tone" placeholder="Voice (warm, clear, brief)" aria-label="Voice and tone"><input class="field" id="format" data-d="format" aria-label="Output format"></div>
+        <label class="q">Try it before you trust it</label>
+        <ul class="checks" id="checks">
+          <li><label><input type="checkbox" data-c="typ"> Tried a typical example with made-up data</label></li>
+          <li><label><input type="checkbox" data-c="edge"> Tried a messy example (missing info, an odd request)</label></li>
+          <li><label><input type="checkbox" data-c="acc"> Checked it for accuracy, and that it asks instead of guessing</label></li>
+        </ul>
+        <label class="q" for="testNotes">What worked, and what to change</label>
+        <input class="field" id="testNotes" data-d="testNotes" placeholder="Good structure. Too formal. Should ask for the job address if it's missing.">
+      </details>
     </div>
     <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn line" type="button" id="another">Build another task</button><button class="btn" type="button" id="next2">Use the time well <span class="arr">→</span></button></div>
   </section>
@@ -314,11 +351,9 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
       <label class="q">The time we get back will go to…</label>
       <div class="chips" id="timeChoices"></div>
       <input class="field" id="timeOther" data-k="timeOther" placeholder="Something else, in your words">
-      <label class="q" for="first">How we'll try it for real</label>
-      <input class="field" id="first" data-k="first" placeholder="Use it for the next two weeks next to our usual process, and time both">
-      <label class="q" for="protect">How we'll protect the time</label>
-      <div class="chips" id="protEx"><button class="choice" type="button">Put it on the calendar</button><button class="choice" type="button">Tell the team what it's for</button><button class="choice" type="button">Check in after two weeks</button></div>
-      <input class="field" id="protect" data-k="protect" placeholder="Block Friday 2–3 for a walk with the team">
+      <label class="q" for="base">Right now, how long does <span id="baseTask">this task</span> take each time?</label>
+      <p class="hint">Your starting point. In two weeks we'll compare.</p>
+      <div class="basebox"><input class="field" id="base" type="number" inputmode="numeric" min="0" step="5" placeholder="45"><span>minutes</span></div>
     </div>
     <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn" type="button" id="next3">See our plan <span class="arr">→</span></button></div>
   </section>
@@ -327,9 +362,11 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
   <section class="screen" data-i="4" aria-labelledby="h4">
     <div class="panel"><div id="plan"></div></div>
     <div class="panel send-panel" id="sendPanel">
-      <h3>Send it to Stu</h3>
-      <p class="hint">Your plan goes to Stu's Time Audit sheet, so your next conversation starts where this one left off. Add your email if you'd like a reply.</p>
-      <div class="row2"><input class="field" type="email" id="email" data-k="email" placeholder="Email (optional)" autocomplete="email" aria-label="Email"><div class="send-row"><button class="btn" type="button" id="send">Send to Stu <span class="arr">↗</span></button></div></div>
+      <h3>Send the plan</h3>
+      <p class="hint">Email the plan and the tool instructions to the client (Stu gets a copy), or just save it to Stu's Time Audit sheet. Either way it's saved.</p>
+      <label class="q" for="email">Client's email</label>
+      <input class="field" type="email" id="email" data-k="email" placeholder="name@example.com" autocomplete="email">
+      <div class="send-row" style="margin-top:14px"><button class="btn" type="button" id="mailBtn">Email the plan</button><button class="btn line" type="button" id="send">Save to Stu's sheet only</button></div>
       <p class="status" id="status" role="status"></p>
     </div>
     <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn line" type="button" id="printBtn">Print or save PDF</button><button class="btn line" type="button" id="copyBtn">Copy as text</button></div>
@@ -349,6 +386,7 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 </footer>
 
 <script src="config.js"></script>
+<script src="key.js" onerror="void 0"></script>
 <script>
 {
 const CFG=window.TIME_AUDIT_CONFIG;
@@ -361,12 +399,19 @@ const hrs=n=>!n?"0":(n>=10?Math.round(n):Math.round(n*10)/10).toLocaleString("en
 const pad2=n=>String(n).padStart(2,"0");
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9/ ]+/g," ").replace(/\s+/g," ").trim();
 const YN=["yes","somewhat","no"],YNL={yes:"Yes",somewhat:"Somewhat",no:"No"};
+const RISK=["easy","check","serious"],RISKL={easy:"Easy fix",check:"Needs a check",serious:"Serious"};
+const CATS=CFG.categories||[{key:"other",label:"Other",words:[]}];
+const catFor=name=>{const n=" "+norm(name)+" ";for(const c of CATS)for(const w of c.words)if(n.includes(w.toLowerCase()))return c.key;return "other"};
+const catOf=t=>t.cat||catFor(t.name),catLabel=k=>(CATS.find(c=>c.key===k)||CATS.at(-1)).label;
+const FUD=(CFG.sendTo&&CFG.sendTo.followUpDays)||14;
+const followUp=()=>{const d=A.sentAt?new Date(A.sentAt):new Date();d.setDate(d.getDate()+FUD);return d};
+const isoDay=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
 const AUD_ORDER=["business","school"].filter(k=>CFG.audiences[k]);
 const aud=k=>CFG.audiences[k]||CFG.audiences[AUD_ORDER[0]];
 
 /* ---------- scoring (rules in config.js) ---------- */
-const isScored=t=>!!(t.repetitive&&t.humanTouch&&t.energy);
-function score(t){if(!isScored(t))return null;const s=CFG.scoring;return (s.repetitive[t.repetitive]||0)+(s.humanTouch[t.humanTouch]||0)+(s.energy[t.energy]||0)}
+const isScored=t=>!!(t.repetitive&&t.risk&&t.energy);
+function score(t){if(!isScored(t))return null;const s=CFG.scoring;return (s.repetitive[t.repetitive]||0)+(s.risk[t.risk]||0)+(s.energy[t.energy]||0)}
 function band(t){const sc=score(t);if(sc==null)return null;for(const b of CFG.scoring.bands)if(sc>=b.min)return b;return CFG.scoring.bands.at(-1)}
 const wonBack=t=>{const b=band(t);return b?num(t.hours)*b.winBack:0};
 function ideaFor(name,ak){const n=norm(name);if(!n)return"";for(const k of [ak,...AUD_ORDER.filter(x=>x!==ak)])for(const ex of aud(k).examples)if(norm(ex.task)===n)return ex.idea;
@@ -385,15 +430,15 @@ const GENERAL={name:"General workflow support",ai:"A first draft, a sort or a ch
 function guideFor(t,d){const text=norm(((d&&d.steps[d.picked])||"")+" "+(t?t.name:""));let best=null,sc=0;for(const g of GUIDE){const s=g.keys.reduce((n,k)=>n+(text.includes(k)?1:0),0);if(s>sc){sc=s;best=g}}return best||GENERAL}
 
 /* ---------- state ---------- */
-const blank=()=>({id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
-const blankDesign=()=>({steps:["","",""],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:""});
-const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,humanTouch:YN.includes(t.humanTouch)?t.humanTouch:null});
+const blank=()=>({emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
+const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:""});
+const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,risk:RISK.includes(t.risk)?t.risk:({no:"easy",somewhat:"check",yes:"serious"}[t.humanTouch]||null),cat:CATS.some(c=>c.key===t.cat)?t.cat:""});
 function load(raw){const b=blank();if(!raw||typeof raw!=="object")return b;const a=Object.assign(b,raw);a.audience=CFG.audiences[a.audience]?a.audience:AUD_ORDER[0];a.tasks=Array.isArray(a.tasks)?a.tasks.map(cleanTask):[];a.designs=a.designs&&typeof a.designs==="object"?a.designs:{};a.timeChoices=Array.isArray(a.timeChoices)?a.timeChoices.map(String):[];a.i=Math.min(+a.i||0,4);a.max=Math.min(+a.max||0,4);return a}
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 let A=load(read(KEY));
 if(!read(KEY)){const old=read(OLD);if(old&&Array.isArray(old.tasks)&&old.tasks.length){A=load({id:old.id,audience:old.audience,who:old.who,org:old.org,email:old.email,tasks:old.tasks,timeChoices:old.timeChoices,timeOther:old.timeOther})}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
-const D=()=>{if(!A.focus)return null;return A.designs[A.focus]||(A.designs[A.focus]=blankDesign())};
+const D=()=>{if(!A.focus)return null;const d=A.designs[A.focus]||(A.designs[A.focus]=blankDesign());if(!Array.isArray(d.who))d.who=[];if(!Array.isArray(d.wait))d.wait=[];return d};
 const focusTask=()=>A.tasks.find(t=>t.id===A.focus)||null;
 const named=()=>A.tasks.filter(t=>t.name.trim());
 
@@ -414,6 +459,8 @@ $$("[data-k]").forEach(el=>el.addEventListener("input",()=>{A[el.dataset.k]=el.v
 function renderAudience(){$("#audience").innerHTML=AUD_ORDER.map(k=>`<button type="button" data-a="${k}" aria-pressed="${A.audience===k}">${esc(aud(k).label)}</button>`).join("");
  $$("#audience button").forEach(b=>b.addEventListener("click",()=>{A.audience=b.dataset.a;save();renderAudience();renderStarters()}));
  $("#who").placeholder=aud(A.audience).rolePlaceholder;$("#org").placeholder=aud(A.audience).orgPlaceholder}
+function renderSize(){$("#size").innerHTML=(CFG.teamSizes||[]).map(z=>`<button type="button" aria-pressed="${A.size===z}">${esc(z)}</button>`).join("");
+ $$("#size button").forEach(b=>b.addEventListener("click",()=>{A.size=b.textContent;save();renderSize()}))}
 function renderStarters(){const have=new Set(A.tasks.map(t=>norm(t.name)));$("#starters").innerHTML=aud(A.audience).examples.map(ex=>`<button class="choice" type="button" data-s="${esc(ex.task)}"${have.has(norm(ex.task))?" disabled":""}>+ ${esc(ex.task)}</button>`).join("");
  $$("#starters .choice").forEach(b=>b.addEventListener("click",()=>{A.tasks.push(cleanTask({name:b.dataset.s}));save();renderTasks();renderStarters();focusLast()}))}
 const segHTML=(f,vals,labels,cur,id)=>vals.map(v=>`<button type="button" data-f="${f}" data-v="${v}" data-t="${id}" aria-pressed="${cur==v}">${labels[v]}</button>`).join("");
@@ -423,9 +470,11 @@ function renderTasks(){
   <input class="field" data-tf="hours" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(t.hours)}" placeholder="Hrs/week" aria-label="Hours a week for task ${k+1}">
   <button class="x" type="button" data-del="${t.id}" aria-label="Remove task ${k+1}">×</button></div>
   <div class="rates"><div><p>Repeats the same way?</p><div class="seg">${segHTML("repetitive",YN,YNL,t.repetitive,t.id)}</div></div>
-  <div><p>Needs your personal touch?</p><div class="seg">${segHTML("humanTouch",YN,YNL,t.humanTouch,t.id)}</div></div>
-  <div><p>How draining? (1 low – 5 high)</p><div class="seg">${segHTML("energy",[1,2,3,4,5],{1:"1",2:"2",3:"3",4:"4",5:"5"},t.energy,t.id)}</div></div></div></div>`).join("");
- $$("#tasks [data-tf]").forEach(inp=>inp.addEventListener("input",()=>{const t=A.tasks.find(x=>x.id===inp.closest(".task").dataset.id);t[inp.dataset.tf]=inp.dataset.tf==="hours"?(inp.value===""?"":parseFloat(inp.value)):inp.value;save();tally();gate();if(inp.dataset.tf==="name")renderStarters()}));
+  <div><p>If AI got it wrong?</p><div class="seg">${segHTML("risk",RISK,RISKL,t.risk,t.id)}</div></div>
+  <div><p>How draining? (1 low – 5 high)</p><div class="seg">${segHTML("energy",[1,2,3,4,5],{1:"1",2:"2",3:"3",4:"4",5:"5"},t.energy,t.id)}</div></div>
+  <div><p>Kind of work</p><select class="field catsel" data-cat="${t.id}" aria-label="Kind of work for task ${k+1}">${CATS.map(c=>`<option value="${c.key}"${catOf(t)===c.key?" selected":""}>${esc(c.label)}</option>`).join("")}</select></div></div></div>`).join("");
+ $$("#tasks .catsel").forEach(sel=>sel.addEventListener("change",()=>{const t=A.tasks.find(x=>x.id===sel.dataset.cat);t.cat=sel.value;save()}));
+ $$("#tasks [data-tf]").forEach(inp=>inp.addEventListener("input",()=>{const t=A.tasks.find(x=>x.id===inp.closest(".task").dataset.id);t[inp.dataset.tf]=inp.dataset.tf==="hours"?(inp.value===""?"":parseFloat(inp.value)):inp.value;save();tally();gate();if(inp.dataset.tf==="name"){renderStarters();const sel=inp.closest(".task").querySelector(".catsel");if(sel&&!t.cat)sel.value=catFor(t.name)}}));
  $$("#tasks .seg button").forEach(b=>b.addEventListener("click",()=>{const t=A.tasks.find(x=>x.id===b.dataset.t);t[b.dataset.f]=b.dataset.f==="energy"?+b.dataset.v:b.dataset.v;save();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));tally();gate()}));
  $$("#tasks .x").forEach(b=>b.addEventListener("click",()=>{A.tasks=A.tasks.filter(t=>t.id!==b.dataset.del);delete A.designs[b.dataset.del];if(A.focus===b.dataset.del)A.focus="";save();renderTasks();renderStarters();gate()}));
  tally();
@@ -455,30 +504,42 @@ const DPH=["Gather my notes","Find last time's version","Wait for details from s
 function bindDesign(){const d=D();if(!d)return;$$("[data-d]").forEach(el=>{el.value=d[el.dataset.d]||""})}
 $$("[data-d]").forEach(el=>el.addEventListener("input",()=>{const d=D();if(!d)return;d[el.dataset.d]=el.value;if(!d.promptEdited)d.prompt="";save()}));
 $$("[data-d]").forEach(el=>el.addEventListener("change",()=>{const d=D();if(d&&!d.promptEdited){d.prompt=buildPrompt();$("#prompt").value=d.prompt;save()}}));
-$$("#remEx .choice").forEach(c=>c.addEventListener("click",()=>{const d=D();d.rem=c.textContent;$("#rem").value=d.rem;if(!d.promptEdited){d.prompt=buildPrompt();$("#prompt").value=d.prompt}save()}));
 const real=d=>d.steps.map((t,i)=>({t:t.trim(),i})).filter(s=>s.t);
-function renderSteps(){const d=D();$("#steps").innerHTML=d.steps.map((s,i)=>`<li><input class="field" value="${esc(s)}" data-s="${i}" aria-label="Step ${i+1}" placeholder="${esc(DPH[i]||"Another step")}"><button class="x" type="button" data-del="${i}" aria-label="Remove step ${i+1}">×</button></li>`).join("");
- $$("#steps input").forEach(inp=>inp.addEventListener("input",()=>{d.steps[+inp.dataset.s]=inp.value;if(!d.promptEdited)d.prompt="";save();renderPick();renderRoles();drawMap()}));
- $$("#steps .x").forEach(b=>b.addEventListener("click",()=>{d.steps.splice(+b.dataset.del,1);if(!d.steps.length)d.steps=[""];d.picked=-1;d.roles={};d.prompt=d.promptEdited?d.prompt:"";save();renderBuild()}))}
+const WHO=["me","other","system"],WHOL={me:"Me",other:"Someone else",system:"A system"};
+const WAIT=["none","hours","days"],WAITL={none:"No",hours:"Hours",days:"Days"};
+function flowStats(d){const st=real(d);let hand=0,prev=null;const wh=st.filter(s=>d.wait[s.i]==="hours").length,wd=st.filter(s=>d.wait[s.i]==="days").length;
+ st.forEach(s=>{const w=d.who[s.i]||"me";if(prev!==null&&w!==prev)hand++;prev=w});return{steps:st.length,hand,wh,wd}}
+function renderFlowNote(){const d=D(),f=flowStats(d),n=$("#flowNote");let m="";
+ if(f.wd)m=`<b>Where the time hides:</b> ${f.wd} step${f.wd>1?"s wait":" waits"} for days${f.hand?` and the work changes hands ${f.hand} time${f.hand>1?"s":""}`:""}. Shortening the wait may save more time than speeding up the work. Ask what it's waiting on.`;
+ else if(f.hand>=2)m=`<b>Where the time hides:</b> the work changes hands ${f.hand} times. Every handoff adds re-explaining and waiting. A shared template or checklist may help as much as AI.`;
+ else if(f.wh)m=`<b>Where the time hides:</b> ${f.wh} step${f.wh>1?"s wait":" waits"} for hours. Look there before adding AI.`;
+ n.innerHTML=m;n.hidden=!m}
+function setPick(d,p){d.picked=p;d.roles={};if(p>=0)d.roles[p]="ai";if(!d.promptEdited)d.prompt=buildPrompt();$("#prompt").value=d.prompt}
+function renderSteps(){const d=D();$("#steps").innerHTML=d.steps.map((s,i)=>`<li class="${i===d.picked?"on":""}"><input class="field" value="${esc(s)}" data-s="${i}" aria-label="Step ${i+1}" placeholder="${esc(DPH[i]||"Another step")}"><button class="x" type="button" data-del="${i}" aria-label="Remove step ${i+1}">×</button>
+  <div class="tags"><div><small>Who</small><div class="seg">${WHO.map(w=>`<button type="button" data-who="${w}" data-i="${i}" aria-pressed="${(d.who[i]||"")===w}">${WHOL[w]}</button>`).join("")}</div></div>
+  <div><small>Waits?</small><div class="seg">${WAIT.map(w=>`<button type="button" data-wait="${w}" data-i="${i}" aria-pressed="${(d.wait[i]||"")===w}">${WAITL[w]}</button>`).join("")}</div></div>
+  <button class="star" type="button" data-star="${i}" aria-pressed="${i===d.picked}">${i===d.picked?"★ Start here":"Start here?"}</button></div></li>`).join("");
+ $$("#steps input").forEach(inp=>inp.addEventListener("input",()=>{d.steps[+inp.dataset.s]=inp.value;if(!d.promptEdited)d.prompt="";save();renderFlowNote();drawMap()}));
+ $$("#steps input").forEach(inp=>inp.addEventListener("change",()=>{if(!d.promptEdited){d.prompt=buildPrompt();$("#prompt").value=d.prompt;save()}}));
+ $$("#steps [data-who]").forEach(b=>b.addEventListener("click",()=>{d.who[+b.dataset.i]=b.dataset.who;save();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFlowNote()}));
+ $$("#steps [data-wait]").forEach(b=>b.addEventListener("click",()=>{d.wait[+b.dataset.i]=b.dataset.wait;save();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFlowNote()}));
+ $$("#steps .star").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.star;if(!d.steps[i].trim()){const inp=$(`#steps input[data-s="${i}"]`);inp&&inp.focus();return}setPick(d,i);save();renderSteps();renderPlaybook();drawMap()}));
+ $$("#steps .x").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.del;d.steps.splice(i,1);d.who.splice(i,1);d.wait.splice(i,1);if(!d.steps.length)d.steps=[""];
+  const p=d.picked===i?-1:d.picked>i?d.picked-1:d.picked;d.picked=-1;setPick(d,p);save();renderSteps();renderPlaybook();renderFlowNote();drawMap()}));
+ renderFlowNote()}
 $("#addStep").addEventListener("click",()=>{const d=D();if(d.steps.length<10){d.steps.push("");save();renderSteps();$$("#steps input").pop().focus()}});
-function renderPick(){const d=D();$("#pick").innerHTML=real(d).map((s,k)=>`<button class="choice" type="button" data-p="${s.i}" aria-pressed="${s.i===d.picked}">${pad2(k+1)} · ${esc(s.t)}</button>`).join("")||'<span class="hint">Add the steps above first.</span>';
- $$("#pick .choice").forEach(c=>c.addEventListener("click",()=>{const p=+c.dataset.p;if(d.picked>=0&&d.roles[d.picked]==="ai"&&d.picked!==p)delete d.roles[d.picked];d.picked=p;d.roles[p]=d.roles[p]&&d.roles[p]!=="same"?d.roles[p]:"ai";if(!d.promptEdited)d.prompt="";save();renderPick();renderRoles();renderPlaybook();drawMap();$("#prompt").value=d.prompt||(d.prompt=buildPrompt())}))}
-const ROLE=["same","ai","you"],RL={same:"No change",ai:"AI-assisted",you:"Human-led"};
-function renderRoles(){const d=D();$("#roles").innerHTML=real(d).map((s,k)=>{const r=d.roles[s.i]||"same";return `<li><span class="t ${s.i===d.picked?"star":""}"><b>${pad2(k+1)}</b>${esc(s.t)}</span><button class="role" type="button" data-s="${s.i}" data-r="${r}">${RL[r]}</button></li>`}).join("");
- $$(".role").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.s;d.roles[i]=ROLE[(ROLE.indexOf(d.roles[i]||"same")+1)%3];if(!d.promptEdited){d.prompt=buildPrompt();$("#prompt").value=d.prompt}save();renderRoles();drawMap()}))}
 function renderPlaybook(){const d=D(),g=guideFor(focusTask(),d),pb=$("#playbook");pb.hidden=d.picked<0;pb.innerHTML=`<p class="pt">From the playbook · ${esc(g.name)}</p><p><b>Where AI helps:</b> ${esc(g.ai)}<br><b>What stays with people:</b> ${esc(g.human)}</p>`;
  $("#guard").placeholder=g.human;$("#format").placeholder="Format ("+g.format.toLowerCase()+")"}
 const SETW={business:"part of a small business or team",school:"an educator in a school or district"};
 function buildPrompt(){const t=focusTask(),d=D(),g=guideFor(t,d),st=real(d),pk=st.find(s=>s.i===d.picked);
- const aiS=st.filter(s=>d.roles[s.i]==="ai"&&(!pk||s.i!==pk.i)).map(s=>s.t),huS=st.filter(s=>d.roles[s.i]==="you").map(s=>s.t);
- const L=[`You are my assistant for one recurring task: ${t?t.name.trim():"[task]"}.`,`I'm ${SETW[A.audience]||"a professional"}${A.org.trim()?` at ${A.org.trim()}`:""}.${num(t&&t.hours)?` This takes about ${hrs(num(t.hours))} hours a week now.`:""}`,"","YOUR JOB",`Help me with this step: ${pk?pk.t:(st[0]?st[0].t:"[step]")}. Specifically, ${g.job}.`];
- if(aiS.length)L.push(`You may also help with: ${aiS.join("; ")}.`);
- if((d.rem||"").trim())L.push(`Follow the pattern of something that already works for us: ${d.rem.trim()}.`);
+ const L=[`You are my assistant for one recurring task: ${t?t.name.trim():"[task]"}.`,`I'm ${SETW[A.audience]||"a professional"}${A.org.trim()?` at ${A.org.trim()}`:""}.${num(t&&t.hours)?` This takes about ${hrs(num(t.hours))} hours a week now.`:""}`];
+ if(st.length>1)L.push("",`HOW IT WORKS TODAY`,...st.map((s,k)=>`${k+1}. ${s.t}`));
+ L.push("","YOUR JOB",`Help me with this step: ${pk?pk.t:(st[0]?st[0].t:"[step]")}. Specifically, ${g.job}.`);
  L.push("","WHAT TO GIVE BACK",`Format: ${(d.format||"").trim()||g.format}.`,`Voice and tone: ${(d.tone||"").trim()||"clear, warm and professional"}.`,"","RULES",
   "1. Use only the information I give you. Never invent names, dates, numbers, prices or promises.",
   "2. If something is missing or unclear, list it under \"Questions for me\" at the top instead of guessing.",
-  `3. A person will review your work before it's used. They will always check: ${(d.guard||"").trim()||g.human}`);
- if(huS.length)L.push(`4. Don't do these steps. A person handles them: ${huS.join("; ")}.`);
+  `3. A person will review your work before it's used. They will always check: ${(d.guard||"").trim()||g.human}`,
+  "4. Don't do the other steps. A person handles them.");
  L.push("","When you're ready, ask me for this week's information.");return L.join("\n")}
 $("#prompt").addEventListener("input",e=>{const d=D();d.prompt=e.target.value;d.promptEdited=true;save()});
 let sure=null;
@@ -486,7 +547,8 @@ $("#regen").addEventListener("click",()=>{const d=D(),b=$("#regen");if(d.promptE
 $$("#checks input").forEach(c=>c.addEventListener("change",()=>{D().checks[c.dataset.c]=c.checked;save()}));
 $("#copyPrompt").addEventListener("click",async()=>{const m=$("#copyMsg");try{await navigator.clipboard.writeText($("#prompt").value);m.textContent="Copied. Paste it into your approved AI tool."}catch(e){$("#prompt").select();m.textContent="Selected. Press ⌘C or Ctrl+C to copy."}});
 $("#another").addEventListener("click",()=>show(1));
-function renderBuild(){const t=focusTask(),d=D();if(!t||!d)return;$("#buildName").textContent=t.name.trim();bindDesign();renderSteps();renderPick();renderRoles();renderPlaybook();
+$("#mapMore").addEventListener("toggle",()=>{if($("#mapMore").open)requestAnimationFrame(()=>{drawMap();sizePad()})});
+function renderBuild(){const t=focusTask(),d=D();if(!t||!d)return;$("#buildName").textContent=t.name.trim();bindDesign();renderSteps();renderPlaybook();
  if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);save();requestAnimationFrame(()=>{drawMap();sizePad()})}
 
 /* workflow map */
@@ -518,51 +580,69 @@ $("#clearBtn").addEventListener("click",()=>{ctx.clearRect(0,0,padEl.width,padEl
 /* ---------- 3 time ---------- */
 function renderTime(){const opts=[...(CFG.timeChoices||[]),"Customers and clients","Planning and growing as a team"].filter((v,i,a)=>a.indexOf(v)===i);
  $("#timeChoices").innerHTML=opts.map(o=>`<button class="choice" type="button" aria-pressed="${A.timeChoices.includes(o)}">${esc(o)}</button>`).join("");
- $$("#timeChoices .choice").forEach(b=>b.addEventListener("click",()=>{const v=b.textContent;A.timeChoices=A.timeChoices.includes(v)?A.timeChoices.filter(x=>x!==v):[...A.timeChoices,v];b.setAttribute("aria-pressed",A.timeChoices.includes(v));save()}))}
-$$("#protEx .choice").forEach(c=>c.addEventListener("click",()=>{A.protect=c.textContent;$("#protect").value=A.protect;save()}));
+ $$("#timeChoices .choice").forEach(b=>b.addEventListener("click",()=>{const v=b.textContent;A.timeChoices=A.timeChoices.includes(v)?A.timeChoices.filter(x=>x!==v):[...A.timeChoices,v];b.setAttribute("aria-pressed",A.timeChoices.includes(v));save()}));renderBase()}
+function renderBase(){const t=focusTask(),d=D();$("#baseTask").textContent=t?`“${t.name.trim()}”`:"this task";$("#base").value=d?d.base||"":"";$("#base").disabled=!d}
+$("#base").addEventListener("input",()=>{const d=D();if(d){d.base=$("#base").value===""?"":Math.max(0,parseFloat($("#base").value)||0);save()}});
 const timePlan=()=>[...A.timeChoices,...(A.timeOther.trim()?[A.timeOther.trim()]:[])].join("; ");
 
 /* ---------- 4 summit: plan + send ---------- */
 const builtDesigns=()=>A.tasks.filter(t=>A.designs[t.id]&&real(A.designs[t.id]).length).map(t=>({t,d:A.designs[t.id]}));
-function designRow({t,d}){const st=real(d),pk=st.find(s=>s.i===d.picked),g=guideFor(t,d);return{task:t.name.trim(),hours_per_week:num(t.hours),workflow_steps:st.map((s,k)=>`${k+1}. ${s.t}`).join("\n"),focus_step:pk?pk.t:"",
- ai_assisted_steps:st.filter(s=>d.roles[s.i]==="ai").map(s=>s.t).join("; "),human_led_steps:st.filter(s=>d.roles[s.i]==="you").map(s=>s.t).join("; "),person_always_checks:(d.guard||"").trim()||g.human,
- similar_process:(d.rem||"").trim(),why_it_takes_long:(d.w1||"").trim(),tool_instructions:d.prompt||"",tests_done:Object.values(d.checks||{}).filter(Boolean).length,test_notes:(d.testNotes||"").trim(),pilot:A.first.trim(),time_goes_to:timePlan(),protect_the_time:A.protect.trim()}}
-function taskRow(t){const b=band(t),sc=score(t),w=wonBack(t);return{audit_id:A.id,name_or_role:A.who.trim(),organization:A.org.trim(),audience:A.audience,task:t.name.trim(),hours_per_week:num(t.hours),energy_drain:t.energy||"",repetitive:t.repetitive||"",human_touch:t.humanTouch||"",ai_fit_score:sc==null?"":sc,verdict:b?b.label:"Not scored",hours_won_back_per_week:Math.round(w*100)/100,tool_idea:t.name.trim()&&w>0?ideaFor(t.name,A.audience):"",time_plan:timePlan()}}
+const stepLine=(d,s,k)=>{const w=d.who[s.i],x=d.wait[s.i],tags=[w?WHOL[w]:"",x&&x!=="none"?`waits ${x}`:""].filter(Boolean);return `${k+1}. ${s.t}${tags.length?` (${tags.join(", ")})`:""}${s.i===d.picked?" ★":""}`};
+function designRow({t,d}){const st=real(d),pk=st.find(s=>s.i===d.picked),g=guideFor(t,d),f=flowStats(d);return{task:t.name.trim(),hours_per_week:num(t.hours),workflow_steps:st.map((s,k)=>stepLine(d,s,k)).join("\n"),focus_step:pk?pk.t:"",
+ ai_assisted_steps:pk?pk.t:"",human_led_steps:"",person_always_checks:(d.guard||"").trim()||g.human,
+ similar_process:(d.rem||"").trim(),why_it_takes_long:(d.w1||"").trim(),tool_instructions:d.prompt||"",tests_done:Object.values(d.checks||{}).filter(Boolean).length,test_notes:(d.testNotes||"").trim(),pilot:"",time_goes_to:timePlan(),protect_the_time:"",
+ category:catLabel(catOf(t)),steps:f.steps,handoffs:f.hand,steps_waiting_hours:f.wh,steps_waiting_days:f.wd,baseline_minutes:d.base===""||d.base==null?"":num(d.base),follow_up_by:isoDay(followUp())}}
+function taskRow(t){const b=band(t),sc=score(t),w=wonBack(t);return{audit_id:A.id,name_or_role:A.who.trim(),organization:A.org.trim(),audience:A.audience,task:t.name.trim(),hours_per_week:num(t.hours),energy_drain:t.energy||"",repetitive:t.repetitive||"",human_touch:"",ai_fit_score:sc==null?"":sc,verdict:b?b.label:"Not scored",hours_won_back_per_week:Math.round(w*100)/100,tool_idea:t.name.trim()&&w>0?ideaFor(t.name,A.audience):"",time_plan:timePlan(),
+ category:catLabel(catOf(t)),mistake_cost:t.risk?RISKL[t.risk]:"",team_size:A.size||""}}
 function payload(){const s=totals(),rows=named().filter(t=>t.name.trim()||num(t.hours)).map(taskRow);
- return{kind:"be-outside-time-audit-send",version:2,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan()},tasks:rows,designs:builtDesigns().map(designRow)}}
+ return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp())},tasks:rows,designs:builtDesigns().map(designRow)}}
 function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}),o=v=>esc(v)||"—";
  const designs=builtDesigns();
  $("#plan").innerHTML=`<div class="plan-head"><div><p class="eyebrow" style="margin-bottom:10px">Our plan</p><h3 id="h4" tabindex="-1">${o(A.org.trim()||A.who.trim()||"Your team")}</h3></div><div class="plan-meta">${esc(A.who.trim())}${A.who.trim()?"<br>":""}${esc(date)}<br>Plan ${esc(A.id.slice(-6).toUpperCase())}</div></div>
  <div class="plan-sec"><h4><small>01</small>Where the time goes</h4><div><p><b>${hrs(s.total)}</b> hours a week listed · about <b>${hrs(s.back)}</b> hours a week that could come back (<b>${hrs(Math.round(s.back*s.weeks))}</b> over a ${esc(aud(A.audience).yearLabel)}).</p>
   <table class="plan-table" style="margin-top:12px"><thead><tr><th>Task</th><th>Hours/wk</th><th>Fit</th><th>Tool idea</th></tr></thead><tbody>${R.map(t=>{const b=band(t);return `<tr><td>${esc(t.name)}</td><td class="n">${hrs(num(t.hours))}</td><td>${esc(b.label)}</td><td>${wonBack(t)?esc(ideaFor(t.name,A.audience)):"—"}</td></tr>`}).join("")}</tbody></table></div></div>
  ${designs.map(({t,d},n)=>{const st=real(d),pk=st.find(x=>x.i===d.picked),g=guideFor(t,d);return `<div class="plan-sec"><h4><small>0${2+n}</small>Built together: ${esc(t.name)}</h4><div>
-  <h5>How it runs today</h5><ol>${st.map((x,k)=>{const r=d.roles[x.i];return `<li><b>${pad2(k+1)}</b><span>${esc(x.t)}${x.i===d.picked?" ▲":""}</span>${r&&r!=="same"?`<span class="tag ${r}">${RL[r]}</span>`:""}</li>`}).join("")}</ol>
-  ${d.w1?`<h5>Why it takes this long</h5><p>${esc(d.w1)}</p>`:""}<h5>Start here</h5><p>${o(pk&&pk.t)}</p><h5>A person always checks</h5><p>${o((d.guard||"").trim()||g.human)}</p>
-  <div class="rp-map"><svg data-map="${t.id}"></svg>${d.ink?`<img src="${d.ink}" alt="Markup from the session">`:""}</div>
+  <h5>How it runs today</h5><ol>${st.map((x,k)=>{const w=d.who[x.i],wt=d.wait[x.i];return `<li><b>${pad2(k+1)}</b><span>${esc(x.t)}${x.i===d.picked?" ★":""}</span>${w&&w!=="me"?`<span class="tag you">${WHOL[w]}</span>`:""}${wt&&wt!=="none"?`<span class="tag ai">Waits ${wt}</span>`:""}</li>`}).join("")}</ol>
+  ${(()=>{const f=flowStats(d);return f.hand||f.wh||f.wd?`<h5>Where the time hides</h5><p>${f.hand} handoff${f.hand===1?"":"s"} · ${f.wh+f.wd} step${f.wh+f.wd===1?"":"s"} that wait${f.wd?` (${f.wd} for days)`:""}</p>`:""})()}
+  <h5>Start here</h5><p>${o(pk&&pk.t)}</p><h5>A person always checks</h5><p>${o((d.guard||"").trim()||g.human)}</p>
+  ${d.ink?`<div class="rp-map"><svg data-map="${t.id}"></svg><img src="${d.ink}" alt="Markup from the session"></div>`:""}
   <h5>Tool instructions · version 1</h5><div class="rp-prompt">${esc(d.prompt||"")}</div>
   <h5>Testing</h5><p>${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}</p></div></div>`}).join("")}
- <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p><h5>How we'll try it</h5><p>${o(A.first.trim())}</p><h5>How we'll protect it</h5><p>${o(A.protect.trim())}</p><h5>How we'll know</h5><p>Time the task now, and again after two weeks. A person stays responsible for every final decision.</p></div></div>
+ <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${designs.filter(x=>x.d.base!==""&&x.d.base!=null).map(x=>`<h5>Starting point</h5><p>${esc(x.t.name.trim())} takes about ${esc(x.d.base)} minutes each time today.</p>`).join("")}<h5>How we'll know</h5><p>Use it for two weeks and time it again. Stu will check in by ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
  <div class="plan-foot"><span>Be Outside LLC · Learning design, technology &amp; AI consulting · beoutside.life</span><span>Estimates, not promises.</span></div>`;
  requestAnimationFrame(()=>$$("[data-map]").forEach(svg=>workflowMap(svg,{d:A.designs[svg.dataset.map]})));
- const st=$("#status");if(A.sentAt){st.className="status ok";st.textContent=`Sent to Stu ${new Date(A.sentAt).toLocaleString()}. Sending again updates the same entry.`}else{st.textContent="";st.className="status"}
+ const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Emailed ${new Date(A.emailedAt).toLocaleString()}. Sending again updates the same entry.`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to Stu's sheet ${new Date(A.sentAt).toLocaleString()}. Sending again updates the same entry.`}else{st.textContent="";st.className="status"}mailLabel();
 }
 // Plan maps need the right design; workflowMap reads D() first, so swap focus while drawing.
 const _wm=workflowMap;workflowMap=function(svg,o={}){if(o.d){const keep=A.focus;A.focus=Object.keys(A.designs).find(k=>A.designs[k]===o.d)||keep;_wm(svg);A.focus=keep}else _wm(svg)};
 function planText(){const s=totals();const L=[`BE OUTSIDE · OUR PLAN · ${A.org.trim()||A.who.trim()}`,`${hrs(s.total)} hours a week listed · about ${hrs(s.back)} could come back (${hrs(Math.round(s.back*s.weeks))} a ${aud(A.audience).yearLabel})`,"","TASKS",...ranked().map(t=>`- ${t.name.trim()} · ${hrs(num(t.hours))} h/wk · ${band(t).label}${wonBack(t)?` · Tool idea: ${ideaFor(t.name,A.audience)}`:""}`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,"Tool instructions:",r.tool_instructions)});
- L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,`Try it: ${A.first}`,`Protect it: ${A.protect}`);return L.join("\n")}
+ L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
+function emailText(){const s=totals(),first=(A.who.trim().split(/\s+/)[0]||"there"),when=followUp().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+ const L=[`Hi ${first},`,"","Thanks for walking through the Time Audit with me. Here's the plan we made and the instructions we built together.","","WHERE THE TIME GOES",`${hrs(s.total)} hours a week on the tasks we listed. About ${hrs(s.back)} hours a week could come back, roughly ${hrs(Math.round(s.back*s.weeks))} over a ${aud(A.audience).yearLabel}.`,...ranked().slice(0,6).map(t=>`- ${t.name.trim()}: ${hrs(num(t.hours))} h/week (${band(t).label})`)];
+ builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`THE WORKFLOW WE BUILT: ${r.task}`,r.workflow_steps,"",`Start with: ${r.focus_step||"the first step"}`,`A person always checks: ${r.person_always_checks}`,"","YOUR TOOL INSTRUCTIONS","Copy everything between the lines into the AI tool your organization approves (ChatGPT, Claude, Gemini, Copilot or MagicSchool).","------------------------------",r.tool_instructions,"------------------------------")});
+ L.push("","TRY IT SAFELY","1. Start with made-up examples until your organization approves the tool for real information.","2. Read every result before you use it. You stay responsible for the final version.",`3. Use it for two weeks and notice how long the task takes.${builtDesigns().some(x=>x.d.base)?` Today it's about ${builtDesigns().find(x=>x.d.base).d.base} minutes each time.`:""}`);
+ if(timePlan())L.push("",`And remember where the time is going: ${timePlan()}.`);
+ L.push("",`I'll check in by ${when} to see how it's going. Reply anytime with questions.`,"","Stu Baggaley","Be Outside · Learning design, technology & AI consulting","beoutside.life");return L.join("\n")}
 $("#printBtn").addEventListener("click",()=>{try{print()}catch(e){}});
 $("#copyBtn").addEventListener("click",async()=>{const b=$("#copyBtn");try{await navigator.clipboard.writeText(planText());b.textContent="Copied ✓"}catch(e){b.textContent="Copy isn't available here"}setTimeout(()=>b.textContent="Copy as text",2200)});
 const SEND=(CFG.sendTo&&/^https:\/\//.test(CFG.sendTo.url||""))?CFG.sendTo.url:"";
+const MAILKEY=typeof window.BO_MAIL_KEY==="string"?window.BO_MAIL_KEY:"";
 if(!SEND)$("#sendPanel").hidden=true;
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+function mailLabel(){const b=$("#mailBtn"),e=A.email.trim();if(!MAILKEY){b.disabled=true;b.textContent="Email works on the live site";return}b.disabled=!okEmail(e);b.textContent=okEmail(e)?`Email the plan to ${e}`:"Email the plan"}
+$("#email").addEventListener("input",mailLabel);
 let sending=false;
-$("#send").addEventListener("click",()=>{if(sending)return;const st=$("#status"),b=$("#send");
- if(!A.who.trim()&&!A.org.trim()){st.className="status warn";st.textContent="Add your name or organization on the first stop so Stu knows who this is from.";return}
- sending=true;b.disabled=true;st.className="status";st.textContent="Sending…";
- const ctrl=window.AbortController?new AbortController():null,timer=setTimeout(()=>ctrl&&ctrl.abort(),25000);
- fetch(SEND,{method:"POST",body:JSON.stringify(payload()),redirect:"follow",signal:ctrl?ctrl.signal:undefined}).then(r=>r.json()).then(res=>{if(!res||!res.ok)throw new Error((res&&res.error)||"");A.sentAt=new Date().toISOString();save();st.className="status ok";st.textContent="Sent. Stu has your plan and will follow up."})
- .catch(err=>{st.className="status warn";st.textContent="That didn't send. "+(err&&err.name==="Error"&&err.message?err.message:"Check your internet and try again.")+" Everything is still saved on this device."})
- .finally(()=>{clearTimeout(timer);sending=false;b.disabled=false})});
+function post(extra,onOk){if(sending)return;const st=$("#status");
+ if(!A.who.trim()&&!A.org.trim()){st.className="status warn";st.textContent="Add a name or organization on the first stop so Stu knows who this is from.";return}
+ sending=true;$("#send").disabled=true;$("#mailBtn").disabled=true;st.className="status";st.textContent=extra?"Sending the email…":"Saving…";
+ const ctrl=window.AbortController?new AbortController():null,timer=setTimeout(()=>ctrl&&ctrl.abort(),30000);
+ fetch(SEND,{method:"POST",body:JSON.stringify(Object.assign(payload(),extra||{})),redirect:"follow",signal:ctrl?ctrl.signal:undefined}).then(r=>r.json()).then(res=>{if(!res||!res.ok)throw new Error((res&&res.error)||"");A.sentAt=A.sentAt||new Date().toISOString();save();st.className="status ok";st.textContent=onOk(res)})
+ .catch(err=>{st.className="status warn";st.textContent="That didn't go through. "+(err&&err.name==="Error"&&err.message?err.message:"Check the internet and try again.")+" Everything is still saved on this device."})
+ .finally(()=>{clearTimeout(timer);sending=false;$("#send").disabled=false;mailLabel()})}
+$("#send").addEventListener("click",()=>post(null,()=>"Saved to Stu's sheet."));
+$("#mailBtn").addEventListener("click",()=>{const e=A.email.trim();if(!okEmail(e))return;
+ post({action:"email",key:MAILKEY,to:e,email_subject:`Your Be Outside plan${A.org.trim()?": "+A.org.trim():""}`,email_text:emailText()},()=>{A.emailedAt=new Date().toISOString();save();return `Emailed to ${e}. Stu has a copy, and it's saved to the sheet.`})});
 
 /* ---------- facilitator ---------- */
 function confirmTwice(b,label,fn){if(sure!==b){sure=b;const old=b.textContent;b.textContent=label;setTimeout(()=>{if(sure===b){sure=null;b.textContent=old}},3000);return}sure=null;fn()}
@@ -573,11 +653,11 @@ $("#openSession").addEventListener("change",e=>{const f=e.target.files[0];if(!f)
 
 /* ---------- navigation ---------- */
 const SCENES=[
- ["The Time Audit walkthrough","Find the hours. <em>Build the flow.</em>","List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. About 20–40 minutes, no technical background needed."],
+ ["The Time Audit walkthrough","Find the hours. <em>Build the flow.</em>","List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. About 20 minutes, no technical background needed."],
  ["Stop 2 · Choose","See the whole <em>landscape.</em>","From up here you can see which tasks are worth the climb, and which should stay human."],
  ["Stop 3 · Build","Build it <em>together.</em>","One task, one step, one workflow you can use this week."],
  ["Stop 4 · Use the time","Now, <em>get outside.</em>","Decide where the time goes before it fills up with more work."],
- ["Summit","Look how far <em>you came.</em>","Here's your plan. Send it to Stu, print it, or keep it for your team."]];
+ ["Summit","Look how far <em>you came.</em>","Here's your plan. Email it, print it, or keep it for your team."]];
 function gate(){
  const n=named(),scored=n.filter(t=>num(t.hours)&&isScored(t)).length,pending=n.filter(t=>!isScored(t)||!num(t.hours)).length;
  $("#next0").disabled=!scored;$("#why0").textContent=!n.length?"Add at least one task.":!scored?"Add hours and rate at least one task.":pending?`${pending} task${pending>1?"s":""} not rated yet, which is OK.`:"";
@@ -589,7 +669,7 @@ function show(i){
  $$(".scene img").forEach(im=>{const on=+im.dataset.for===i;if(on)im.loading="eager";im.classList.toggle("on",on)});
  $("#kicker").textContent=SCENES[i][0];$("#sceneTitle").innerHTML=SCENES[i][1];$("#sceneLead").textContent=SCENES[i][2];
  $$(".stop").forEach(b=>{const g=+b.dataset.go;b.classList.toggle("on",g===i);b.classList.toggle("done",g<i);b.disabled=g>A.max;if(g===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
- if(i===0){renderAudience();renderStarters();renderTasks()}
+ if(i===0){renderAudience();renderSize();renderStarters();renderTasks()}
  if(i===1)renderChoose();
  if(i===2)renderBuild();
  if(i===3)renderTime();
