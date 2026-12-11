@@ -107,6 +107,8 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 .rank .pick{min-height:46px;padding:10px 18px;border:1.5px solid var(--forest);background:var(--card);font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--forest)}
 .rank .pick[aria-pressed=true]{background:var(--forest);color:var(--paper)}
 .rank .pick.built::after{content:" ✓"}
+.rank .pick.ghost{border-style:dashed;border-width:1px;font-size:12px;min-height:40px;margin-left:10px}
+.rp-flow{white-space:normal;line-height:1.7;padding:14px 18px;background:var(--paper);border-left:3px solid var(--sage)}
 .est{font-size:13px;color:var(--muted);margin-top:14px}
 
 /* build */
@@ -156,6 +158,14 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 .checks input{width:22px;height:22px;accent-color:var(--sage);flex:none;margin-top:2px}
 .note-safe{font-size:14px;color:var(--muted);margin-top:10px}
 
+.attachrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.attachrow .attach{cursor:pointer;min-height:44px}
+.attachrow .hint{margin:0;max-width:52ch}
+.attached{position:relative;margin-top:14px;max-width:420px}
+.attached img{display:block;width:100%;border:1px solid var(--line)}
+.attached .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
+textarea.newflow{min-height:150px;font:15px/1.6 var(--sans)}
+#kind button{min-height:48px;padding:10px 18px;font-size:15px}
 /* sketch pad: paper page with a dark tool tray, in the spirit of Paper */
 .sk-stage{position:relative;display:flex;flex-direction:column;align-items:center}
 .sk-page{position:relative;background:#F6F4EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:6px 6px 0 0;box-shadow:0 1px 0 rgba(0,0,0,.04);border:1px solid #E4E0D6;border-bottom:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -332,11 +342,24 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
   <!-- 2 BUILD -->
   <section class="screen" data-i="2" aria-labelledby="h2">
     <h2 id="h2" tabindex="-1">Build: <em id="buildName">your task</em></h2>
-    <p class="sub">Walk through the last time this happened, step by step. Tap who does each step and whether it waits. Then pick the one step to start with. Your answers become instructions for the AI tool your organization already uses.</p>
+    <p class="sub">Sketch it first, then pull out the key steps. Your answers become a plan the client can use this week.</p>
     <div class="panel">
-      <h3>How it runs today</h3>
-      <p class="hint">Include the waiting and the handoffs. That's usually where the time hides.</p>
-      <p class="facnote"><b>Facilitator</b>Ask them to pull up the last real example. Listen for re-typing, "then I wait for…" and "then I check with…"</p>
+      <label class="q" style="margin-top:0">What are we building together?</label>
+      <div class="seg" id="kind" role="group" aria-label="What we're building"><button type="button" data-kind="ai">AI instructions</button><button type="button" data-kind="flow">A better workflow</button><button type="button" data-kind="both">Both</button></div>
+      <p class="hint" id="kindHint" style="margin-top:10px"></p>
+    </div>
+    <div class="panel">
+      <h3>Sketch it first</h3>
+      <p class="hint">Use this as a think pad. Draw how the work really moves: who hands what to whom, where it waits, where it hurts. Then pull the key steps out below.</p>
+      <p class="facnote"><b>Facilitator</b>Hand them the Pencil. Ask them to draw the last time it happened, then circle the step that hurts most.</p>
+      <div id="sketch"></div>
+      <div class="attachrow"><label class="btn line attach"><input type="file" id="attach" accept="image/*" hidden>Attach a sketch or photo</label><span class="hint" id="attachMsg">Drew it in Markup, Paper or Notes? Attach the image and it goes in the plan and email too.</span></div>
+      <div class="attached" id="attached" hidden><img id="attachedImg" alt="Attached sketch"><button type="button" class="x" id="attachDel" aria-label="Remove the attached image">×</button></div>
+    </div>
+    <div class="panel">
+      <h3>Now the key steps</h3>
+      <p class="hint">Include the waiting and the handoffs. That's usually where the time hides. Drag the numbers to reorder. You can write in the boxes with Apple Pencil.</p>
+      <p class="facnote"><b>Facilitator</b>Point at the sketch: "What happens first? Then what? Who does that? Does it wait?"</p>
       <ol class="steps" id="steps"></ol>
       <button class="addtask" type="button" id="addStep">+ Add a step</button>
       <p class="flownote" id="flowNote" hidden></p>
@@ -344,22 +367,25 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
       <label class="q" for="guard">What must a person always check before it's used?</label>
       <input class="field" id="guard" data-d="guard">
     </div>
-    <div class="panel">
-      <h3>Sketch the workflow</h3>
-      <p class="hint">Draw how the work really moves: who hands what to whom, where it waits, and where AI could help. The sketch goes into the plan and the client's email.</p>
-      <p class="facnote"><b>Facilitator</b>Hand them the Pencil. Ask them to draw the last time it happened, then circle the step that hurts most.</p>
-      <div id="sketch"></div>
+    <div class="panel" id="flowPanel">
+      <h3>The better workflow</h3>
+      <p class="hint">How it will run from now on. Start from the steps above: cut a handoff, shorten a wait, add a template.</p>
+      <textarea class="field newflow" id="newFlow" data-d="newFlow" rows="6" aria-label="The better workflow, step by step"></textarea>
+      <div class="copyrow" style="margin-top:8px"><button class="addtask" type="button" id="flowFill" style="margin:0">Start from our steps</button></div>
+      <label class="q" for="templates">Templates, checklists or forms to make</label>
+      <input class="field" id="templates" data-d="templates" placeholder="A follow-up email template · a shared intake form · a weekly checklist">
     </div>
-    <div class="panel">
-      <div class="buildhead"><h3 style="margin:0">Your tool instructions</h3><button type="button" id="regen">Rebuild from my answers</button></div>
+    <div class="panel" id="aiPanel">
+      <div class="buildhead"><h3 style="margin:0">AI instructions</h3><button type="button" id="regen">Rebuild from my answers</button></div>
       <p class="hint">Edit together until it sounds right. Try it in ChatGPT, Claude, Gemini, Copilot or MagicSchool with a made-up example. You can email it to them from the last stop.</p>
       <p class="facnote"><b>Facilitator</b>Open their approved AI tool in a second tab. Paste the instructions, then a made-up example, and read the result together. Make edits here so the plan keeps the final version.</p>
-      <textarea class="field prompt" id="prompt" spellcheck="false" aria-label="Tool instructions"></textarea>
+      <textarea class="field prompt" id="prompt" spellcheck="false" aria-label="AI instructions"></textarea>
       <div class="copyrow"><button class="btn line" type="button" id="copyPrompt">Copy instructions</button><span class="hint" id="copyMsg" role="status" style="margin:0"></span></div>
       <p class="note-safe">Nothing you type on this page is sent to an AI service. Test with made-up examples until your organization approves the tool for real information.</p>
       <details class="more"><summary>Fine-tune and test (optional)</summary>
         <div class="row2" style="margin-top:14px"><input class="field" id="tone" data-d="tone" placeholder="Voice (warm, clear, brief)" aria-label="Voice and tone"><input class="field" id="format" data-d="format" aria-label="Output format"></div>
         <label class="q">Try it before you trust it</label>
+        <p class="hint">Tick these as you test it together. They show on the plan and in the sheet, so everyone knows it's been tried.</p>
         <ul class="checks" id="checks">
           <li><label><input type="checkbox" data-c="typ"> Tried a typical example with made-up data</label></li>
           <li><label><input type="checkbox" data-c="edge"> Tried a messy example (missing info, an odd request)</label></li>
@@ -381,9 +407,9 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
       <label class="q">The time we get back will go to…</label>
       <div class="chips" id="timeChoices"></div>
       <input class="field" id="timeOther" data-k="timeOther" placeholder="Something else, in your words">
-      <label class="q" for="base">Right now, how long does <span id="baseTask">this task</span> take each time?</label>
-      <p class="hint">Your starting point. In two weeks we'll compare.</p>
-      <div class="basebox"><input class="field" id="base" type="number" inputmode="numeric" min="0" step="5" placeholder="45"><span>minutes</span></div>
+      <label class="q" for="favorite">What's your favorite part of your work?</label>
+      <p class="hint">The time we win back should go here first.</p>
+      <input class="field" id="favorite" data-k="favorite" placeholder="Coaching my team · designing lessons · time with customers">
     </div>
     <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn" type="button" id="next3">See our plan <span class="arr">→</span></button></div>
   </section>
@@ -392,14 +418,14 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
   <section class="screen" data-i="4" aria-labelledby="h4">
     <div class="panel"><div id="plan"></div></div>
     <div class="panel send-panel" id="sendPanel">
-      <h3>Send the plan</h3>
-      <p class="hint">Email the plan and the tool instructions to the client (Stu gets a copy), or just save it to Stu's Time Audit sheet. Either way it's saved.</p>
+      <h3>Send it to the client</h3>
+      <p class="hint">They get the plan, the sketch and everything we built, from Stu's email. Stu gets a copy, and it's saved to the Time Audit sheet.</p>
       <label class="q" for="email">Client's email</label>
       <input class="field" type="email" id="email" data-k="email" placeholder="name@example.com" autocomplete="email">
-      <div class="send-row" style="margin-top:14px"><button class="btn" type="button" id="mailBtn">Email the plan</button><button class="btn line" type="button" id="send">Save to Stu's sheet only</button></div>
+      <div class="send-row" style="margin-top:14px"><button class="btn" type="button" id="mailBtn">Send to client</button><button class="btn line" type="button" id="send">Save without sending</button></div>
       <p class="status" id="status" role="status"></p>
     </div>
-    <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn line" type="button" id="printBtn">Print or save PDF</button><button class="btn line" type="button" id="copyBtn">Copy as text</button></div>
+    <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn line" type="button" id="printBtn">Print or save PDF</button></div>
   </section>
 </div>
 </main>
@@ -461,8 +487,8 @@ const GENERAL={name:"General workflow support",ai:"A first draft, a sort or a ch
 function guideFor(t,d){const text=norm(((d&&d.steps[d.picked])||"")+" "+(t?t.name:""));let best=null,sc=0;for(const g of GUIDE){const s=g.keys.reduce((n,k)=>n+(text.includes(k)?1:0),0);if(s>sc){sc=s;best=g}}return best||GENERAL}
 
 /* ---------- state ---------- */
-const blank=()=>({emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
-const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:""});
+const blank=()=>({favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
+const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:"",kind:"both",newFlow:"",templates:"",sketchImg:""});
 const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,risk:RISK.includes(t.risk)?t.risk:({no:"easy",somewhat:"check",yes:"serious"}[t.humanTouch]||null),cat:CATS.some(c=>c.key===t.cat)?t.cat:""});
 function load(raw){const b=blank();if(!raw||typeof raw!=="object")return b;const a=Object.assign(b,raw);a.audience=CFG.audiences[a.audience]?a.audience:AUD_ORDER[0];a.tasks=Array.isArray(a.tasks)?a.tasks.map(cleanTask):[];a.designs=a.designs&&typeof a.designs==="object"?a.designs:{};a.timeChoices=Array.isArray(a.timeChoices)?a.timeChoices.map(String):[];a.i=Math.min(+a.i||0,4);a.max=Math.min(+a.max||0,4);return a}
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -523,7 +549,7 @@ function renderChoose(){
  $("#big").innerHTML=`<div><b>${hrs(s.total)}</b><span>hours a week on these tasks</span></div><div><b>${hrs(s.back)}</b><span>hours a week you could get back</span></div><div><b>${hrs(Math.round(s.back*s.weeks))}</b><span>hours over a ${esc(aud(A.audience).yearLabel)}</span></div>`;
  $("#rank").innerHTML=R.map(t=>{const b=band(t),w=wonBack(t),d=A.designs[t.id],built=d&&d.prompt;return `<li><div><p class="nm">${esc(t.name)}<span class="band-tag ${b.key}">${esc(b.label)}</span></p>
   <p class="meta">${hrs(num(t.hours))} h/week${w?` · about ${hrs(w)} h back`:""}</p>${w?`<p class="idea"><b>Tool idea:</b> ${esc(ideaFor(t.name,A.audience))}</p>`:""}</div>
-  ${b.key!=="human"?`<button class="pick${built?" built":""}" type="button" data-p="${t.id}" aria-pressed="${A.focus===t.id}">${A.focus===t.id?"Building this":"Build this"}</button>`:"<span class=\"meta\">Keep it human</span>"}
+  ${b.key!=="human"?`<button class="pick${built?" built":""}" type="button" data-p="${t.id}" aria-pressed="${A.focus===t.id}">${A.focus===t.id?"Building this":"Build this"}</button>`:`<span class="meta">Keep it human</span><button class="pick ghost" type="button" data-p="${t.id}" aria-pressed="${A.focus===t.id}">${A.focus===t.id?"Building this":"Build anyway"}</button>`}
   <div class="bar"><i class="${b.key}" style="width:${num(t.hours)/max*100}%"></i></div></li>`}).join("")||"<li>Rate at least one task to see results.</li>";
  $$("#rank .pick").forEach(b=>b.addEventListener("click",()=>{A.focus=b.dataset.p;save();renderChoose()}));
  $("#est").textContent=`Estimate: great candidates ${Math.round(CFG.scoring.bands[0].winBack*100)}% of their hours back, possible ones ${Math.round(CFG.scoring.bands[1].winBack*100)}%. Your real numbers come from trying it.`;
@@ -599,35 +625,60 @@ let sure=null;
 $("#regen").addEventListener("click",()=>{const d=D(),b=$("#regen");if(d.promptEdited&&sure!==b){sure=b;b.textContent="Replace your edits? Tap again";setTimeout(()=>{if(sure===b){sure=null;b.textContent="Rebuild from my answers"}},3000);return}sure=null;b.textContent="Rebuild from my answers";d.prompt=buildPrompt();d.promptEdited=false;$("#prompt").value=d.prompt;save()});
 $$("#checks input").forEach(c=>c.addEventListener("change",()=>{D().checks[c.dataset.c]=c.checked;save()}));
 $("#copyPrompt").addEventListener("click",async()=>{const m=$("#copyMsg");try{await navigator.clipboard.writeText($("#prompt").value);m.textContent="Copied. Paste it into your approved AI tool."}catch(e){$("#prompt").select();m.textContent="Selected. Press ⌘C or Ctrl+C to copy."}});
-$("#another").addEventListener("click",()=>show(1));
+$("#another").addEventListener("click",()=>{const built=new Set(builtDesigns().map(x=>x.t.id)),next=ranked().find(t=>t.id!==A.focus&&!built.has(t.id));
+ if(next){A.focus=next.id;save();show(1);$("#why1").textContent=`Next up: ${next.name.trim()}. Or pick another below.`}
+ else{show(0);const add=$("#addTask");if(add){add.scrollIntoView({block:"center"});add.focus()}const w=$("#why0");if(w)w.textContent="Add the next task here and rate it, then choose it to build."}});
+
 function renderBuild(){const t=focusTask(),d=D();if(!t||!d)return;$("#buildName").textContent=t.name.trim();bindDesign();renderSteps();renderPlaybook();
- if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);save();if(SK){SK.load(d.sketch||[]);requestAnimationFrame(()=>SK.fit())}}
+ if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);renderKind();renderAttached();$("#attachMsg").textContent="Drew it in Markup, Paper or Notes? Attach the image and it goes in the plan and email too.";
+ save();if(SK){SK.load(d.sketch||[]);requestAnimationFrame(()=>SK.fit())}}
 
 /* sketch pad (session/sketch.js) */
 const SK=window.BOSketch?BOSketch.create($("#sketch"),{onChange:ops=>{const d=D();if(d){d.sketch=ops;save()}},getSteps:()=>{const d=D();return d?real(d).map(x=>x.t):[]}}):null;
 const drawMap=()=>{if(SK)SK.refreshSteps()};
+const KINDS={ai:"AI instructions",flow:"A better workflow",both:"AI instructions and a better workflow"};
+const KHINT={ai:"Instructions for the AI tool they already use, built from the steps.",flow:"No AI needed: cut handoffs, shorten waits, add templates and checklists.",both:"A better workflow, with AI instructions for the step that hurts most."};
+const kindOf=d=>KINDS[d&&d.kind]?d.kind:"both",hasAI=d=>kindOf(d)!=="flow",hasFlow=d=>kindOf(d)!=="ai";
+function renderKind(){const d=D();if(!d)return;const k=kindOf(d);$$("#kind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kind===k));$("#kindHint").textContent=KHINT[k];$("#aiPanel").hidden=!hasAI(d);$("#flowPanel").hidden=!hasFlow(d)}
+$$("#kind button").forEach(b=>b.addEventListener("click",()=>{const d=D();if(!d)return;d.kind=b.dataset.kind;save();renderKind()}));
+// attach a sketch drawn somewhere else (Markup, Paper, Notes, a photo of a whiteboard)
+$("#attach").addEventListener("change",()=>{const f=$("#attach").files[0],d=D();if(!f||!d)return;const m=$("#attachMsg");
+ if(!/^image\//.test(f.type)){m.textContent="That isn't an image. Try a PNG, JPEG or a screenshot.";return}
+ const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const w=Math.min(1600,img.naturalWidth),h=Math.round(img.naturalHeight*w/img.naturalWidth),c=document.createElement("canvas");c.width=w;c.height=h;
+  const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);d.sketchImg=c.toDataURL("image/jpeg",.84);$("#attach").value="";
+  try{save();m.textContent="Attached. It goes in the plan and the email."}catch(e){d.sketchImg="";m.textContent="That image is too big to keep. Try a smaller one or a screenshot."}renderAttached()};
+ img.onerror=()=>{URL.revokeObjectURL(url);m.textContent="That image couldn't be opened. Try a screenshot instead."};img.src=url});
+$("#attachDel").addEventListener("click",()=>{const d=D();if(!d)return;d.sketchImg="";save();renderAttached()});
+function renderAttached(){const d=D(),has=!!(d&&d.sketchImg);$("#attached").hidden=!has;if(has)$("#attachedImg").src=d.sketchImg}
+let fillSure=false;
+$("#flowFill").addEventListener("click",()=>{const d=D();if(!d)return;const b=$("#flowFill");
+ if((d.newFlow||"").trim()&&!fillSure){fillSure=true;b.textContent="Replace what's there? Tap again";setTimeout(()=>{fillSure=false;b.textContent="Start from our steps"},3000);return}
+ fillSure=false;b.textContent="Start from our steps";
+ d.newFlow=real(d).map((x,k)=>{const w=d.who[x.i],t=d.wait[x.i];return `${k+1}. ${x.t}${w&&w!=="me"?` (${WHOL[w].toLowerCase()})`:""}${t==="days"?" → shorten this wait":t==="hours"?" → can this wait less?":""}${x.i===d.picked?" ★ start here":""}`}).join("\n");
+ $("#newFlow").value=d.newFlow;save()});
+// all the images for a design: the pad sketch and/or an attached one
+function imagesOf(x){const out=[];if(sketchOf(x.d))out.push({key:x.t.name.trim(),src:()=>BOSketch.exportJPEG(x.d.sketch,1600,.84)});
+ if(x.d.sketchImg)out.push({key:x.t.name.trim()+(out.length?" (attached)":""),src:()=>x.d.sketchImg});return out}
 const sketchOf=d=>d&&Array.isArray(d.sketch)&&window.BOSketch&&BOSketch.hasInk(d.sketch)?d.sketch:null;
 
 /* ---------- 3 time ---------- */
 function renderTime(){const opts=[...(CFG.timeChoices||[]),"Customers and clients","Planning and growing as a team"].filter((v,i,a)=>a.indexOf(v)===i);
  $("#timeChoices").innerHTML=opts.map(o=>`<button class="choice" type="button" aria-pressed="${A.timeChoices.includes(o)}">${esc(o)}</button>`).join("");
- $$("#timeChoices .choice").forEach(b=>b.addEventListener("click",()=>{const v=b.textContent;A.timeChoices=A.timeChoices.includes(v)?A.timeChoices.filter(x=>x!==v):[...A.timeChoices,v];b.setAttribute("aria-pressed",A.timeChoices.includes(v));save()}));renderBase()}
-function renderBase(){const t=focusTask(),d=D();$("#baseTask").textContent=t?`“${t.name.trim()}”`:"this task";$("#base").value=d?d.base||"":"";$("#base").disabled=!d}
-$("#base").addEventListener("input",()=>{const d=D();if(d){d.base=$("#base").value===""?"":Math.max(0,parseFloat($("#base").value)||0);save()}});
+ $$("#timeChoices .choice").forEach(b=>b.addEventListener("click",()=>{const v=b.textContent;A.timeChoices=A.timeChoices.includes(v)?A.timeChoices.filter(x=>x!==v):[...A.timeChoices,v];b.setAttribute("aria-pressed",A.timeChoices.includes(v));save()}));}
 const timePlan=()=>[...A.timeChoices,...(A.timeOther.trim()?[A.timeOther.trim()]:[])].join("; ");
 
 /* ---------- 4 summit: plan + send ---------- */
-const builtDesigns=()=>A.tasks.filter(t=>A.designs[t.id]&&(real(A.designs[t.id]).length||sketchOf(A.designs[t.id]))).map(t=>({t,d:A.designs[t.id]}));
+const builtDesigns=()=>A.tasks.filter(t=>{const d=A.designs[t.id];return d&&(real(d).length||sketchOf(d)||d.sketchImg||(d.newFlow||"").trim())}).map(t=>({t,d:A.designs[t.id]}));
 const stepLine=(d,s,k)=>{const w=d.who[s.i],x=d.wait[s.i],tags=[w?WHOL[w]:"",x&&x!=="none"?`waits ${x}`:""].filter(Boolean);return `${k+1}. ${s.t}${tags.length?` (${tags.join(", ")})`:""}${s.i===d.picked?" ★":""}`};
 function designRow({t,d}){const st=real(d),pk=st.find(s=>s.i===d.picked),g=guideFor(t,d),f=flowStats(d);return{task:t.name.trim(),hours_per_week:num(t.hours),workflow_steps:st.map((s,k)=>stepLine(d,s,k)).join("\n"),focus_step:pk?pk.t:"",
  ai_assisted_steps:pk?pk.t:"",human_led_steps:"",person_always_checks:(d.guard||"").trim()||g.human,
- similar_process:(d.rem||"").trim(),why_it_takes_long:(d.w1||"").trim(),tool_instructions:d.prompt||"",tests_done:Object.values(d.checks||{}).filter(Boolean).length,test_notes:(d.testNotes||"").trim(),pilot:"",time_goes_to:timePlan(),protect_the_time:"",
- category:catLabel(catOf(t)),steps:f.steps,handoffs:f.hand,steps_waiting_hours:f.wh,steps_waiting_days:f.wd,baseline_minutes:d.base===""||d.base==null?"":num(d.base),follow_up_by:isoDay(followUp())}}
+ similar_process:(d.rem||"").trim(),why_it_takes_long:(d.w1||"").trim(),tool_instructions:hasAI(d)?d.prompt||"":"",tests_done:Object.values(d.checks||{}).filter(Boolean).length,test_notes:(d.testNotes||"").trim(),pilot:"",time_goes_to:timePlan(),protect_the_time:"",
+ build_kind:KINDS[kindOf(d)],new_workflow:hasFlow(d)?(d.newFlow||"").trim():"",templates_to_make:hasFlow(d)?(d.templates||"").trim():"",category:catLabel(catOf(t)),steps:f.steps,handoffs:f.hand,steps_waiting_hours:f.wh,steps_waiting_days:f.wd,baseline_minutes:d.base===""||d.base==null?"":num(d.base),follow_up_by:isoDay(followUp())}}
 function taskRow(t){const b=band(t),sc=score(t),w=wonBack(t);return{audit_id:A.id,name_or_role:A.who.trim(),organization:A.org.trim(),audience:A.audience,task:t.name.trim(),hours_per_week:num(t.hours),energy_drain:t.energy||"",repetitive:t.repetitive||"",human_touch:"",ai_fit_score:sc==null?"":sc,verdict:b?b.label:"Not scored",hours_won_back_per_week:Math.round(w*100)/100,tool_idea:t.name.trim()&&w>0?ideaFor(t.name,A.audience):"",time_plan:timePlan(),
  category:catLabel(catOf(t)),mistake_cost:t.risk?RISKL[t.risk]:"",team_size:A.size||""}}
-function sketchList(){return builtDesigns().filter(x=>sketchOf(x.d)).slice(0,3).map(x=>({task:x.t.name.trim(),jpeg:BOSketch.exportJPEG(x.d.sketch,1600,.84).split(",")[1]}))}
+function sketchList(){return builtDesigns().flatMap(imagesOf).slice(0,3).map(im=>({task:im.key,jpeg:im.src().split(",")[1]}))}
 function payload(){const s=totals(),rows=named().filter(t=>t.name.trim()||num(t.hours)).map(taskRow);
- return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp())},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
+ return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp()),favorite_work:(A.favorite||"").trim()},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
 function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}),o=v=>esc(v)||"—";
  const designs=builtDesigns();
  $("#plan").innerHTML=`<div class="plan-head"><div><p class="eyebrow" style="margin-bottom:10px">Our plan</p><h3 id="h4" tabindex="-1">${o(A.org.trim()||A.who.trim()||"Your team")}</h3></div><div class="plan-meta">${esc(A.who.trim())}${A.who.trim()?"<br>":""}${esc(date)}<br>Plan ${esc(A.id.slice(-6).toUpperCase())}</div></div>
@@ -637,29 +688,34 @@ function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateSt
   <h5>How it runs today</h5><ol>${st.map((x,k)=>{const w=d.who[x.i],wt=d.wait[x.i];return `<li><b>${pad2(k+1)}</b><span>${esc(x.t)}${x.i===d.picked?" ★":""}</span>${w&&w!=="me"?`<span class="tag you">${WHOL[w]}</span>`:""}${wt&&wt!=="none"?`<span class="tag ai">Waits ${wt}</span>`:""}</li>`}).join("")}</ol>
   ${(()=>{const f=flowStats(d);return f.hand||f.wh||f.wd?`<h5>Where the time hides</h5><p>${f.hand} handoff${f.hand===1?"":"s"} · ${f.wh+f.wd} step${f.wh+f.wd===1?"":"s"} that wait${f.wd?` (${f.wd} for days)`:""}</p>`:""})()}
   <h5>Start here</h5><p>${o(pk&&pk.t)}</p><h5>A person always checks</h5><p>${o((d.guard||"").trim()||g.human)}</p>
-  ${sketchOf(d)?`<h5>Our sketch</h5><img class="rp-sketch" src="${BOSketch.exportJPEG(d.sketch,1400,.88)}" alt="Workflow sketch from the session">`:""}
-  <h5>Tool instructions · version 1</h5><div class="rp-prompt">${esc(d.prompt||"")}</div>
-  <h5>Testing</h5><p>${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}</p></div></div>`}).join("")}
- <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${designs.filter(x=>x.d.base!==""&&x.d.base!=null).map(x=>`<h5>Starting point</h5><p>${esc(x.t.name.trim())} takes about ${esc(x.d.base)} minutes each time today.</p>`).join("")}<h5>How we'll know</h5><p>Use it for two weeks and time it again. Stu will check in by ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
+  ${imagesOf({t,d}).map((im,j)=>`<h5>${j?"Attached sketch":"Our sketch"}</h5><img class="rp-sketch" src="${im.src()}" alt="Workflow sketch from the session">`).join("")}
+  ${hasFlow(d)&&(d.newFlow||"").trim()?`<h5>The better workflow</h5><div class="rp-flow">${esc(d.newFlow.trim()).replace(/\n/g,"<br>")}</div>`:""}
+  ${hasFlow(d)&&(d.templates||"").trim()?`<h5>Templates to make</h5><p>${esc(d.templates.trim())}</p>`:""}
+  ${hasAI(d)?`<h5>AI instructions · version 1</h5><div class="rp-prompt">${esc(d.prompt||"")}</div>
+  <h5>Tested together</h5><p>${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}</p>`:""}</div></div>`}).join("")}
+ <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${(A.favorite||"").trim()?`<h5>More time for your favorite work</h5><p>${esc(A.favorite.trim())}</p>`:""}${designs.length?`<h5>Starting point</h5><p>${designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")}</p>`:""}<h5>How we'll know</h5><p>Use it for two weeks and notice the hours again. Stu will check in by ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
  <div class="plan-foot"><span>Be Outside LLC · Learning design, technology &amp; AI consulting · beoutside.life</span><span>Estimates, not promises.</span></div>`;
- const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Emailed ${new Date(A.emailedAt).toLocaleString()}. Sending again updates the same entry.`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to Stu's sheet ${new Date(A.sentAt).toLocaleString()}. Sending again updates the same entry.`}else{st.textContent="";st.className="status"}mailLabel();
+ const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Sent to the client ${new Date(A.emailedAt).toLocaleString()}. Sending again sends a fresh copy and updates the sheet.`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to the sheet ${new Date(A.sentAt).toLocaleString()}. Saving again updates the same entry.`}else{st.textContent="";st.className="status"}mailLabel();
 }
 function planText(){const s=totals();const L=[`BE OUTSIDE · OUR PLAN · ${A.org.trim()||A.who.trim()}`,`${hrs(s.total)} hours a week listed · about ${hrs(s.back)} could come back (${hrs(Math.round(s.back*s.weeks))} a ${aud(A.audience).yearLabel})`,"","TASKS",...ranked().map(t=>`- ${t.name.trim()} · ${hrs(num(t.hours))} h/wk · ${band(t).label}${wonBack(t)?` · Tool idea: ${ideaFor(t.name,A.audience)}`:""}`)];
- builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,"Tool instructions:",r.tool_instructions)});
- L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
+ builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,...(r.new_workflow?["The better workflow:",r.new_workflow]:[]),...(r.templates_to_make?[`Templates to make: ${r.templates_to_make}`]:[]),...(r.tool_instructions?["AI instructions:",r.tool_instructions]:[]))});
+ L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,...((A.favorite||"").trim()?[`More time for: ${A.favorite.trim()}`]:[]),`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
 function emailText(){const s=totals(),first=(A.who.trim().split(/\s+/)[0]||"there"),when=followUp().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
- const L=[`Hi ${first},`,"","Thanks for walking through the Time Audit with me. Here's the plan we made and the instructions we built together.","","WHERE THE TIME GOES",`${hrs(s.total)} hours a week on the tasks we listed. About ${hrs(s.back)} hours a week could come back, roughly ${hrs(Math.round(s.back*s.weeks))} over a ${aud(A.audience).yearLabel}.`,...ranked().slice(0,6).map(t=>`- ${t.name.trim()}: ${hrs(num(t.hours))} h/week (${band(t).label})`)];
- builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`THE WORKFLOW WE BUILT: ${r.task}`,r.workflow_steps,"",`Start with: ${r.focus_step||"the first step"}`,`A person always checks: ${r.person_always_checks}`,...(sketchOf(x.d)?["",`[[sketch: ${r.task}]]`]:[]),"","YOUR TOOL INSTRUCTIONS","Copy everything between the lines into the AI tool your organization approves (ChatGPT, Claude, Gemini, Copilot or MagicSchool).","------------------------------",r.tool_instructions,"------------------------------")});
- L.push("","TRY IT SAFELY","1. Start with made-up examples until your organization approves the tool for real information.","2. Read every result before you use it. You stay responsible for the final version.",`3. Use it for two weeks and notice how long the task takes.${builtDesigns().some(x=>x.d.base)?` Today it's about ${builtDesigns().find(x=>x.d.base).d.base} minutes each time.`:""}`);
+ const L=[`Hi ${first},`,"","Thanks for walking through the Time Audit with me. Here's the plan we made and what we built together.","","WHERE THE TIME GOES",`${hrs(s.total)} hours a week on the tasks we listed. About ${hrs(s.back)} hours a week could come back, roughly ${hrs(Math.round(s.back*s.weeks))} over a ${aud(A.audience).yearLabel}.`,...ranked().slice(0,6).map(t=>`- ${t.name.trim()}: ${hrs(num(t.hours))} h/week (${band(t).label})`)];
+ builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`WHAT WE BUILT: ${r.task}`,"How it runs today:",r.workflow_steps,"",`Start with: ${r.focus_step||"the first step"}`,`A person always checks: ${r.person_always_checks}`,...imagesOf(x).flatMap(im=>["",`[[sketch: ${im.key}]]`]));
+  if(r.new_workflow)L.push("","THE BETTER WORKFLOW",r.new_workflow);
+  if(r.templates_to_make)L.push("",`Templates to make: ${r.templates_to_make}`);
+  if(r.tool_instructions)L.push("","YOUR AI INSTRUCTIONS","Copy everything between the lines into the AI tool your organization approves (ChatGPT, Claude, Gemini, Copilot or MagicSchool).","------------------------------",r.tool_instructions,"------------------------------")});
+ L.push("","TRY IT SAFELY","1. Start with made-up examples until your organization approves the tool for real information.","2. Read every result before you use it. You stay responsible for the final version.",`3. Use it for two weeks and notice the hours. Today ${builtDesigns().length?builtDesigns().map(x=>`${x.t.name.trim()} takes about ${hrs(num(x.t.hours))} hours a week`).join("; "):"we listed the hours above"}.`);
+ if((A.favorite||"").trim())L.push("",`When the time comes back, give it to your favorite part of the work first: ${A.favorite.trim()}.`);
  if(timePlan())L.push("",`And remember where the time is going: ${timePlan()}.`);
  L.push("",`I'll check in by ${when} to see how it's going. Reply anytime with questions.`,"","Stu Baggaley","Be Outside · Learning design, technology & AI consulting","beoutside.life");return L.join("\n")}
 $("#printBtn").addEventListener("click",()=>{try{print()}catch(e){}});
-$("#copyBtn").addEventListener("click",async()=>{const b=$("#copyBtn");try{await navigator.clipboard.writeText(planText());b.textContent="Copied ✓"}catch(e){b.textContent="Copy isn't available here"}setTimeout(()=>b.textContent="Copy as text",2200)});
 const SEND=(CFG.sendTo&&/^https:\/\//.test(CFG.sendTo.url||""))?CFG.sendTo.url:"";
 const MAILKEY=typeof window.BO_MAIL_KEY==="string"?window.BO_MAIL_KEY:"";
 if(!SEND)$("#sendPanel").hidden=true;
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-function mailLabel(){const b=$("#mailBtn"),e=A.email.trim();if(!MAILKEY){b.disabled=true;b.textContent="Email works on the live site";return}b.disabled=!okEmail(e);b.textContent=okEmail(e)?`Email the plan to ${e}`:"Email the plan"}
+function mailLabel(){const b=$("#mailBtn"),e=A.email.trim();if(!MAILKEY){b.disabled=true;b.textContent="Send to client (email isn't set up here)";return}b.disabled=!okEmail(e);b.textContent=okEmail(e)?`Send to ${e}`:"Send to client"}
 $("#email").addEventListener("input",mailLabel);
 let sending=false;
 function post(extra,onOk){if(sending)return;const st=$("#status");
@@ -669,9 +725,9 @@ function post(extra,onOk){if(sending)return;const st=$("#status");
  fetch(SEND,{method:"POST",body:JSON.stringify(Object.assign(payload(),extra||{})),redirect:"follow",signal:ctrl?ctrl.signal:undefined}).then(r=>r.json()).then(res=>{if(!res||!res.ok)throw new Error((res&&res.error)||"");A.sentAt=A.sentAt||new Date().toISOString();save();st.className="status ok";st.textContent=onOk(res)})
  .catch(err=>{st.className="status warn";st.textContent="That didn't go through. "+(err&&err.name==="Error"&&err.message?err.message:"Check the internet and try again.")+" Everything is still saved on this device."})
  .finally(()=>{clearTimeout(timer);sending=false;$("#send").disabled=false;mailLabel()})}
-$("#send").addEventListener("click",()=>post(null,()=>"Saved to Stu's sheet."));
+$("#send").addEventListener("click",()=>post(null,()=>"Saved to the sheet. Nothing was sent to the client."));
 $("#mailBtn").addEventListener("click",()=>{const e=A.email.trim();if(!okEmail(e))return;
- post({action:"email",key:MAILKEY,to:e,email_subject:`Your Be Outside plan${A.org.trim()?": "+A.org.trim():""}`,email_text:emailText()},()=>{A.emailedAt=new Date().toISOString();save();return `Emailed to ${e}. Stu has a copy, and it's saved to the sheet.`})});
+ post({action:"email",key:MAILKEY,to:e,email_subject:`Your Be Outside plan${A.org.trim()?": "+A.org.trim():""}`,email_text:emailText()},()=>{A.emailedAt=new Date().toISOString();save();return `Sent to ${e}. Stu has a copy, and it's saved to the sheet.`})});
 
 /* ---------- facilitator ---------- */
 function confirmTwice(b,label,fn){if(sure!==b){sure=b;const old=b.textContent;b.textContent=label;setTimeout(()=>{if(sure===b){sure=null;b.textContent=old}},3000);return}sure=null;fn()}

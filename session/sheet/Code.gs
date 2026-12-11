@@ -37,7 +37,7 @@ var PEOPLE_COLS = [
   "hours_per_week", "hours_won_back_per_week", "hours_won_back_per_year", "time_plan",
   "email",  // optional: only when the participant asks Stu to follow up
   // added Dec 2026 (kept at the end so older rows stay lined up)
-  "team_size", "follow_up_by", "emailed_at",
+  "team_size", "follow_up_by", "emailed_at", "favorite_work",
 ];
 var TASK_COLS = [
   "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
@@ -51,9 +51,9 @@ var DESIGN_COLS = [
   "similar_process", "why_it_takes_long", "tool_instructions", "tests_done", "test_notes",
   "pilot", "time_goes_to", "protect_the_time",
   "category", "steps", "handoffs", "steps_waiting_hours", "steps_waiting_days", "baseline_minutes", "follow_up_by",
-  "sketch_url",
+  "sketch_url", "build_kind", "new_workflow", "templates_to_make",
 ];
-var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500 };
+var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500, new_workflow: 3000 };
 var MAX_DESIGNS = 12;
 var NUMBER_COLS = {
   tasks: 1, tests_done: 1, hours_per_week: 1, hours_won_back_per_week: 1, hours_won_back_per_year: 1,
@@ -372,12 +372,12 @@ function writeInsights(sh) {
     "label R 'Team size', count(A) 'Tasks', sum(G) 'Hours a week', sum(M) 'Hours a week back'");
   // Designs: U category, V steps, W handoffs, X waits hours, Y waits days, Z baseline, AA follow_up_by
   q("A36", "Where the time hides in the workflows we built", "Designs!A:AA",
-    "select U, count(A), avg(V), avg(W), sum(X), sum(Y), avg(Z) where A <> '' and U <> '' group by U order by count(A) desc " +
+    "select U, count(A), avg(V), avg(W), sum(X), sum(Y), avg(G) where A <> '' and U <> '' group by U order by count(A) desc " +
     "label U 'Kind of work', count(A) 'Workflows', avg(V) 'Avg steps', avg(W) 'Avg handoffs', sum(X) 'Steps waiting hours', " +
-    "sum(Y) 'Steps waiting days', avg(Z) 'Avg minutes each time'");
-  q("A50", "Check-ins coming due", "Designs!A:AA",
-    "select AA, D, C, F, Z where A <> '' and AA is not null order by AA " +
-    "label AA 'Check in by', D 'Organization', C 'Name or role', F 'Workflow', Z 'Minutes each time (start)'");
+    "sum(Y) 'Steps waiting days', avg(G) 'Avg hours a week'");
+  q("A50", "Check-ins coming due", "Designs!A:AE",
+    "select AA, D, C, F, G, AC where A <> '' and AA is not null order by AA " +
+    "label AA 'Check in by', D 'Organization', C 'Name or role', F 'Workflow', G 'Hours a week (start)', AC 'What we built'");
   sh.setFrozenRows(1);
 }
 
