@@ -155,7 +155,11 @@
       g.fillStyle = s.c || "#000"; g.beginPath(); g.moveTo(P[0][0] * k, P[0][1] * k);
       for (var f = 1; f < P.length; f++) g.lineTo(P[f][0] * k, P[f][1] * k);
       g.closePath(); g.fill();
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = "blur(" + (0.5 * k).toFixed(2) + "px)";
+      // roller texture: fine speckles and a slightly soft, uneven edge
+      g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.16; g.fillStyle = g.createPattern(grainTile, "repeat"); g.fillRect(bx, by, bw, bh);
+      g.globalAlpha = 0.5; g.lineWidth = 1.2 * k; g.strokeStyle = g.createPattern(grainTile, "repeat"); g.stroke();
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = "blur(" + (0.6 * k).toFixed(2) + "px)";
       ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh); ctx.restore();
       if (s.live) {   // while tracing, show the outline being drawn
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 1.5 * k; ctx.setLineDash([6 * k, 5 * k]);
