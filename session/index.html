@@ -175,6 +175,11 @@ textarea.newflow{min-height:150px;font:15px/1.6 var(--sans)}
 .nextlist input{width:20px;height:20px;accent-color:var(--forest)}
 .nextlist .pr{text-align:right;white-space:nowrap}
 .nextlist .pr .stdp{display:block;color:var(--muted);font-size:12.5px}
+.nextlist .pk label{grid-template-columns:1fr auto;grid-template-areas:"nm pr" "sel sel";row-gap:8px;cursor:default}
+.nextlist .pk .nm{grid-area:nm;font-weight:600}
+.nextlist .pk .pr{grid-area:pr}
+.nextlist .pk select{grid-area:sel;width:100%;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--card,var(--paper));border:1px solid var(--line);border-radius:8px}
+.nextlist .pkd{margin:-2px 0 10px;color:var(--muted);font-size:13.5px;line-height:1.45}
 .nexttotal{margin-top:14px;font-weight:600}
 /* sketch pad: paper page with a dark tool tray, in the spirit of Paper */
 .sk-stage{position:relative;display:flex;flex-direction:column;align-items:center}
@@ -429,7 +434,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
     <div class="panel"><div id="plan"></div></div>
     <div class="panel" id="nextPanel" hidden>
       <h3>Next steps and prices</h3>
-      <p class="hint">Tick what you talked about. It shows on the plan and in the email, and Stu sends the real invoice afterward.</p>
+      <p class="hint">Choose what you talked about. It shows on the plan and in the email, and Stu sends the real invoice afterward.</p>
       <label class="fswitch" id="foundingRow" hidden><input type="checkbox" id="foundingOn"> <span><b>Founding client price</b> <span id="foundingInfo"></span></span></label>
       <ul class="nextlist" id="nextList"></ul>
       <p class="nexttotal" id="nextTotal"></p>
@@ -768,11 +773,19 @@ function quote(){const f=useF(),items=chosen().map(it=>{const fp=f?PR.priceText(
  return{items,total,extra:extra.length?" plus "+extra.join(" and "):"",f}}
 function renderNext(){const P=$("#nextPanel");if(!PR){P.hidden=true;return}P.hidden=false;
  const sw=$("#foundingRow");sw.hidden=!fOpen();if(fOpen()){$("#foundingOn").checked=useF();$("#foundingInfo").textContent=`${PR.founding.percent}% off the first project · through ${PR.untilText()} · ${PR.founding.spotsLeft} of ${PR.founding.spots} spots open`}
- $("#nextList").innerHTML=PR.groups.map(g=>`<li class="ng"><span>${esc(g.label)}</span></li>`+PR.items.filter(it=>it.group===g.key).map(it=>{const on=(A.next||[]).includes(it.id),fp=useF()?PR.priceText(it,true):null;
-  return `<li><label><input type="checkbox" data-next="${it.id}"${on?" checked":""}><span class="nm">${esc(it.name)}</span><span class="pr">${fp?`<b>${esc(fp)}</b> <small class="stdp">standard ${esc(PR.priceText(it,false))}</small>`:`<b>${esc(PR.priceText(it,false))}</b>`}</span></label></li>`}).join("")).join("");
+ const pt=it=>{const fp=useF()?PR.priceText(it,true):null;return fp?`<b>${esc(fp)}</b> <small class="stdp">standard ${esc(PR.priceText(it,false))}</small>`:`<b>${esc(PR.priceText(it,false))}</b>`};
+ const optText=it=>{const fp=useF()?PR.priceText(it,true):null;return `${it.short||it.name} · ${fp||PR.priceText(it,false)}`};
+ const html=[];PR.groups.forEach(g=>{html.push(`<li class="ng"><span>${esc(g.label)}</span></li>`);const seen={};
+  PR.items.filter(it=>it.group===g.key).forEach(it=>{
+   if(it.pick){if(seen[it.pick])return;seen[it.pick]=1;const opts=PR.items.filter(x=>x.pick===it.pick),cur=opts.find(x=>(A.next||[]).includes(x.id));
+    html.push(`<li class="pk"><label><span class="nm">${esc((PR.picks||{})[it.pick]||it.pick)}</span><select data-pick="${it.pick}"><option value="">None</option>${opts.map(x=>`<option value="${x.id}"${cur&&cur.id===x.id?" selected":""}>${esc(optText(x))}</option>`).join("")}</select><span class="pr">${cur?pt(cur):""}</span></label>${cur&&cur.desc?`<p class="pkd">${esc(cur.desc)}</p>`:""}</li>`);return}
+   const on=(A.next||[]).includes(it.id);
+   html.push(`<li><label><input type="checkbox" data-next="${it.id}"${on?" checked":""}><span class="nm">${esc(it.name)}</span><span class="pr">${pt(it)}</span></label></li>`)})});
+ $("#nextList").innerHTML=html.join("");
  $$("#nextList input").forEach(c=>c.addEventListener("change",()=>{const id=c.dataset.next;A.next=(A.next||[]).filter(x=>x!==id);if(c.checked)A.next.push(id);save();renderPlan();renderNextTotal()}));
+ $$("#nextList select").forEach(sel=>sel.addEventListener("change",()=>{const ids=PR.items.filter(x=>x.pick===sel.dataset.pick).map(x=>x.id);A.next=(A.next||[]).filter(x=>!ids.includes(x));if(sel.value)A.next.push(sel.value);save();renderPlan();renderNext()}));
  renderNextTotal()}
-function renderNextTotal(){const q=quote();$("#nextTotal").textContent=q.items.length?`${q.items.length} item${q.items.length>1?"s":""} · ${q.total?PR.money(q.total):""}${q.total?q.extra:q.extra.replace(/^ plus /,"")}${q.f?" · founding client prices":""}`:"Nothing ticked yet."}
+function renderNextTotal(){const q=quote();$("#nextTotal").textContent=q.items.length?`${q.items.length} item${q.items.length>1?"s":""} · ${q.total?PR.money(q.total):""}${q.total?q.extra:q.extra.replace(/^ plus /,"")}${q.f?" · founding client prices":""}`:"Nothing chosen yet."}
 $("#foundingOn").addEventListener("change",()=>{A.founding=$("#foundingOn").checked;save();renderNext();renderPlan()});
 function quoteHTML(){const q=quote();if(!q.items.length)return "";
  return `<div class="plan-sec"><h4><small>${"0"+(3+builtDesigns().length)}</small>Next steps</h4><div><table class="plan-table"><thead><tr><th>What</th><th>Price</th></tr></thead><tbody>${q.items.map(x=>`<tr><td>${esc(x.it.name)}<br><span class="muted" style="font-size:13px">${esc(x.it.desc)}</span></td><td class="n">${x.fnd?`<b>${esc(x.fnd)}</b><br><span style="font-size:12px">${esc(PR.founding.label)} price · standard ${esc(x.std)}</span>`:esc(x.std)}</td></tr>`).join("")}</tbody></table>
