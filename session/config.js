@@ -62,6 +62,23 @@ window.TIME_AUDIT_CONFIG = {
         { task: "Social posts",                   idea: "Social post drafter in your own voice" },
       ],
     },
+    homeschool: {
+      label: "Homeschool / Co-op",
+      yearLabel: "school year",
+      weeksPerYear: 36,
+      sizeLabel: "Families in your group",
+      rolePlaceholder: "e.g. homeschool parent or co-op coordinator",
+      orgPlaceholder: "e.g. your co-op or family name",
+      examples: [
+        { task: "Planning the week's lessons",          idea: "Weekly plan builder from your curriculum and each child's level" },
+        { task: "Making reading practice",              idea: "Reading passages written for the phonics skills each child is learning" },
+        { task: "Portfolios and progress notes",        idea: "Progress notes drafted from photos, work samples and your notes" },
+        { task: "Co-op schedules and sign-ups",         idea: "Schedule and sign-up helper that drafts reminders" },
+        { task: "Co-op family emails",                  idea: "Family email and newsletter drafter" },
+        { task: "Finding and adapting curriculum",      idea: "Curriculum checker that matches materials to the Utah Core" },
+        { task: "Field trip and nature day planning",   idea: "Field day planner tied to what you're studying" },
+      ],
+    },
   },
 
   // ── Kinds of work (for the insights in your Sheet) ────────
@@ -71,7 +88,7 @@ window.TIME_AUDIT_CONFIG = {
     { key: "social",     label: "Social & marketing",      words: ["social", "instagram", "facebook", "tiktok", "marketing", "post", "ad "] },
     { key: "feedback",   label: "Feedback & grading",      words: ["grade", "grading", "feedback", "rubric", "essay", "assess", "review"] },
     { key: "comms",      label: "Emails & messages",       words: ["email", "newsletter", "letter", "message", "follow", "reply", "parent", "family", "families", "announce", "inbox", "update"] },
-    { key: "data",       label: "Data & reports",          words: ["data", "report", "screener", "spreadsheet", "numbers", "sales", "inventory", "summary", "groups"] },
+    { key: "data",       label: "Data & reports",          words: ["data", "report", "screener", "spreadsheet", "numbers", "sales", "inventory", "summary", "groups", "portfolio", "progress"] },
     { key: "planning",   label: "Planning & materials",    words: ["lesson", "plan", "unit", "curriculum", "material", "passage", "worksheet", "slides", "onboard", "training", "guide"] },
     { key: "scheduling", label: "Scheduling",              words: ["schedul", "calendar", "shift", "coverage", "booking", "appointment", "meeting"] },
     { key: "documents",  label: "Documents & paperwork",   words: ["quote", "proposal", "bid", "estimate", "invoice", "form", "order", "paperwork", "contract", "iep", "504"] },

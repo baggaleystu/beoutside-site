@@ -331,7 +331,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
         <div><label class="q" for="org">Organization</label><input class="field" id="org" data-k="org" autocomplete="organization"></div>
         <div><label class="q">Setting</label><div class="seg" id="audience" role="group" aria-label="Setting"></div></div>
       </div>
-      <label class="q">Team size</label><div class="seg" id="size" role="group" aria-label="Team size"></div>
+      <label class="q" id="sizeLabel">Team size</label><div class="seg" id="size" role="group" aria-label="Team size"></div>
     </div>
     <div class="panel">
       <h3>Your tasks</h3>
@@ -486,7 +486,7 @@ const catOf=t=>t.cat||catFor(t.name),catLabel=k=>(CATS.find(c=>c.key===k)||CATS.
 const FUD=(CFG.sendTo&&CFG.sendTo.followUpDays)||14;
 const followUp=()=>{const d=A.sentAt?new Date(A.sentAt):new Date();d.setDate(d.getDate()+FUD);return d};
 const isoDay=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
-const AUD_ORDER=["business","school"].filter(k=>CFG.audiences[k]);
+const AUD_ORDER=["business","school","homeschool"].filter(k=>CFG.audiences[k]);
 const aud=k=>CFG.audiences[k]||CFG.audiences[AUD_ORDER[0]];
 
 /* ---------- scoring (rules in config.js) ---------- */
@@ -538,7 +538,7 @@ function bindTop(){$$("[data-k]").forEach(el=>{el.value=A[el.dataset.k]||""})}
 $$("[data-k]").forEach(el=>el.addEventListener("input",()=>{A[el.dataset.k]=el.value;save();gate()}));
 function renderAudience(){$("#audience").innerHTML=AUD_ORDER.map(k=>`<button type="button" data-a="${k}" aria-pressed="${A.audience===k}">${esc(aud(k).label)}</button>`).join("");
  $$("#audience button").forEach(b=>b.addEventListener("click",()=>{A.audience=b.dataset.a;save();renderAudience();renderStarters()}));
- $("#who").placeholder=aud(A.audience).rolePlaceholder;$("#org").placeholder=aud(A.audience).orgPlaceholder}
+ $("#sizeLabel").textContent=aud(A.audience).sizeLabel||"Team size";$("#who").placeholder=aud(A.audience).rolePlaceholder;$("#org").placeholder=aud(A.audience).orgPlaceholder}
 function renderSize(){$("#size").innerHTML=(CFG.teamSizes||[]).map(z=>`<button type="button" aria-pressed="${A.size===z}">${esc(z)}</button>`).join("");
  $$("#size button").forEach(b=>b.addEventListener("click",()=>{A.size=b.textContent;save();renderSize()}))}
 function renderStarters(){const have=new Set(A.tasks.map(t=>norm(t.name)));$("#starters").innerHTML=aud(A.audience).examples.map(ex=>`<button class="choice" type="button" data-s="${esc(ex.task)}"${have.has(norm(ex.task))?" disabled":""}>+ ${esc(ex.task)}</button>`).join("");
@@ -632,7 +632,7 @@ function bindReorder(d){const list=$("#steps");
 $("#addStep").addEventListener("click",()=>{const d=D();if(d.steps.length<10){d.steps.push("");save();renderSteps();$$("#steps input").pop().focus()}});
 function renderPlaybook(){const d=D(),g=guideFor(focusTask(),d),pb=$("#playbook");pb.hidden=d.picked<0;pb.innerHTML=`<p class="pt">From the playbook · ${esc(g.name)}</p><p><b>Where AI helps:</b> ${esc(g.ai)}<br><b>What stays with people:</b> ${esc(g.human)}</p>`;
  $("#guard").placeholder=g.human;$("#format").placeholder="Format ("+g.format.toLowerCase()+")"}
-const SETW={business:"part of a small business or team",school:"an educator in a school or district"};
+const SETW={business:"part of a small business or team",school:"an educator in a school or district",homeschool:"a homeschool parent or part of a homeschool co-op"};
 function buildPrompt(){const t=focusTask(),d=D(),g=guideFor(t,d),st=real(d),pk=st.find(s=>s.i===d.picked);
  const L=[`You are my assistant for one recurring task: ${t?t.name.trim():"[task]"}.`,`I'm ${SETW[A.audience]||"a professional"}${A.org.trim()?` at ${A.org.trim()}`:""}.${num(t&&t.hours)?` This takes about ${hrs(num(t.hours))} hours a week now.`:""}`];
  if(st.length>1)L.push("",`HOW IT WORKS TODAY`,...st.map((s,k)=>`${k+1}. ${s.t}`));
