@@ -111,9 +111,16 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 
 /* build */
 .steps{list-style:none;counter-reset:s;margin-bottom:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr) 44px;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);background:var(--card);position:relative}
 .steps li:first-child{border-top:1px solid var(--line)}
-.steps li::before{content:counter(s,decimal-leading-zero);font:400 20px var(--serif);color:var(--clay)}
+.steps .grip{display:flex;align-items:center;gap:5px;height:44px;border:0;background:none;padding:0;cursor:grab;touch-action:none;color:var(--clay);-webkit-user-select:none;user-select:none}
+.steps .grip b{font:400 20px var(--serif)}
+.steps .grip svg{width:10px;height:18px;fill:var(--muted);opacity:.7}
+.steps .grip:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.steps li.dragging{z-index:5;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);border-radius:4px;transition:none}
+.steps li.dragging .grip{cursor:grabbing}
+.steps li.settle{transition:transform .18s ease}
+.steps.reordering{-webkit-user-select:none;user-select:none}
 .steps .x{background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;width:44px;height:44px}
 .steps .tags{grid-column:2/4;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .steps .tags>div{display:flex;align-items:center;gap:8px}
@@ -122,7 +129,7 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 .steps .star{margin-left:auto;min-height:38px;padding:6px 12px;border:1px dashed var(--clay);background:none;color:var(--clay);font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .steps .star[aria-pressed=true]{background:var(--clay);border:1px solid var(--clay);color:#fff}
 .steps li.on input{border-color:var(--clay)}
-@media (max-width:600px){.steps .star{margin-left:0}.steps .tags>div{flex-direction:column;align-items:flex-start;gap:4px}.steps .seg{flex-wrap:nowrap}.steps li{grid-template-columns:26px minmax(0,1fr) 40px}}
+@media (max-width:600px){.steps .star{margin-left:0}.steps .tags>div{flex-direction:column;align-items:flex-start;gap:4px}.steps .seg{flex-wrap:nowrap}.steps li{grid-template-columns:40px minmax(0,1fr) 40px}}
 .flownote{margin:16px 0 0;padding:14px 18px;border-left:3px solid var(--clay);background:var(--paper);font-size:15.5px;line-height:1.6}
 .flownote b{color:var(--clay)}
 details.more{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
@@ -539,7 +546,7 @@ function renderFlowNote(){const d=D(),f=flowStats(d),n=$("#flowNote");let m="";
  else if(f.wh)m=`<b>Where the time hides:</b> ${f.wh} step${f.wh>1?"s wait":" waits"} for hours. Look there before adding AI.`;
  n.innerHTML=m;n.hidden=!m}
 function setPick(d,p){d.picked=p;d.roles={};if(p>=0)d.roles[p]="ai";if(!d.promptEdited)d.prompt=buildPrompt();$("#prompt").value=d.prompt}
-function renderSteps(){const d=D();$("#steps").innerHTML=d.steps.map((s,i)=>`<li class="${i===d.picked?"on":""}"><input class="field" value="${esc(s)}" data-s="${i}" aria-label="Step ${i+1}" placeholder="${esc(DPH[i]||"Another step")}"><button class="x" type="button" data-del="${i}" aria-label="Remove step ${i+1}">×</button>
+function renderSteps(){const d=D();$("#steps").innerHTML=d.steps.map((s,i)=>`<li class="${i===d.picked?"on":""}" data-i="${i}"><button class="grip" type="button" data-grip="${i}" aria-label="Step ${i+1}. Drag, or use the arrow keys, to move it" title="Drag to reorder"><b>${pad2(i+1)}</b><svg viewBox="0 0 10 18"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="9" r="1.5"/><circle cx="7.5" cy="9" r="1.5"/><circle cx="2.5" cy="15" r="1.5"/><circle cx="7.5" cy="15" r="1.5"/></svg></button><input class="field" value="${esc(s)}" data-s="${i}" aria-label="Step ${i+1}" placeholder="${esc(DPH[i]||"Another step")}"><button class="x" type="button" data-del="${i}" aria-label="Remove step ${i+1}">×</button>
   <div class="tags"><div><small>Who</small><div class="seg">${WHO.map(w=>`<button type="button" data-who="${w}" data-i="${i}" aria-pressed="${(d.who[i]||"")===w}">${WHOL[w]}</button>`).join("")}</div></div>
   <div><small>Waits?</small><div class="seg">${WAIT.map(w=>`<button type="button" data-wait="${w}" data-i="${i}" aria-pressed="${(d.wait[i]||"")===w}">${WAITL[w]}</button>`).join("")}</div></div>
   <button class="star" type="button" data-star="${i}" aria-pressed="${i===d.picked}">${i===d.picked?"★ Start here":"Start here?"}</button></div></li>`).join("");
@@ -550,7 +557,29 @@ function renderSteps(){const d=D();$("#steps").innerHTML=d.steps.map((s,i)=>`<li
  $$("#steps .star").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.star;if(!d.steps[i].trim()){const inp=$(`#steps input[data-s="${i}"]`);inp&&inp.focus();return}setPick(d,i);save();renderSteps();renderPlaybook();drawMap()}));
  $$("#steps .x").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.del;d.steps.splice(i,1);d.who.splice(i,1);d.wait.splice(i,1);if(!d.steps.length)d.steps=[""];
   const p=d.picked===i?-1:d.picked>i?d.picked-1:d.picked;d.picked=-1;setPick(d,p);save();renderSteps();renderPlaybook();renderFlowNote();drawMap()}));
- renderFlowNote()}
+ bindReorder(d);renderFlowNote()}
+// Move step `from` to position `to`, carrying its who/wait taps and "start here" with it.
+function moveStep(d,from,to){if(from===to)return;const mv=a=>{const x=a.splice(from,1)[0];a.splice(to,0,x)};
+ while(d.who.length<d.steps.length)d.who.push(undefined);while(d.wait.length<d.steps.length)d.wait.push(undefined);
+ mv(d.steps);mv(d.who);mv(d.wait);
+ if(d.picked===from)d.picked=to;else if(from<d.picked&&to>=d.picked)d.picked--;else if(from>d.picked&&to<=d.picked)d.picked++;
+ d.roles={};if(d.picked>=0)d.roles[d.picked]="ai";if(!d.promptEdited){d.prompt=buildPrompt();$("#prompt").value=d.prompt}save()}
+function bindReorder(d){const list=$("#steps");
+ $$("#steps .grip").forEach(g=>{
+  g.addEventListener("keydown",e=>{if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();const i=+g.dataset.grip,j=e.key==="ArrowUp"?i-1:i+1;if(j<0||j>=d.steps.length)return;
+   moveStep(d,i,j);renderSteps();renderPlaybook();drawMap();const ng=$(`#steps .grip[data-grip="${j}"]`);ng&&ng.focus()});
+  g.addEventListener("pointerdown",e=>{if(e.button>0)return;e.preventDefault();const li=g.closest("li"),items=[...list.children],from=items.indexOf(li);
+   const startY=e.clientY,tops=items.map(x=>x.offsetTop),h=li.offsetHeight;let to=from,moved=false;
+   try{g.setPointerCapture(e.pointerId)}catch(err){}li.classList.add("dragging");list.classList.add("reordering");
+   items.forEach(x=>{if(x!==li)x.classList.add("settle")});
+   const onMove=ev=>{const dy=ev.clientY-startY;if(Math.abs(dy)>4)moved=true;li.style.transform=`translateY(${dy}px)`;
+    const mid=tops[from]+h/2+dy;to=from;
+    for(let k=0;k<items.length;k++){if(k===from)continue;const km=tops[k]+items[k].offsetHeight/2;if(k<from&&mid<km)to=Math.min(to,k);if(k>from&&mid>km)to=Math.max(to,k)}
+    items.forEach((x,k)=>{if(x===li)return;let off=0;if(from<to&&k>from&&k<=to)off=-h;if(from>to&&k<from&&k>=to)off=h;x.style.transform=off?`translateY(${off}px)`:""})};
+   const onUp=()=>{g.removeEventListener("pointermove",onMove);g.removeEventListener("pointerup",onUp);g.removeEventListener("pointercancel",onUp);
+    list.classList.remove("reordering");items.forEach(x=>{x.style.transform="";x.classList.remove("settle","dragging")});
+    if(moved&&to!==from){moveStep(d,from,to);renderSteps();renderPlaybook();drawMap()}};
+   g.addEventListener("pointermove",onMove);g.addEventListener("pointerup",onUp);g.addEventListener("pointercancel",onUp)})})}
 $("#addStep").addEventListener("click",()=>{const d=D();if(d.steps.length<10){d.steps.push("");save();renderSteps();$$("#steps input").pop().focus()}});
 function renderPlaybook(){const d=D(),g=guideFor(focusTask(),d),pb=$("#playbook");pb.hidden=d.picked<0;pb.innerHTML=`<p class="pt">From the playbook · ${esc(g.name)}</p><p><b>Where AI helps:</b> ${esc(g.ai)}<br><b>What stays with people:</b> ${esc(g.human)}</p>`;
  $("#guard").placeholder=g.human;$("#format").placeholder="Format ("+g.format.toLowerCase()+")"}

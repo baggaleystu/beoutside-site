@@ -26,9 +26,11 @@
     // watercolor: blotchy stamps of pigment that pool where you slow down
     water:  { label: "Watercolor", width: function (p, t, v) { return (44 + p * 48) * clamp(1.15 - v * 0.12, 0.75, 1.15); }, stamp: true, multiply: true },
     // ruler: a perfectly straight line
+    // paint roller: trace a shape to fill it with solid color; tap to color the whole page
+    fill:   { label: "Paint roller", width: function () { return 2; }, alpha: function () { return 1; }, shape: true, taper: 0 },
     line:   { label: "Ruler line", width: function () { return 3.2; }, alpha: function () { return 1; }, taper: 0, straight: true },
   };
-  var ORDER = ["eraser", "pencil", "pen", "fine", "marker", "water", "line"];
+  var ORDER = ["eraser", "pencil", "pen", "fine", "marker", "water", "fill", "line"];
   var COLORS = [
     ["#1F2421", "Ink"], ["#2F49E8", "Blue"], ["#59D63E", "Green"], ["#E2379A", "Pink"],
     ["#AE6E57", "Clay"], ["#667D6B", "Sage"], ["#D6A54A", "Sun"], ["#6A1340", "Maroon"],
@@ -133,7 +135,7 @@
   function fillOutline(g, S, o, k) { tracePath(g, shape(S, o, k)); g.fill(); }
 
   // Draw one stroke onto ctx (sized for the PW×PH page at scale k).
-  function drawStroke(ctx, scratch, s, k) {
+  function drawStroke(ctx, scratch, s, k, bg) {
     var T = TOOLS[s.t] || TOOLS.pen, P = s.p;
     if (!P.length) return;
     var maxW = T.width(1, 1, 0) * k, b = bbox(s, 0), pad = maxW + 12 * k + 8;
@@ -149,6 +151,18 @@
       var a0 = S[0], a1 = S[1]; S = []; for (var i = 0; i <= 8; i++) { var t = i / 8; S.push([a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t, 0.5, 0, 0]); }
     }
     var alpha = 1;
+    if (T.shape) {
+      g.fillStyle = s.c || "#000"; g.beginPath(); g.moveTo(P[0][0] * k, P[0][1] * k);
+      for (var f = 1; f < P.length; f++) g.lineTo(P[f][0] * k, P[f][1] * k);
+      g.closePath(); g.fill();
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = "blur(" + (0.5 * k).toFixed(2) + "px)";
+      ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh); ctx.restore();
+      if (s.live) {   // while tracing, show the outline being drawn
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 1.5 * k; ctx.setLineDash([6 * k, 5 * k]);
+        ctx.beginPath(); ctx.moveTo(P[0][0] * k, P[0][1] * k); for (var q = 1; q < P.length; q++) ctx.lineTo(P[q][0] * k, P[q][1] * k); ctx.stroke(); ctx.restore();
+      }
+      return;
+    }
     if (T.stamp) {
       // watercolor: pigment stamps, more of them (darker) where the stroke slowed
       var R = rng(Math.round(P[0][0] * 13 + P[0][1] * 7)), dist = 0, next = 0;
@@ -174,19 +188,24 @@
         g.globalCompositeOperation = "destination-out"; g.globalAlpha = Math.min(0.85, T.grain + tl * 0.3);
         g.fillStyle = g.createPattern(grainTile, "repeat"); g.fillRect(bx, by, bw, bh);
       }
+      if (T.erase && bg) { g.globalCompositeOperation = "source-in"; g.globalAlpha = 1; g.fillStyle = bg; g.fillRect(bx, by, bw, bh); }
       var ap = 0, at = 0, av = 0; S.forEach(function (q) { ap += q[2]; at += q[3]; av += q[4]; });
       alpha = T.alpha(ap / S.length, at / S.length, av / S.length);
     }
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = alpha;
-    ctx.globalCompositeOperation = T.erase ? "destination-out" : T.multiply ? "multiply" : "source-over";
+    ctx.globalCompositeOperation = T.erase ? (bg ? "source-over" : "destination-out") : T.multiply ? "multiply" : "source-over";
     if (T.stamp) ctx.filter = "blur(" + (0.35 * k).toFixed(2) + "px)";
     ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh);
     ctx.restore();
   }
 
   // Only strokes after the last "clear" are on the page.
+  function background(ops) {
+    for (var i = ops.length - 1; i >= 0; i--) { if (ops[i].clear) return null; if (ops[i].bg) return ops[i].bg; }
+    return null;
+  }
   function visible(ops) {
     var start = 0;
     for (var i = ops.length - 1; i >= 0; i--) if (ops[i].clear) { start = i + 1; break; }
@@ -195,8 +214,9 @@
 
   function render(canvas, ops, k) {
     var g = canvas.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height);
+    var bg = background(ops); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, canvas.width, canvas.height); }
     var scratch = document.createElement("canvas"); scratch.width = canvas.width; scratch.height = canvas.height;
-    visible(ops).forEach(function (s) { drawStroke(g, scratch, s, k); });
+    visible(ops).forEach(function (s) { drawStroke(g, scratch, s, k, bg); });
   }
 
   // Render the sketch on paper as a JPEG data URL (for the plan and email).
@@ -209,7 +229,7 @@
     return c.toDataURL("image/jpeg", quality || 0.86);
   }
 
-  function hasInk(ops) { return visible(ops || []).length > 0; }
+  function hasInk(ops) { return visible(ops || []).length > 0 || !!background(ops || []); }
 
 
   // Hand-drawn tool illustrations for the tray. --tip takes the current color.
@@ -220,6 +240,7 @@
     fine:   '<svg viewBox="0 0 60 120"><rect x="28" y="6" width="4" height="12" rx="1" fill="var(--tip)"/><path d="M24 18 H36 L38 34 H22 Z" fill="#D9D9D6"/><rect x="21" y="34" width="18" height="86" rx="2" fill="#262626"/><rect x="21" y="60" width="18" height="10" fill="var(--tip)" opacity=".85"/></svg>',
     marker: '<svg viewBox="0 0 60 120"><path d="M24 8 L36 4 L38 22 H22 Z" fill="var(--tip)"/><rect x="14" y="22" width="32" height="14" rx="3" fill="#3B3B3B"/><rect x="11" y="36" width="38" height="84" rx="5" fill="#556B72"/><rect x="11" y="78" width="38" height="42" fill="#46595F"/></svg>',
     water:  '<svg viewBox="0 0 60 120"><path d="M30 2 C40 16 42 30 38 44 H22 C18 30 20 16 30 2 Z" fill="var(--tip)" opacity=".9"/><path d="M30 2 C33 18 34 30 33 44" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/><rect x="21" y="44" width="18" height="16" fill="#BDBFBF"/><rect x="23" y="60" width="14" height="60" rx="3" fill="#3B2F45"/></svg>',
+    fill:   '<svg viewBox="0 0 60 120"><rect x="6" y="10" width="40" height="20" rx="4" fill="var(--tip)"/><rect x="6" y="10" width="40" height="6" rx="3" fill="#fff" opacity=".18"/><path d="M46 20 H52 V40 H30 V52" stroke="#9A9C9C" stroke-width="3.5" fill="none" stroke-linejoin="round"/><rect x="25" y="52" width="10" height="68" rx="3" fill="#3E4A57"/></svg>',
     line:   '<svg viewBox="0 0 60 120"><rect x="8" y="10" width="26" height="110" rx="2" fill="#E2DED2"/><g stroke="#8C877A" stroke-width="1.4">' +
             [16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104].map(function (y, i) { return '<line x1="8" y1="' + y + '" x2="' + (i % 2 ? 15 : 20) + '" y2="' + y + '"/>'; }).join("") +
             '</g><rect x="38" y="20" width="12" height="100" rx="2" fill="#262626"/><path d="M41 20 L44 8 L47 20 Z" fill="var(--tip)"/></svg>',
@@ -336,6 +357,7 @@
     function drawLive() {
       var g = live.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, live.width, live.height);
       if (!cur) return;
+      if (cur.t === "fill") cur.live = true;
       if (cur.t === "eraser") {
         // show the eraser's effect live by re-rendering the page without the erased area
         render(ink, ops.concat([cur]), k); return;
@@ -354,6 +376,11 @@
       if (!cur) return;
       var s = cur; cur = null; curId = null;
       live.getContext("2d").clearRect(0, 0, live.width, live.height);
+      if (s.t === "fill") {
+        delete s.live;
+        var b = bbox(s, 0);
+        if (commit && (s.p.length < 4 || (b[2] - b[0] < 14 && b[3] - b[1] < 14))) { ops.push({ bg: s.c }); render(ink, ops, k); changed(); return; }   // a tap colors the page
+      }
       if (commit && s.p.length) { ops.push(s); render(ink, ops, k); changed(); } else render(ink, ops, k);
     }
     live.addEventListener("pointerdown", function (e) {
