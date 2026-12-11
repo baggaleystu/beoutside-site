@@ -637,7 +637,7 @@ function start(){
  let t=4500;
  for(let r=0;r<rounds;r++)p.phases.forEach(([label,s,scale,type,c])=>{
   timers.push(setTimeout(()=>{say(label,c);meta.textContent=`${p.name} · ${p.phases.length>6?"round":"breath"} ${r+1} of ${rounds}`;setRing(scale,s)},t));t+=s*1000});
- timers.push(setTimeout(()=>{clear();ov.classList.remove("running");ov.classList.add("done");setRing(.55,1);$("bxDoneMsg").textContent=`That was ${Math.round(rounds*cs/60*10)/10} minutes back. Notice how you feel right now.`;$("bxAgain").focus()},t+300));
+ timers.push(setTimeout(()=>{clear();ov.classList.remove("running");ov.classList.add("done");setRing(.55,1);const m=Math.round(rounds*cs/60*10)/10;$("bxDoneMsg").textContent=`You just showed up for yourself for ${m} ${m===1?"minute":"minutes"}. Notice how you feel right now.`;$("bxAgain").focus()},t+300));
  $("bxStop").focus();
 }
 $("bxGo").addEventListener("click",start);$("bxAgain").addEventListener("click",()=>{ov.classList.remove("done");start()});
