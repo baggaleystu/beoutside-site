@@ -25,6 +25,10 @@
  * public code), and never more than MAX_EMAILS_PER_DAY times a day.
  * Run setupEmail() once to create the key and allow sending.
  *
+ * Sketches: workflow sketches drawn in the session are saved as images in
+ * a Drive folder called "Be Outside sketches", linked from the Designs tab,
+ * and embedded in the client email.
+ *
  * Setup steps are in SETUP.md next to this file.
  */
 
@@ -47,6 +51,7 @@ var DESIGN_COLS = [
   "similar_process", "why_it_takes_long", "tool_instructions", "tests_done", "test_notes",
   "pilot", "time_goes_to", "protect_the_time",
   "category", "steps", "handoffs", "steps_waiting_hours", "steps_waiting_days", "baseline_minutes", "follow_up_by",
+  "sketch_url",
 ];
 var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500 };
 var MAX_DESIGNS = 12;
@@ -56,7 +61,7 @@ var NUMBER_COLS = {
   steps: 1, handoffs: 1, steps_waiting_hours: 1, steps_waiting_days: 1, baseline_minutes: 1,
 };
 var MAX_EMAILS_PER_DAY = 25;
-var MAX_BYTES = 200000;  // a real audit is a few KB
+var MAX_BYTES = 5000000;  // a few KB of answers, plus up to 3 sketch images
 var MAX_TASKS = 60;
 var MAX_TEXT = 300;
 
@@ -92,10 +97,14 @@ function doPost(e) {
     locked = lock.tryLock(20000);
     if (!locked) return reply({ ok: false, error: "The Sheet is busy. Try again in a moment." });
 
+    // Sketches become image files in Drive, linked from the Designs tab.
+    var sketches = readSketches(data);
+    var sketchUrls = saveSketches(sketches, p, sentAt);
+
     // Email first, so the Sheet records whether it went out.
     var emailed = "";
     if (data.action === "email") {
-      var sent = sendClientEmail(data);
+      var sent = sendClientEmail(data, sketches);
       if (!sent.ok) return reply(sent);
       emailed = sentAt;
     }
@@ -125,6 +134,7 @@ function doPost(e) {
 
     var designRows = designs.map(function (d) {
       d = d || {};
+      d.sketch_url = sketchUrls[String(d.task || "").trim()] || "";
       return DESIGN_COLS.map(function (c) { return cell(c, c in shared ? shared[c] : d[c]); });
     });
     appendRows(designSheet, designRows);
@@ -253,10 +263,11 @@ function setupEmail() {
     props.setProperty("EMAIL_KEY", key);
   }
   MailApp.getRemainingDailyQuota();  // triggers the permission prompt
+  sketchFolder();                    // and the one for saving sketches to Drive
   Logger.log("Paste this into Netlify as SESSION_MAIL_KEY:\n" + key);
 }
 
-function sendClientEmail(data) {
+function sendClientEmail(data, sketches) {
   var want = PropertiesService.getScriptProperties().getProperty("EMAIL_KEY");
   if (!want || typeof data.key !== "string" || data.key !== want) {
     return { ok: false, error: "Client email isn't set up yet." };
@@ -273,15 +284,22 @@ function sendClientEmail(data) {
   var text = String(data.email_text || "").replace(/\r/g, "").slice(0, 20000);
   var subject = String(data.email_subject || "Your Be Outside plan").replace(/[\u0000-\u001f]+/g, " ").slice(0, 140);
   var me = Session.getEffectiveUser().getEmail();
-  MailApp.sendEmail({
+  var inline = {}, files = [], cids = {};
+  (sketches || []).forEach(function (sk, i) {
+    inline["sketch" + i] = sk.blob; cids[sk.key] = "sketch" + i; files.push(sk.blob);
+  });
+  var plain = text.replace(/^\[\[sketch: (.*)\]\]$/gm, "(Your workflow sketch is attached.)");
+  var opts = {
     to: to,
     bcc: me,
     replyTo: me,
     name: "Stu Baggaley · Be Outside",
     subject: subject,
-    body: text,
-    htmlBody: emailHtml(text),
-  });
+    body: plain,
+    htmlBody: emailHtml(text, cids),
+  };
+  if (files.length) { opts.inlineImages = inline; opts.attachments = files; }
+  MailApp.sendEmail(opts);
   props.setProperty("MAIL_DAY", today);
   props.setProperty("MAIL_COUNT", String(count + 1));
   return { ok: true };
@@ -289,7 +307,8 @@ function sendClientEmail(data) {
 
 // Plain text → a simple, readable email: CAPS lines become headings,
 // the tool instructions (between the dashed lines) become a copyable box.
-function emailHtml(text) {
+function emailHtml(text, cids) {
+  cids = cids || {};
   var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
   var out = [], box = null;
   text.split("\n").forEach(function (line) {
@@ -302,6 +321,11 @@ function emailHtml(text) {
       return;
     }
     if (box !== null) { box.push(line); return; }
+    var sk = line.match(/^\[\[sketch: (.*)\]\]$/);
+    if (sk) {
+      if (cids[sk[1]]) out.push('<img src="cid:' + cids[sk[1]] + '" alt="Workflow sketch" style="display:block;width:100%;max-width:620px;border:1px solid #DAD4C6;margin:10px 0">');
+      return;
+    }
     if (!line.trim()) { out.push('<div style="height:10px"></div>'); return; }
     if (/^[A-Z0-9 :&'\-\u00b7]{6,}$/.test(line.trim()) && /[A-Z]{3}/.test(line)) {
       out.push('<p style="margin:18px 0 6px;font:600 12px Arial,sans-serif;letter-spacing:2px;color:#667D6B">' + esc(line.trim()) + "</p>");
@@ -348,5 +372,44 @@ function writeInsights(sh) {
     "select AA, D, C, F, Z where A <> '' and AA is not null order by AA " +
     "label AA 'Check in by', D 'Organization', C 'Name or role', F 'Workflow', Z 'Minutes each time (start)'");
   sh.setFrozenRows(1);
+}
+
+// ── workflow sketches ────────────────────────────────────────
+// Up to 3 JPEG sketches arrive as base64 text. Anything that isn't a
+// real, reasonably sized JPEG is ignored.
+function readSketches(data) {
+  var list = Array.isArray(data.sketches) ? data.sketches.slice(0, 3) : [];
+  var out = [];
+  list.forEach(function (sk, i) {
+    if (!sk || typeof sk.jpeg !== "string" || sk.jpeg.length > 1800000 || !/^[A-Za-z0-9+/=]+$/.test(sk.jpeg)) return;
+    var bytes = Utilities.base64Decode(sk.jpeg);
+    if (bytes.length < 4 || (bytes[0] & 255) !== 0xFF || (bytes[1] & 255) !== 0xD8) return;  // JPEG header
+    var task = String(sk.task || "Workflow").replace(/[\u0000-\u001f\/\\]+/g, " ").trim().slice(0, 80);
+    out.push({ key: String(sk.task || "").trim(), task: task, blob: Utilities.newBlob(bytes, "image/jpeg", "workflow-sketch-" + (i + 1) + ".jpg") });
+  });
+  return out;
+}
+
+function saveSketches(sketches, p, when) {
+  var urls = {};
+  if (!sketches.length) return urls;
+  try {
+    var folder = sketchFolder();
+    var stamp = Utilities.formatDate(when, Session.getScriptTimeZone(), "yyyy-MM-dd");
+    var who = String(p.organization || p.name_or_role || "Client").replace(/[\u0000-\u001f\/\\]+/g, " ").trim().slice(0, 60);
+    sketches.forEach(function (sk) {
+      var f = folder.createFile(sk.blob.copyBlob().setName(who + " · " + sk.task + " · " + stamp + ".jpg"));
+      urls[sk.key] = f.getUrl();
+    });
+  } catch (err) { /* the sketch still goes in the email even if Drive is unavailable */ }
+  return urls;
+}
+
+function sketchFolder() {
+  var props = PropertiesService.getScriptProperties(), id = props.getProperty("SKETCH_FOLDER");
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var f = DriveApp.createFolder("Be Outside sketches");
+  props.setProperty("SKETCH_FOLDER", f.getId());
+  return f;
 }
 

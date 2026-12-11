@@ -48,7 +48,7 @@ body.fac .facbar{display:flex}
 .facnote{display:none;margin:0 0 26px;padding:14px 18px;border-left:3px solid var(--sage);background:var(--sagelt);font-size:15px;line-height:1.6}
 .facnote b{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-right:8px}
 body.fac .facnote{display:block}
-.screen{display:none}.screen.on{display:block;animation:fade .45s ease both}
+.screen{display:none}.screen.on{display:block;animation:fade .45s ease backwards}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .screen>h2{font-size:clamp(32px,3.6vw,50px);margin-bottom:10px}
 .screen>.sub{font-size:18px;color:var(--muted);margin-bottom:30px;max-width:62ch}
@@ -135,20 +135,6 @@ details.more summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--f
 .role{flex:none;border:1px solid var(--line);background:var(--paper);padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:42px;min-width:124px}
 .role[data-r=ai]{background:var(--sage);border-color:var(--sage);color:#fff}
 .role[data-r=you]{background:var(--forest);border-color:var(--forest);color:var(--paper)}
-.mapwrap{position:relative;height:clamp(300px,40vh,440px);background:#FDFCF8;border:1px solid var(--line);overflow:hidden;-webkit-user-select:none;user-select:none;margin-top:6px}
-.mapwrap svg,.mapwrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.mapwrap canvas{touch-action:none;cursor:crosshair}
-.tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
-.tools button{min-height:40px;padding:6px 12px;font-size:13px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.tools button[aria-pressed=true]{border-color:var(--forest);font-weight:600}
-.m-grid{stroke:#ECE7DB;stroke-width:.8}.m-c{fill:none;stroke:#CDBFA1;stroke-width:.9;opacity:.8}.m-ci{fill:none;stroke:#B3A17C;stroke-width:1.5;opacity:.85}
-.m-route{fill:none;stroke:var(--clay);stroke-width:2.4;stroke-dasharray:7 6;stroke-linecap:round}
-.m-wp{fill:#FDFCF8;stroke:var(--forest);stroke-width:1.6}
-.m-wpn{font:600 11px var(--sans);fill:var(--forest);text-anchor:middle;dominant-baseline:central}
-.m-lbl{font:500 14px var(--sans);fill:var(--ink)}
-.m-halo{paint-order:stroke;stroke:#FDFCF8;stroke-width:5px;stroke-linejoin:round}
-.m-sum{fill:var(--clay)}.m-sumlbl{font:italic 400 21px var(--serif);fill:var(--clay)}
-.m-tag{font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .playbook{margin-top:18px;padding:16px 18px;background:var(--sagelt);font-size:15px;line-height:1.6}
 .playbook b{color:var(--forest)}
 .playbook .pt{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
@@ -162,6 +148,29 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 .checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:16px}
 .checks input{width:22px;height:22px;accent-color:var(--sage);flex:none;margin-top:2px}
 .note-safe{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* sketch pad */
+.sk-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 12px}
+.sk-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sk-tools button,.sk-acts button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 13px;border:1px solid var(--line);background:var(--paper);font-size:14px;cursor:pointer;color:var(--ink)}
+.sk-tools button[aria-pressed=true],.sk-acts button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+.sk-acts button:disabled{opacity:.35;cursor:default}
+.sk-acts [data-act=undo],.sk-acts [data-act=redo]{font-size:20px;padding:6px 12px}
+.nib{display:inline-block;width:18px;height:4px;border-radius:2px;background:currentColor}
+.nib-pencil{height:2px;opacity:.7}.nib-pen{height:3px}.nib-marker{height:7px;opacity:.6;border-radius:1px}.nib-water{height:9px;opacity:.3;border-radius:5px;filter:blur(.6px)}.nib-eraser{height:9px;width:14px;background:none;border:1.5px solid currentColor}
+.sk-colors button{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);background:var(--c);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sk-colors button[aria-pressed=true]{box-shadow:0 0 0 2px var(--c),0 0 0 4px var(--card),0 0 0 5px var(--ink)}
+.sk-stage{position:relative}
+.sk-page{position:relative;background:#FBF8F1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 34px -22px rgba(30,40,32,.45);border:1px solid #E6E0D2;margin:0 auto;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sk-page canvas{position:absolute;inset:0;width:100%;height:100%}
+.sk-live{touch-action:none;cursor:crosshair}
+.sk-steps{position:absolute;left:18px;top:14px;margin:0;padding:10px 14px 10px 32px;background:rgba(251,248,241,.8);font:500 14px/1.7 var(--sans);color:#7A7466;pointer-events:none;max-width:45%}
+.sk-hint{font-size:13px;color:var(--muted);margin-top:10px}
+.sk.sk-full{position:fixed;inset:0;z-index:200;background:var(--paper);padding:12px clamp(10px,2vw,24px) 16px;display:flex;flex-direction:column}
+.sk.sk-full .sk-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.sk.sk-full .sk-hint{display:none}
+html.sk-lock,html.sk-lock body{overflow:hidden}
+.rp-sketch{display:block;width:100%;max-width:820px;border:1px solid var(--line);margin:8px 0 4px;background:#FBF8F1}
 
 /* plan */
 .plan-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;border-bottom:2px solid var(--forest);padding-bottom:16px;margin-bottom:20px}
@@ -312,13 +321,12 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
       <div class="playbook" id="playbook" hidden></div>
       <label class="q" for="guard">What must a person always check before it's used?</label>
       <input class="field" id="guard" data-d="guard">
-      <details class="more" id="mapMore"><summary>Draw on the map (optional)</summary>
-        <div class="mapwrap">
-          <svg id="mapSvg" aria-hidden="true"></svg>
-          <canvas id="pad" aria-label="Markup area. Draw with your finger, mouse or stylus."></canvas>
-          <div class="tools"><button type="button" id="penBtn" aria-pressed="true">✎ Draw</button><button type="button" id="eraseBtn" aria-pressed="false">Eraser</button><button type="button" id="clearBtn">Clear</button></div>
-        </div>
-      </details>
+    </div>
+    <div class="panel">
+      <h3>Sketch the workflow</h3>
+      <p class="hint">Draw how the work really moves: who hands what to whom, where it waits, and where AI could help. The sketch goes into the plan and the client's email.</p>
+      <p class="facnote"><b>Facilitator</b>Hand them the Pencil. Ask them to draw the last time it happened, then circle the step that hurts most.</p>
+      <div id="sketch"></div>
     </div>
     <div class="panel">
       <div class="buildhead"><h3 style="margin:0">Your tool instructions</h3><button type="button" id="regen">Rebuild from my answers</button></div>
@@ -386,6 +394,7 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 </footer>
 
 <script src="config.js"></script>
+<script src="sketch.js"></script>
 <script src="key.js" onerror="void 0"></script>
 <script>
 {
@@ -547,35 +556,13 @@ $("#regen").addEventListener("click",()=>{const d=D(),b=$("#regen");if(d.promptE
 $$("#checks input").forEach(c=>c.addEventListener("change",()=>{D().checks[c.dataset.c]=c.checked;save()}));
 $("#copyPrompt").addEventListener("click",async()=>{const m=$("#copyMsg");try{await navigator.clipboard.writeText($("#prompt").value);m.textContent="Copied. Paste it into your approved AI tool."}catch(e){$("#prompt").select();m.textContent="Selected. Press ⌘C or Ctrl+C to copy."}});
 $("#another").addEventListener("click",()=>show(1));
-$("#mapMore").addEventListener("toggle",()=>{if($("#mapMore").open)requestAnimationFrame(()=>{drawMap();sizePad()})});
 function renderBuild(){const t=focusTask(),d=D();if(!t||!d)return;$("#buildName").textContent=t.name.trim();bindDesign();renderSteps();renderPlaybook();
- if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);save();requestAnimationFrame(()=>{drawMap();sizePad()})}
+ if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);save();if(SK){SK.load(d.sketch||[]);requestAnimationFrame(()=>SK.fit())}}
 
-/* workflow map */
-function blob(cx,cy,r,ph,k){let s="";for(let j=0;j<=64;j++){const a=j/64*Math.PI*2,rr=r*(1+.18*Math.sin(3*a+ph)+.09*Math.sin(5*a+ph*1.7)+.05*Math.sin(2*a+k));s+=(j?"L":"M")+(cx+Math.cos(a)*rr*1.25).toFixed(1)+","+(cy+Math.sin(a)*rr).toFixed(1)}return s+"Z"}
-function workflowMap(svg,o={}){const d=D()||o.d;if(!d)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
- const st=real(d),n=st.length,pk=st.findIndex(s=>s.i===d.picked),small=W<560,padX=Math.max(90,W*.13);
- const P=small?st.map((s,k)=>[W*(k%2?.66:.34),H*.22+k*(H*.56/Math.max(1,n-1))]):st.map((s,k)=>[padX+k*((W-2*padX)/Math.max(1,n-1)),H*.58+Math.sin(k*1.25+.5)*H*.13]);if(n===1)P[0]=[W/2,H*.55];
- const sum=pk>=0?P[pk]:[W*.5,H*.45],R=Math.min(W,H)*.4;let out="";
- for(let x=80;x<W;x+=80)out+=`<line class="m-grid" x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;for(let y=80;y<H;y+=80)out+=`<line class="m-grid" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
- [[sum[0],sum[1],R,.9],[sum[0]>W/2?W*.08:W*.92,H*.1,R*.8,2.1]].forEach(([cx,cy,r0,ph],h)=>{let lv=0;for(let r=r0;r>8;r-=16){lv++;out+=`<path class="${lv%5?"m-c":"m-ci"}" d="${blob(cx,cy,r,ph,h)}"/>`}});
- if(n){let p=`M${P[0][0]},${P[0][1]}`;for(let k=1;k<n;k++){const[a,b]=P[k-1],[c,e]=P[k];p+=` Q${(a+c)/2},${(b+e)/2-30} ${c},${e}`}out+=`<path class="m-route" d="${p}"/>`}
- st.forEach((s,k)=>{const[x,y]=P[k],lim=small?16:Math.max(12,Math.floor((W-2*padX)/Math.max(1,n-1)/7.5)),lbl=s.t.length>lim?s.t.slice(0,lim-1)+"…":s.t,r2=d.roles[s.i];
-  if(k===pk)out+=`<path class="m-sum" d="M${x},${y-14} L${x+12},${y+8} L${x-12},${y+8}Z"/><text class="m-sumlbl m-halo" x="${x}" y="${y-24}" text-anchor="middle">${esc(s.t.length>26?s.t.slice(0,25)+"…":s.t)}</text>`;
-  else out+=`<circle class="m-wp" cx="${x}" cy="${y}" r="11"/><text class="m-wpn" x="${x}" y="${y}">${pad2(k+1)}</text><text class="m-lbl m-halo" x="${x}" y="${y+30}" text-anchor="middle">${esc(lbl)}</text>`;
-  if(r2&&r2!=="same"){const ai=r2==="ai";out+=`<g transform="translate(${x-40},${y+(k===pk?16:40)})"><rect width="80" height="19" fill="${ai?"var(--sage)":"var(--forest)"}"/><text class="m-tag" x="40" y="13" text-anchor="middle" fill="${ai?"#fff":"var(--paper)"}">${ai?"AI-assisted":"Human-led"}</text></g>`}});
- svg.innerHTML=out}
-const drawMap=()=>workflowMap($("#mapSvg"));
-const padEl=$("#pad"),ctx=padEl.getContext("2d");let drawing=false,erase=false,last=null;
-function sizePad(){const r=padEl.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;padEl.width=r.width*dpr;padEl.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const d=D();if(d&&d.ink){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=d.ink}}
-const pos=e=>{const r=padEl.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-padEl.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);padEl.setPointerCapture(e.pointerId)});
-padEl.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);ctx.globalCompositeOperation=erase?"destination-out":"source-over";ctx.strokeStyle="#AE6E57";ctx.lineWidth=erase?22:(e.pointerType==="pen"&&e.pressure?1+e.pressure*3:2.6);ctx.lineCap="round";ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
-const endDraw=()=>{if(!drawing)return;drawing=false;try{D().ink=padEl.toDataURL("image/png");save()}catch(e){}};
-padEl.addEventListener("pointerup",endDraw);padEl.addEventListener("pointercancel",endDraw);
-$("#penBtn").addEventListener("click",()=>{erase=false;$("#penBtn").setAttribute("aria-pressed","true");$("#eraseBtn").setAttribute("aria-pressed","false")});
-$("#eraseBtn").addEventListener("click",()=>{erase=true;$("#eraseBtn").setAttribute("aria-pressed","true");$("#penBtn").setAttribute("aria-pressed","false")});
-$("#clearBtn").addEventListener("click",()=>{ctx.clearRect(0,0,padEl.width,padEl.height);D().ink="";save()});
+/* sketch pad (session/sketch.js) */
+const SK=window.BOSketch?BOSketch.create($("#sketch"),{onChange:ops=>{const d=D();if(d){d.sketch=ops;save()}},getSteps:()=>{const d=D();return d?real(d).map(x=>x.t):[]}}):null;
+const drawMap=()=>{if(SK)SK.refreshSteps()};
+const sketchOf=d=>d&&Array.isArray(d.sketch)&&window.BOSketch&&BOSketch.hasInk(d.sketch)?d.sketch:null;
 
 /* ---------- 3 time ---------- */
 function renderTime(){const opts=[...(CFG.timeChoices||[]),"Customers and clients","Planning and growing as a team"].filter((v,i,a)=>a.indexOf(v)===i);
@@ -586,7 +573,7 @@ $("#base").addEventListener("input",()=>{const d=D();if(d){d.base=$("#base").val
 const timePlan=()=>[...A.timeChoices,...(A.timeOther.trim()?[A.timeOther.trim()]:[])].join("; ");
 
 /* ---------- 4 summit: plan + send ---------- */
-const builtDesigns=()=>A.tasks.filter(t=>A.designs[t.id]&&real(A.designs[t.id]).length).map(t=>({t,d:A.designs[t.id]}));
+const builtDesigns=()=>A.tasks.filter(t=>A.designs[t.id]&&(real(A.designs[t.id]).length||sketchOf(A.designs[t.id]))).map(t=>({t,d:A.designs[t.id]}));
 const stepLine=(d,s,k)=>{const w=d.who[s.i],x=d.wait[s.i],tags=[w?WHOL[w]:"",x&&x!=="none"?`waits ${x}`:""].filter(Boolean);return `${k+1}. ${s.t}${tags.length?` (${tags.join(", ")})`:""}${s.i===d.picked?" ★":""}`};
 function designRow({t,d}){const st=real(d),pk=st.find(s=>s.i===d.picked),g=guideFor(t,d),f=flowStats(d);return{task:t.name.trim(),hours_per_week:num(t.hours),workflow_steps:st.map((s,k)=>stepLine(d,s,k)).join("\n"),focus_step:pk?pk.t:"",
  ai_assisted_steps:pk?pk.t:"",human_led_steps:"",person_always_checks:(d.guard||"").trim()||g.human,
@@ -594,8 +581,9 @@ function designRow({t,d}){const st=real(d),pk=st.find(s=>s.i===d.picked),g=guide
  category:catLabel(catOf(t)),steps:f.steps,handoffs:f.hand,steps_waiting_hours:f.wh,steps_waiting_days:f.wd,baseline_minutes:d.base===""||d.base==null?"":num(d.base),follow_up_by:isoDay(followUp())}}
 function taskRow(t){const b=band(t),sc=score(t),w=wonBack(t);return{audit_id:A.id,name_or_role:A.who.trim(),organization:A.org.trim(),audience:A.audience,task:t.name.trim(),hours_per_week:num(t.hours),energy_drain:t.energy||"",repetitive:t.repetitive||"",human_touch:"",ai_fit_score:sc==null?"":sc,verdict:b?b.label:"Not scored",hours_won_back_per_week:Math.round(w*100)/100,tool_idea:t.name.trim()&&w>0?ideaFor(t.name,A.audience):"",time_plan:timePlan(),
  category:catLabel(catOf(t)),mistake_cost:t.risk?RISKL[t.risk]:"",team_size:A.size||""}}
+function sketchList(){return builtDesigns().filter(x=>sketchOf(x.d)).slice(0,3).map(x=>({task:x.t.name.trim(),jpeg:BOSketch.exportJPEG(x.d.sketch,1600,.84).split(",")[1]}))}
 function payload(){const s=totals(),rows=named().filter(t=>t.name.trim()||num(t.hours)).map(taskRow);
- return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp())},tasks:rows,designs:builtDesigns().map(designRow)}}
+ return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp())},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
 function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}),o=v=>esc(v)||"—";
  const designs=builtDesigns();
  $("#plan").innerHTML=`<div class="plan-head"><div><p class="eyebrow" style="margin-bottom:10px">Our plan</p><h3 id="h4" tabindex="-1">${o(A.org.trim()||A.who.trim()||"Your team")}</h3></div><div class="plan-meta">${esc(A.who.trim())}${A.who.trim()?"<br>":""}${esc(date)}<br>Plan ${esc(A.id.slice(-6).toUpperCase())}</div></div>
@@ -605,22 +593,19 @@ function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateSt
   <h5>How it runs today</h5><ol>${st.map((x,k)=>{const w=d.who[x.i],wt=d.wait[x.i];return `<li><b>${pad2(k+1)}</b><span>${esc(x.t)}${x.i===d.picked?" ★":""}</span>${w&&w!=="me"?`<span class="tag you">${WHOL[w]}</span>`:""}${wt&&wt!=="none"?`<span class="tag ai">Waits ${wt}</span>`:""}</li>`}).join("")}</ol>
   ${(()=>{const f=flowStats(d);return f.hand||f.wh||f.wd?`<h5>Where the time hides</h5><p>${f.hand} handoff${f.hand===1?"":"s"} · ${f.wh+f.wd} step${f.wh+f.wd===1?"":"s"} that wait${f.wd?` (${f.wd} for days)`:""}</p>`:""})()}
   <h5>Start here</h5><p>${o(pk&&pk.t)}</p><h5>A person always checks</h5><p>${o((d.guard||"").trim()||g.human)}</p>
-  ${d.ink?`<div class="rp-map"><svg data-map="${t.id}"></svg><img src="${d.ink}" alt="Markup from the session"></div>`:""}
+  ${sketchOf(d)?`<h5>Our sketch</h5><img class="rp-sketch" src="${BOSketch.exportJPEG(d.sketch,1400,.88)}" alt="Workflow sketch from the session">`:""}
   <h5>Tool instructions · version 1</h5><div class="rp-prompt">${esc(d.prompt||"")}</div>
   <h5>Testing</h5><p>${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}</p></div></div>`}).join("")}
  <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${designs.filter(x=>x.d.base!==""&&x.d.base!=null).map(x=>`<h5>Starting point</h5><p>${esc(x.t.name.trim())} takes about ${esc(x.d.base)} minutes each time today.</p>`).join("")}<h5>How we'll know</h5><p>Use it for two weeks and time it again. Stu will check in by ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
  <div class="plan-foot"><span>Be Outside LLC · Learning design, technology &amp; AI consulting · beoutside.life</span><span>Estimates, not promises.</span></div>`;
- requestAnimationFrame(()=>$$("[data-map]").forEach(svg=>workflowMap(svg,{d:A.designs[svg.dataset.map]})));
  const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Emailed ${new Date(A.emailedAt).toLocaleString()}. Sending again updates the same entry.`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to Stu's sheet ${new Date(A.sentAt).toLocaleString()}. Sending again updates the same entry.`}else{st.textContent="";st.className="status"}mailLabel();
 }
-// Plan maps need the right design; workflowMap reads D() first, so swap focus while drawing.
-const _wm=workflowMap;workflowMap=function(svg,o={}){if(o.d){const keep=A.focus;A.focus=Object.keys(A.designs).find(k=>A.designs[k]===o.d)||keep;_wm(svg);A.focus=keep}else _wm(svg)};
 function planText(){const s=totals();const L=[`BE OUTSIDE · OUR PLAN · ${A.org.trim()||A.who.trim()}`,`${hrs(s.total)} hours a week listed · about ${hrs(s.back)} could come back (${hrs(Math.round(s.back*s.weeks))} a ${aud(A.audience).yearLabel})`,"","TASKS",...ranked().map(t=>`- ${t.name.trim()} · ${hrs(num(t.hours))} h/wk · ${band(t).label}${wonBack(t)?` · Tool idea: ${ideaFor(t.name,A.audience)}`:""}`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,"Tool instructions:",r.tool_instructions)});
  L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
 function emailText(){const s=totals(),first=(A.who.trim().split(/\s+/)[0]||"there"),when=followUp().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
  const L=[`Hi ${first},`,"","Thanks for walking through the Time Audit with me. Here's the plan we made and the instructions we built together.","","WHERE THE TIME GOES",`${hrs(s.total)} hours a week on the tasks we listed. About ${hrs(s.back)} hours a week could come back, roughly ${hrs(Math.round(s.back*s.weeks))} over a ${aud(A.audience).yearLabel}.`,...ranked().slice(0,6).map(t=>`- ${t.name.trim()}: ${hrs(num(t.hours))} h/week (${band(t).label})`)];
- builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`THE WORKFLOW WE BUILT: ${r.task}`,r.workflow_steps,"",`Start with: ${r.focus_step||"the first step"}`,`A person always checks: ${r.person_always_checks}`,"","YOUR TOOL INSTRUCTIONS","Copy everything between the lines into the AI tool your organization approves (ChatGPT, Claude, Gemini, Copilot or MagicSchool).","------------------------------",r.tool_instructions,"------------------------------")});
+ builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`THE WORKFLOW WE BUILT: ${r.task}`,r.workflow_steps,"",`Start with: ${r.focus_step||"the first step"}`,`A person always checks: ${r.person_always_checks}`,...(sketchOf(x.d)?["",`[[sketch: ${r.task}]]`]:[]),"","YOUR TOOL INSTRUCTIONS","Copy everything between the lines into the AI tool your organization approves (ChatGPT, Claude, Gemini, Copilot or MagicSchool).","------------------------------",r.tool_instructions,"------------------------------")});
  L.push("","TRY IT SAFELY","1. Start with made-up examples until your organization approves the tool for real information.","2. Read every result before you use it. You stay responsible for the final version.",`3. Use it for two weeks and notice how long the task takes.${builtDesigns().some(x=>x.d.base)?` Today it's about ${builtDesigns().find(x=>x.d.base).d.base} minutes each time.`:""}`);
  if(timePlan())L.push("",`And remember where the time is going: ${timePlan()}.`);
  L.push("",`I'll check in by ${when} to see how it's going. Reply anytime with questions.`,"","Stu Baggaley","Be Outside · Learning design, technology & AI consulting","beoutside.life");return L.join("\n")}
@@ -646,7 +631,7 @@ $("#mailBtn").addEventListener("click",()=>{const e=A.email.trim();if(!okEmail(e
 
 /* ---------- facilitator ---------- */
 function confirmTwice(b,label,fn){if(sure!==b){sure=b;const old=b.textContent;b.textContent=label;setTimeout(()=>{if(sure===b){sure=null;b.textContent=old}},3000);return}sure=null;fn()}
-function reset(){A=blank();save();try{ctx.clearRect(0,0,padEl.width,padEl.height)}catch(e){}history.replaceState(null,"",location.pathname+(FAC?"#facilitator":""));$("#handoff").classList.remove("on");boot()}
+function reset(){A=blank();save();history.replaceState(null,"",location.pathname+(FAC?"#facilitator":""));$("#handoff").classList.remove("on");boot()}
 $("#newClient").addEventListener("click",()=>confirmTwice($("#newClient"),"Tap again: clear for a new client",()=>{$("#newClient").textContent="New client";reset()}));
 $("#saveSession").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(A,null,2)],{type:"application/json"}));a.download=`be-outside-${(A.org||A.who||"session").replace(/[^a-z0-9]+/gi,"-").toLowerCase()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("#openSession").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&Array.isArray(d.tasks)){A=load(d);save();boot()}}catch(err){}};r.readAsText(f);e.target.value=""});
@@ -681,7 +666,7 @@ function show(i){
 $$("[data-prev]").forEach(b=>b.addEventListener("click",()=>show(Math.max(A.i-1,0))));
 $("#next0").addEventListener("click",()=>show(1));$("#next1").addEventListener("click",()=>show(2));$("#next2").addEventListener("click",()=>show(3));$("#next3").addEventListener("click",()=>show(4));
 $$(".stop").forEach(b=>b.addEventListener("click",()=>{const g=+b.dataset.go;if(g<=A.max)show(g)}));
-let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(A.i===2){drawMap();sizePad()}if(A.i===4)$$("[data-map]").forEach(svg=>workflowMap(svg,{d:A.designs[svg.dataset.map]}))},150)}).observe(document.body);
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(A.i===2&&SK)SK.fit()},150)}).observe(document.body);
 function boot(){bindTop();show(Math.min(A.i,A.i===2&&!focusTask()?1:A.i))}
 boot();
 }
