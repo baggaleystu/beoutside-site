@@ -46,3 +46,10 @@
   to = "/#contact"
   status = 301
   force = true
+
+# The classic Time Audit is retired. Old links open the current session.
+[[redirects]]
+  from = "/session/classic/*"
+  to = "/session/"
+  status = 301
+  force = true

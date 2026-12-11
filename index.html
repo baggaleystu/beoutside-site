@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2C3A35">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Be Outside | Learning Design, Technology &amp; AI Consulting · Smithfield, Utah</title>
 <meta name="description" content="Working sessions for schools, districts and businesses: notice the friction in your week, build an AI workflow together, and use the time well. Learning design, technology and pro-human AI consulting from Smithfield, Utah.">
@@ -12,7 +17,7 @@
 <meta property="og:image" content="https://beoutside.life/images/film-white-flowers-golden.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Be Outside","url":"https://beoutside.life/","email":"stu@beoutside.life","founder":{"@type":"Person","name":"Stu Baggaley","jobTitle":"Learning Design, Technology & AI Consultant"},"description":"Pro-human AI consulting and learning design for schools, districts and businesses.","address":{"@type":"PostalAddress","addressLocality":"Smithfield","addressRegion":"UT","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Cache County, Utah"},{"@type":"State","name":"Utah"}],"image":"https://beoutside.life/images/film-white-flowers-golden.jpg"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Be Outside","url":"https://beoutside.life/","email":"stu@beoutside.life","founder":{"@type":"Person","name":"Stu Baggaley","jobTitle":"Learning Design, Technology & AI Consultant"},"description":"Pro-human AI consulting and learning design for schools, districts and businesses.","address":{"@type":"PostalAddress","addressLocality":"Smithfield","addressRegion":"UT","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Cache County, Utah"},{"@type":"State","name":"Utah"}],"image":"https://beoutside.life/images/film-white-flowers-golden.webp"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -297,6 +302,19 @@
   .leaf-btn{background:#272727;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 30px -12px rgba(0,0,0,.9)}
   .leaf-btn::after{background:#272727;color:var(--head);border-color:transparent}
 }
+
+/* Phone menu */
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;cursor:pointer;min-height:52px;display:inline-flex;align-items:center;padding:0 16px;border:1.5px solid var(--ink);border-radius:2px;font:600 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav[open] summary{background:var(--ink);color:var(--paper)}
+.mnav-panel{position:absolute;left:0;top:calc(100% + 8px);z-index:70;min-width:220px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(16,24,19,.45);display:grid;padding:6px 0}
+.site-nav .mnav-panel a{display:block;padding:13px 20px;font-size:17px;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav .mnav-panel a:hover,.site-nav .mnav-panel a:focus-visible{background:var(--sagelt)}
+@media (max-width:900px){.mnav{display:block}.site-nav{gap:10px;flex-wrap:nowrap}}
+@media (max-width:420px){.site-nav .btn{padding:14px 16px;letter-spacing:.08em}.site-nav .btn .arr{display:none}}
+/* Keep the breathing button off the contact form on small screens */
+.leaf-btn.tuck{opacity:0;pointer-events:none;transform:translateY(12px)}
 </style>
 </head>
 <body>
@@ -311,6 +329,18 @@
       <a href="#pricing">Pricing</a>
       <a href="#story">Why Be Outside</a>
       <a href="#about">About Stu</a>
+      <details class="mnav">
+        <summary aria-label="Menu">Menu</summary>
+        <div class="mnav-panel">
+          <a href="#journey">How it works</a>
+          <a href="#build-for-you">We build it</a>
+          <a href="#services">How we work</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#story">Why Be Outside</a>
+          <a href="#about">About Stu</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </details>
       <a class="btn" href="#contact">Book a session <span class="arr">→</span></a>
     </nav>
   </div>
@@ -318,7 +348,7 @@
 
 <main>
 <section class="hero-walk grain">
-  <img class="hero-bg" src="images/mt-naomi-trail.jpg" alt="" fetchpriority="high">
+  <img class="hero-bg" src="images/mt-naomi-trail.webp" alt="" fetchpriority="high">
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">A working session for your team</p>
@@ -343,7 +373,7 @@
 </section>
 
 <section class="walk" id="journey">
-  <div class="walk-photos grain" aria-hidden="true"><img data-s="0" class="on" src="images/san-juan-canyon.jpg" alt="" loading="eager"><img data-s="1" class="" src="images/river-rafts-dawn.jpg" alt="" loading="lazy"><img data-s="2" class="" src="images/mt-naomi-hike.jpg" alt="" loading="lazy"></div>
+  <div class="walk-photos grain" aria-hidden="true"><img data-s="0" class="on" src="images/san-juan-canyon.webp" alt="" loading="eager"><img data-s="1" class="" src="images/river-rafts-dawn.webp" alt="" loading="lazy"><img data-s="2" class="" src="images/mt-naomi-hike.webp" alt="" loading="lazy"></div>
   <div class="walk-steps">
     <div class="sec-head">
       <p class="eyebrow">The journey</p>
@@ -351,15 +381,15 @@
       <p class="lead">Most consultants build something and leave. We build it with your people, so the skill stays when I go.</p>
     </div>
       <article class="wstep" data-s="0">
-        <img class="wstep-img" src="images/san-juan-canyon.jpg" alt="The San Juan River winding through a sandstone canyon" loading="lazy">
+        <img class="wstep-img" src="images/san-juan-canyon.webp" alt="The San Juan River winding through a sandstone canyon" loading="lazy">
         <p class="n">01</p><h3>Notice the friction</h3><p>We list the recurring work, rate it, and see exactly where the hours go and which tasks are worth solving first.</p><p class="cap">Stop 1 · Time Audit</p>
       </article>
       <article class="wstep" data-s="1">
-        <img class="wstep-img" src="images/river-rafts-dawn.jpg" alt="Rafts tied up at the river's edge at dawn" loading="lazy">
+        <img class="wstep-img" src="images/river-rafts-dawn.webp" alt="Rafts tied up at the river's edge at dawn" loading="lazy">
         <p class="n">02</p><h3>Build the workflow together</h3><p>We map one real workflow, decide what people and AI each do, and build the first piece of it together in the same session.</p><p class="cap">Stop 2 · Build it together</p>
       </article>
       <article class="wstep" data-s="2">
-        <img class="wstep-img" src="images/mt-naomi-hike.jpg" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy">
+        <img class="wstep-img" src="images/mt-naomi-hike.webp" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy">
         <p class="n">03</p><h3>Use the time well</h3><p>We decide where the recovered hours go, to customers, your team or your students, and measure whether it worked.</p><p class="cap">Stop 3 · Use the time well</p>
       </article>
     <div class="jlinks">
@@ -401,7 +431,7 @@
       <p>This approach started with Stu's sixth graders. They needed specific writing feedback while they were still ready to revise, so he designed a feedback tool for them, and AI wrote the code. Students got a clear next step right when they needed it, and went back and revised for real.</p>
       <p>Same approach for your team: start with the work your people know best, build a tool they trust, and keep a person in charge of every decision.</p>
     </div>
-    <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.jpg" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
+    <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
     <div class="mock" id="mock" aria-hidden="true">
       <div class="dots"><i></i><i></i><i></i></div>
       <p class="eyebrow">Student writing feedback · Revision guide</p>
@@ -463,7 +493,7 @@
 
 
 <section class="photo-band grain" aria-label="AI takes the busywork. You take the walk.">
-  <img class="photo" src="images/bears-ears-ridge.jpg" alt="A red-rock ridgeline above a green river valley in southern Utah" loading="lazy">
+  <img class="photo" src="images/bears-ears-ridge.webp" alt="A red-rock ridgeline above a green river valley in southern Utah" loading="lazy">
   <div class="wrap"><p>AI takes the busywork.<br><em>You take the walk.</em></p></div>
 </section>
 
@@ -529,7 +559,7 @@
 
 
 <section class="story-walk" id="story">
-  <div class="story-photo grain"><img src="images/film-san-juan-kayaks.jpg" alt="Boats pulled up on a sandbar below red cliffs on the San Juan River, shot on film" loading="lazy"></div>
+  <div class="story-photo grain"><img src="images/film-san-juan-kayaks.webp" alt="Boats pulled up on a sandbar below red cliffs on the San Juan River, shot on film" loading="lazy"></div>
   <div class="story-copy">
     <p class="eyebrow">Why "Be Outside"</p>
     <h2>The point isn't the tool. <em>It's the time.</em></h2>
@@ -546,7 +576,7 @@
       <p class="eyebrow">Your guide</p>
       <h2>Hi, I'm Stu Baggaley.</h2>
       <p class="role">Learning Design, Technology &amp; AI Consultant for schools, districts &amp; businesses</p>
-      <figure class="stu grain"><img class="photo" src="images/stu-on-trail.jpg" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
+      <figure class="stu grain"><img class="photo" src="images/stu-on-trail.webp" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
       <p class="body">I've spent more than 15 years teaching 2nd, 4th and 6th grade. I mentored more than 30 student teachers, served as a school leader in educational technology, built my own classroom tools with AI, and took hundreds of students down the San Juan River.</p>
       <p class="body">I'm a Breathe for Change certified yoga and SEL facilitator, so my sessions teach human intelligence alongside artificial intelligence. The best tools don't come from vendors. They come from the people who know the work.</p>
       <div class="creds">
@@ -624,7 +654,7 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14-.3 9-5.8 14-14 14z"/><path d="M5 19c3.2-3.4 6.2-6.3 9.5-9"/></svg>
 </button>
 <div class="bx" id="bx" role="dialog" aria-modal="true" aria-label="Take a breath">
-  <img class="bx-bg" src="images/film-white-flowers-golden.jpg" alt="" loading="lazy">
+  <img class="bx-bg" src="images/film-white-flowers-golden.webp" alt="" loading="lazy">
   <button class="bx-close" type="button" data-close aria-label="Close">×</button>
   <div class="bx-stage">
     <div class="bx-choose">
@@ -735,6 +765,11 @@ document.addEventListener("keydown",e=>{if(!ov.classList.contains("on"))return;i
 build();
 }
 
+</script>
+
+<script>
+(function(){var m=document.querySelector('.mnav');if(m){m.addEventListener('click',function(e){if(e.target.closest('.mnav-panel a'))m.open=false});document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})}
+var lb=document.getElementById('leafBtn'),f=document.querySelector('#contact form');if(lb&&f&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){lb.classList.toggle('tuck',en.isIntersecting&&window.innerWidth<900)})},{threshold:0.05}).observe(f)}})();
 </script>
 </body>
 </html>

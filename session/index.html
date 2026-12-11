@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2C3A35">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Time Audit Walkthrough | Be Outside</title>
@@ -42,6 +47,10 @@
 .work .wrap{max-width:1040px}
 .facbar{display:none;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
 body.fac .facbar{display:flex}
+.leftover{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:-8px 0 24px;padding:14px 18px;background:var(--paper);border-left:3px solid var(--clay);font-size:15px;line-height:1.5}
+.leftover[hidden]{display:none}
+.leftover p{margin:0;max-width:62ch}
+.leftover button{min-height:44px;padding:8px 16px;border:1px solid var(--sage);background:var(--card);color:var(--forest);font-size:14px;cursor:pointer}
 .facbar span{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-right:4px}
 .facbar button,.facbar label{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--sage);background:var(--card);color:var(--forest);font-size:14px;cursor:pointer}
 .facbar input{display:none}
@@ -293,15 +302,15 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 </header>
 
 <section class="scene" aria-label="Where you are on the walk">
-  <img data-for="0" class="on" src="/images/san-juan-canyon.jpg" alt="" style="object-position:50% 55%">
-  <img data-for="1" src="/images/bears-ears-ridge.jpg" alt="" loading="lazy" style="object-position:50% 45%">
-  <img data-for="2" src="/images/river-rafts-dawn.jpg" alt="" loading="lazy" style="object-position:50% 55%">
-  <img data-for="3" src="/images/mt-naomi-trail.jpg" alt="" loading="lazy" style="object-position:50% 50%">
-  <img data-for="4" src="/images/summit-rocks.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+  <img data-for="0" class="on" src="/images/san-juan-canyon.webp" alt="" style="object-position:50% 55%">
+  <img data-for="1" src="/images/bears-ears-ridge.webp" alt="" loading="lazy" style="object-position:50% 45%">
+  <img data-for="2" src="/images/river-rafts-dawn.webp" alt="" loading="lazy" style="object-position:50% 55%">
+  <img data-for="3" src="/images/mt-naomi-trail.webp" alt="" loading="lazy" style="object-position:50% 50%">
+  <img data-for="4" src="/images/summit-rocks.webp" alt="" loading="lazy" style="object-position:50% 40%">
   <div class="wrap">
     <p class="kicker" id="kicker">The Time Audit walkthrough</p>
     <h1 id="sceneTitle">Find the hours. <em>Build the flow.</em></h1>
-    <p class="lead" id="sceneLead">List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. About 20 minutes, no technical background needed.</p>
+    <p class="lead" id="sceneLead">List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. The audit takes about 20 minutes, and the rest of our 90-minute session goes to building. No technical background needed.</p>
     <p class="handoff" id="handoff"></p>
     <nav class="stops" aria-label="Walkthrough stops">
       <button class="stop" type="button" data-go="0"><b>01</b><span>Notice</span></button>
@@ -319,6 +328,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
     <label>Open session file<input type="file" id="openSession" accept="application/json,.json"></label>
     <button type="button" id="newClient">New client</button>
   </div>
+  <div class="leftover" id="leftover" role="status" hidden><p id="leftoverText"></p><button type="button" id="leftoverOk">Same client, keep going</button></div>
 
   <!-- 0 NOTICE -->
   <section class="screen" data-i="0" aria-labelledby="h0">
@@ -456,7 +466,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
   <div class="wrap">
     <span class="fb">Be Outside</span>
     <div class="mid">Learning design · Technology · AI consulting
-      <nav aria-label="Footer"><a href="/">Home</a><a href="/experiences/">Experiences</a><a href="/portfolio/">Portfolio</a><a href="/session/classic/">Classic Time Audit</a><a href="/#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/#contact">Contact</a></nav>
     </div>
     <span class="loc">Smithfield, Utah</span>
     <p class="legal">© 2026 Be Outside LLC · Estimates, not promises: time saved is measured, never guaranteed.</p>
@@ -532,6 +542,8 @@ save();
 let FAC=location.hash==="#facilitator"||Q.get("mode")==="facilitator";
 try{if(FAC)localStorage.setItem("bo-fac","1");else FAC=localStorage.getItem("bo-fac")==="1"}catch(e){}
 if(FAC)document.body.classList.add("fac");
+function checkLeftover(){const box=$("#leftover");if(!box)return;const has=A.who.trim()||A.org.trim()||A.tasks.some(t=>(t.name||"").trim());
+ if(FAC&&has){const nm=A.org.trim()||A.who.trim();$("#leftoverText").textContent=`Answers from ${nm?nm:"the last client"} are still on this device${A.sentAt?", and they've been saved to the sheet":""}. Starting with someone new? Press New client first.`;box.hidden=false}else box.hidden=true}
 
 /* ---------- 0 notice ---------- */
 function bindTop(){$$("[data-k]").forEach(el=>{el.value=A[el.dataset.k]||""})}
@@ -727,7 +739,7 @@ function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateSt
  <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${(A.favorite||"").trim()?`<h5>More time for your favorite work</h5><p>${esc(A.favorite.trim())}</p>`:""}${designs.length?`<h5>Starting point</h5><p>${designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")}</p>`:""}<h5>How we'll know</h5><p>Use it for two weeks and notice the hours again. Stu will check in by ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
  ${quoteHTML()}
  <div class="plan-foot"><span>Be Outside LLC · Learning design, technology &amp; AI consulting · beoutside.life</span><span>Estimates, not promises.</span></div>`;
- const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Sent to the client ${new Date(A.emailedAt).toLocaleString()}. Sending again sends a fresh copy and updates the sheet.`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to the sheet ${new Date(A.sentAt).toLocaleString()}. Saving again updates the same entry.`}else{st.textContent="";st.className="status"}mailLabel();
+ const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Sent to the client ${new Date(A.emailedAt).toLocaleString()}. Sending again sends a fresh copy and updates the sheet.${FAC?" Done with this client? Press New client before the next one.":""}`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to the sheet ${new Date(A.sentAt).toLocaleString()}. Saving again updates the same entry.${FAC?" Done with this client? Press New client before the next one.":""}`}else{st.textContent="";st.className="status"}mailLabel();
 }
 function planText(){const s=totals();const L=[`BE OUTSIDE · OUR PLAN · ${A.org.trim()||A.who.trim()}`,`${hrs(s.total)} hours a week listed · about ${hrs(s.back)} could come back (${hrs(Math.round(s.back*s.weeks))} a ${aud(A.audience).yearLabel})`,"","TASKS",...ranked().map(t=>`- ${t.name.trim()} · ${hrs(num(t.hours))} h/wk · ${band(t).label}${wonBack(t)?` · Tool idea: ${ideaFor(t.name,A.audience)}`:""}`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,...(r.new_workflow?["The better workflow:",r.new_workflow]:[]),...(r.templates_to_make?[`Templates to make: ${r.templates_to_make}`]:[]),...(r.tool_instructions?["AI instructions:",r.tool_instructions]:[]))});
@@ -800,14 +812,14 @@ function quoteText(){const q=quote();if(!q.items.length)return [];
 
 /* ---------- facilitator ---------- */
 function confirmTwice(b,label,fn){if(sure!==b){sure=b;const old=b.textContent;b.textContent=label;setTimeout(()=>{if(sure===b){sure=null;b.textContent=old}},3000);return}sure=null;fn()}
-function reset(){A=blank();save();history.replaceState(null,"",location.pathname+(FAC?"#facilitator":""));$("#handoff").classList.remove("on");boot()}
+function reset(){A=blank();save();$("#leftover").hidden=true;history.replaceState(null,"",location.pathname+(FAC?"#facilitator":""));$("#handoff").classList.remove("on");boot()}
 $("#newClient").addEventListener("click",()=>confirmTwice($("#newClient"),"Tap again: clear for a new client",()=>{$("#newClient").textContent="New client";reset()}));
 $("#saveSession").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(A,null,2)],{type:"application/json"}));a.download=`be-outside-${(A.org||A.who||"session").replace(/[^a-z0-9]+/gi,"-").toLowerCase()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $("#openSession").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&Array.isArray(d.tasks)){A=load(d);save();boot()}}catch(err){}};r.readAsText(f);e.target.value=""});
 
 /* ---------- navigation ---------- */
 const SCENES=[
- ["The Time Audit walkthrough","Find the hours. <em>Build the flow.</em>","List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. About 20 minutes, no technical background needed."],
+ ["The Time Audit walkthrough","Find the hours. <em>Build the flow.</em>","List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. The audit takes about 20 minutes, and the rest of our 90-minute session goes to building. No technical background needed."],
  ["Stop 2 · Choose","See the whole <em>landscape.</em>","From up here you can see which tasks are worth the climb, and which should stay human."],
  ["Stop 3 · Build","Build it <em>together.</em>","One task, one step, one workflow you can use this week."],
  ["Stop 4 · Use the time","Now, <em>get outside.</em>","Decide where the time goes before it fills up with more work."],
@@ -838,6 +850,8 @@ $$(".stop").forEach(b=>b.addEventListener("click",()=>{const g=+b.dataset.go;if(
 let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(A.i===2&&SK)SK.fit()},150)}).observe(document.body);
 function boot(){bindTop();show(Math.min(A.i,A.i===2&&!focusTask()?1:A.i))}
 boot();
+checkLeftover();
+$("#leftoverOk").addEventListener("click",()=>{$("#leftover").hidden=true});
 }
 </script>
 </body>

@@ -1,14 +1,34 @@
 # beoutside.life
 
-The public website for Be Outside LLC.
+The website for Be Outside LLC. Netlify publishes the `main` branch to beoutside.life. Each production deploy uses Netlify credits, so changes are batched on the `field-walk` branch and merged into `main` together.
 
-- `index.html`: the whole page (text, styles, and the small bit of script).
-- `images/`: the photos used on the page.
-- `time-audit/`: the Time Audit tool (beoutside.life/time-audit/). To change the scoring percentages, example tasks, or the "What will you do with the time?" choices, edit `time-audit/config.js`. Add `#facilitator` to the address to combine a group's files. Make one group per engagement; **Save group file** downloads the whole group as one file, which is the lasting copy (the browser also remembers groups, but only on that one computer). **Open group file** brings a group back on any computer. The home page links to it from the menu, the fourth service card, and the "Where does your week go?" section. Participants can leave an optional email for a follow-up, and finish by pressing **Send to Stu**, which adds their answers to Stu's Google Sheet and clears them from their device; they see their results on screen but get no print or export buttons. The Sheet's script and setup steps are in `time-audit/sheet/`. If `sendTo.url` in `config.js` is ever emptied, the Send button disappears and Print and Export come back.
-- `netlify.toml`: tells Netlify to publish this folder as-is (no build step).
+## Public pages
 
-Netlify is linked to this repo, so anything saved to the `main` branch goes live on beoutside.life within a minute or two.
+- `index.html`: the homepage (text, styles and a little script). Shared styles are in `css/site.css`.
+- `pricing.js`: every price, used by the homepage Pricing section and the client session. Edit prices and the founding client offer here. Update `founding.spotsLeft` by hand as founding clients sign.
+- `404.html`: the page shown for a broken link.
+- `images/`: photos. Pages use the `.webp` copies. The `.jpg` copies are kept for share previews (`og:image`).
+- `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest`: the leaf icon. Its source is `favicon.svg`.
 
-The contact form uses Netlify Forms. Submissions appear in Netlify under **Forms**, where you can turn on email notifications.
+The contact form uses Netlify Forms. Submissions appear in Netlify under **Forms**. Email alerts are set under **Forms → Form notifications**.
 
-The learning app (Next.js) lives in its own separate project; it is not part of this site.
+## Unlisted pages
+
+These open from a direct link (job applications and the like), but nothing public links to them and search engines are told to skip them (`noindex` on the page and in `netlify.toml`):
+
+- `portfolio/`: learning design portfolio. Shared photos come from `/images/`; `portfolio/img/` holds the portfolio's own screenshots.
+- `experiences/`: outdoor experiences.
+- `trail-walk/`: the free Trail Walk film, lessons and PDFs in `trail-walk/downloads/`.
+
+## Client session (private)
+
+- `session/`: Stu's facilitated Time Audit session at beoutside.life/session/. It sits behind a password, enforced by `netlify/edge-functions/session-auth.js` using the `SESSION_LOGIN` environment variable in Netlify (name:password). The same function serves `session/key.js` from `SESSION_MAIL_KEY`, which lets the session email a client their plan.
+- `session/config.js`: scoring, the three settings (business, school, homeschool), example tasks, kinds of work, team sizes and the Sheet address.
+- `session/sketch.js`: the sketch pad.
+- `session/sheet/`: the Google Apps Script that receives sessions, saves them to the Sheet and sends the client email. Setup steps are in `session/sheet/SETUP.md`.
+
+Old links to `/time-audit/` and `/field-walk/` go to the homepage contact form. `/session/classic/` goes to `/session/`.
+
+## Build
+
+`netlify.toml` runs `node scripts/make-headers.js`. It hides `/session/` if `SESSION_LOGIN` isn't set, and removes any stale `session/key.js` file. There is no other build step.

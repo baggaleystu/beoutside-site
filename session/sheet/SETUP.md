@@ -1,7 +1,8 @@
-# Connect the Time Audit to your Google Sheet
+# Connect the client session to your Google Sheet
 
 This takes about 5 minutes and you only do it once. When it's done, every
-participant who presses **Send to Stu** shows up in your Sheet.
+session you save or send at beoutside.life/session/ shows up in your Sheet,
+and **Send to client** can email the plan.
 
 ## 1. Make the Sheet
 
@@ -21,9 +22,13 @@ participant who presses **Send to Stu** shows up in your Sheet.
 2. Google asks for permission. Click **Review permissions** and choose your account.
 3. You'll see "Google hasn't verified this app." That's expected, because it's
    your own script. Click **Advanced**, then **Go to Time Audit receiver**, then **Allow**.
-4. Go back to the Sheet. It now has three tabs: **Summary**, **Participants** and **Tasks**.
-   Until the first participant sends their answers, **Summary** says
-   "Waiting for the first response."
+4. Go back to the Sheet. It now has five tabs: **Summary**, **Insights**,
+   **Participants**, **Tasks** and **Designs**. Until the first session is
+   saved, **Summary** says "Waiting for the first response."
+5. To let the session email clients, run **setupEmail** once and allow the
+   new permissions. It creates the email key; put the same key in Netlify as
+   `SESSION_MAIL_KEY`. Don't run **rotateEmailKey** unless the key leaks,
+   because it makes the key in Netlify stop working.
 
 ## 4. Turn it on
 
@@ -45,39 +50,41 @@ sendTo: {
   url: "https://script.google.com/macros/s/…/exec",
 ```
 
-The **Send to Stu** button appears once that's saved and the site is updated.
+Saving and sending work once that address is saved and the site is updated.
 
 ## Test it
 
-Open the Time Audit, add one task, and press **Send to Stu**. A row should
-appear in the **Tasks** tab within a few seconds. Delete the test rows
-afterward from both **Participants** and **Tasks**.
+Log in at beoutside.life/session/, add one task, build it, and on the last
+step press **Save without sending** (or send the plan to yourself). Rows
+should appear in **Participants**, **Tasks** and **Designs** within a few
+seconds, and a sketch, if you drew one, in the Drive folder
+**Be Outside sketches**. Delete the test rows afterward.
 
 ## Using the Sheet
 
-- **Summary** totals every organization and lists the biggest time drains
-  across all your groups. It updates on its own.
-- **Participants** has one row per person; **Tasks** has one row per task.
-  Use **Data → Create a filter** to look at one organization.
-- To chart anything, select a table and choose **Insert → Chart**.
-- Sending again from the same device replaces that person's earlier rows,
+- **Summary** totals every organization and lists the biggest time drains.
+- **Insights** groups the work by kind, setting, mistake cost and team size,
+  shows where the time hides in workflows, and lists check-ins coming due.
+- **Participants** has one row per client, **Tasks** one row per task, and
+  **Designs** one row per tool or workflow you built together.
+- Use **Data → Create a filter** to look at one organization, and
+  **Insert → Chart** to chart a table.
+- Saving again from the same device replaces that client's earlier rows,
   so nothing is counted twice.
 
-## Links for each group
+## Links that pick the setting
 
-Give each group a link that fills in their organization and audience, so
-their rows line up in the Sheet:
+Add `?for=` to open the session with a setting already chosen:
 
 ```
-https://beoutside.life/time-audit/?org=Ridgeview%20Elementary&for=school
-https://beoutside.life/time-audit/?org=Valley%20Landscaping&for=business
+https://beoutside.life/session/?for=business
+https://beoutside.life/session/?for=school
+https://beoutside.life/session/?for=homeschool
 ```
-
-Use `%20` for spaces. `for` is `school` or `business`.
 
 ## If you change the script later
 
 Paste the new code, save, run **setup** again (your responses are kept),
 then **Deploy → Manage deployments**, click the
 pencil, set **Version: New version**, and **Deploy**. The address stays the
-same, so the tool doesn't need changing.
+same, so the session doesn't need changing.

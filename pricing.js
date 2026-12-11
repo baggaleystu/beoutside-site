@@ -24,7 +24,7 @@ window.BO_PRICING = {
     kit:   "Training materials",
   },
   items: [
-    { id: "session",  group: "start", name: "Time Audit working session", desc: "90 minutes with your team: find the hours, choose one task, build the first piece together. Credited toward a build booked within 30 days.", price: 350, founding: 250 },
+    { id: "session",  group: "start", name: "Time Audit working session", desc: "90 minutes with your team: a 20-minute audit to find the hours, then we choose one task and build the first piece together. Credited toward a build booked within 30 days.", price: 350, founding: 250 },
     { id: "starter",  group: "build", pick: "build", short: "Starter · one workflow", name: "Workflow build · starter", desc: "One workflow: AI instructions, a better workflow, or both, plus templates and a two-week check-in.", price: 1500, founding: 1050 },
     { id: "team",     group: "build", pick: "build", short: "Team · up to three workflows", name: "Workflow build · team", desc: "Up to three workflows, or one small custom tool, with a check-in for each.", range: [3500, 5000], foundingRange: [2450, 3500] },
     { id: "app",      group: "build", pick: "build", short: "Custom app or tool", name: "Custom app or tool", desc: "A tool built for one job your people do every week. Scoped together, then quoted.", from: 6000, foundingFrom: 4200 },
