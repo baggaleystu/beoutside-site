@@ -10,7 +10,7 @@ window.TIME_AUDIT_CONFIG = {
 
   // ── Scoring ────────────────────────────────────────────────
   // AI-fit score = repeats + mistake cost + energy drain (0–6).
-  // "How critical is getting it right?": low stakes scores high, critical scores 0.
+  // "Checked before it goes out?": No scores high, Always scores 0.
   scoring: {
     repetitive: { yes: 2, somewhat: 1, no: 0 },
     risk: { easy: 2, check: 1, serious: 0 },
@@ -25,6 +25,15 @@ window.TIME_AUDIT_CONFIG = {
       { min: 3, key: "possible", label: "Possible",           winBack: 0.25 },
       { min: 0, key: "human",    label: "Keep it human",      winBack: 0.00 },
     ],
+  },
+
+  // ── "Checked before it goes out?" ─────────────────────────
+  // Each task starts with a guess from its name. Words in "always" set it to
+  // Always (scores like a high-stakes task); words in "no" set it to No.
+  // Anything else starts at Sometimes. Tapping a choice overrides the guess.
+  reviewGuess: {
+    always: ["iep", "504", "report card", "grades", "transcript", "contract", "legal", "payroll", "invoice", "billing", "tax", "medical", "health", "safety", "compliance", "discipline", "incident", "evaluation", "hr ", "hiring"],
+    no:     ["social", "post", "brainstorm", "idea", "agenda", "meeting notes", "outline", "practice"],
   },
 
   // ── Audiences ──────────────────────────────────────────────

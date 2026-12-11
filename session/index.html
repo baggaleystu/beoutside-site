@@ -90,6 +90,8 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 .catsel{min-height:42px;padding:8px 10px;font-size:14px;background:var(--card);max-width:220px}
 
 .rates p{font-size:13px;font-weight:600;color:var(--forest);margin-bottom:6px}
+.rates .seg.mini button{min-height:40px;padding:6px 12px;font-size:13px}
+.rates .guess{font-weight:400;color:var(--muted)}
 @media (max-width:760px){.task-top{grid-template-columns:minmax(0,1fr) 92px 40px}.rates .seg button{padding:8px 10px}}
 .tally{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--muted)}
 .tally b{color:var(--forest)}
@@ -500,7 +502,9 @@ const hrs=n=>!n?"0":(n>=10?Math.round(n):Math.round(n*10)/10).toLocaleString("en
 const pad2=n=>String(n).padStart(2,"0");
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9/ ]+/g," ").replace(/\s+/g," ").trim();
 const YN=["yes","somewhat","no"],YNL={yes:"Yes",somewhat:"Somewhat",no:"No"};
-const RISK=["easy","check","serious"],RISKL={easy:"Low stakes",check:"Worth a check",serious:"Critical"};
+const RISK=["easy","check","serious"],RISKL={easy:"No",check:"Sometimes",serious:"Always"},RISKS={easy:"Not usually reviewed",check:"Sometimes reviewed",serious:"Always reviewed"};
+const RG=CFG.reviewGuess||{always:[],no:[]};
+function guessRisk(name){const n=" "+String(name||"").toLowerCase()+" ";if(!n.trim())return "check";if((RG.always||[]).some(w=>n.includes(w)))return "serious";if((RG.no||[]).some(w=>n.includes(w)))return "easy";return "check"}
 const CATS=CFG.categories||[{key:"other",label:"Other",words:[]}];
 const catFor=name=>{const n=" "+norm(name)+" ";for(const c of CATS)for(const w of c.words)if(n.includes(w.toLowerCase()))return c.key;return "other"};
 const catOf=t=>t.cat||catFor(t.name),catLabel=k=>(CATS.find(c=>c.key===k)||CATS.at(-1)).label;
@@ -533,7 +537,7 @@ function guideFor(t,d){const text=norm(((d&&d.steps[d.picked])||"")+" "+(t?t.nam
 /* ---------- state ---------- */
 const blank=()=>({next:[],founding:true,favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
 const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:"",kind:"both",newFlow:"",templates:"",sketchImg:""});
-const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,risk:RISK.includes(t.risk)?t.risk:({no:"easy",somewhat:"check",yes:"serious"}[t.humanTouch]||null),cat:CATS.some(c=>c.key===t.cat)?t.cat:""});
+const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,risk:RISK.includes(t.risk)?t.risk:({no:"easy",somewhat:"check",yes:"serious"}[t.humanTouch]||guessRisk(t.name)),riskSet:t.riskSet!=null?!!t.riskSet:RISK.includes(t.risk),cat:CATS.some(c=>c.key===t.cat)?t.cat:""});
 function load(raw){const b=blank();if(!raw||typeof raw!=="object")return b;const a=Object.assign(b,raw);a.audience=CFG.audiences[a.audience]?a.audience:AUD_ORDER[0];a.tasks=Array.isArray(a.tasks)?a.tasks.map(cleanTask):[];a.designs=a.designs&&typeof a.designs==="object"?a.designs:{};a.timeChoices=Array.isArray(a.timeChoices)?a.timeChoices.map(String):[];a.i=Math.min(+a.i||0,4);a.max=Math.min(+a.max||0,4);return a}
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 let A=load(read(KEY));
@@ -573,12 +577,12 @@ function renderTasks(){
   <input class="field" data-tf="hours" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(t.hours)}" placeholder="Hrs/week" aria-label="Hours a week for task ${k+1}">
   <button class="x" type="button" data-del="${t.id}" aria-label="Remove task ${k+1}">×</button></div>
   <div class="rates"><div><p>Repeats the same way?</p><div class="seg">${segHTML("repetitive",YN,YNL,t.repetitive,t.id)}</div></div>
-  <div><p>How critical is getting it right?</p><div class="seg">${segHTML("risk",RISK,RISKL,t.risk,t.id)}</div></div>
+  <div class="rv"><p>Checked before it goes out? <span class="guess"${t.riskSet?" hidden":""}>· our guess</span></p><div class="seg mini">${segHTML("risk",RISK,RISKL,t.risk,t.id)}</div></div>
   <div><p>How draining? (1 low – 5 high)</p><div class="seg">${segHTML("energy",[1,2,3,4,5],{1:"1",2:"2",3:"3",4:"4",5:"5"},t.energy,t.id)}</div></div>
   <div><p>Kind of work</p><select class="field catsel" data-cat="${t.id}" aria-label="Kind of work for task ${k+1}">${CATS.map(c=>`<option value="${c.key}"${catOf(t)===c.key?" selected":""}>${esc(c.label)}</option>`).join("")}</select></div></div></div>`).join("");
  $$("#tasks .catsel").forEach(sel=>sel.addEventListener("change",()=>{const t=A.tasks.find(x=>x.id===sel.dataset.cat);t.cat=sel.value;save()}));
- $$("#tasks [data-tf]").forEach(inp=>inp.addEventListener("input",()=>{const t=A.tasks.find(x=>x.id===inp.closest(".task").dataset.id);t[inp.dataset.tf]=inp.dataset.tf==="hours"?(inp.value===""?"":parseFloat(inp.value)):inp.value;save();tally();gate();if(inp.dataset.tf==="name"){renderStarters();const sel=inp.closest(".task").querySelector(".catsel");if(sel&&!t.cat)sel.value=catFor(t.name)}}));
- $$("#tasks .seg button").forEach(b=>b.addEventListener("click",()=>{const t=A.tasks.find(x=>x.id===b.dataset.t);t[b.dataset.f]=b.dataset.f==="energy"?+b.dataset.v:b.dataset.v;save();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));tally();gate()}));
+ $$("#tasks [data-tf]").forEach(inp=>inp.addEventListener("input",()=>{const t=A.tasks.find(x=>x.id===inp.closest(".task").dataset.id);t[inp.dataset.tf]=inp.dataset.tf==="hours"?(inp.value===""?"":parseFloat(inp.value)):inp.value;save();tally();gate();if(inp.dataset.tf==="name"){if(!t.riskSet){t.risk=guessRisk(t.name);save();inp.closest(".task").querySelectorAll('[data-f="risk"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===t.risk));tally();gate()}renderStarters();const sel=inp.closest(".task").querySelector(".catsel");if(sel&&!t.cat)sel.value=catFor(t.name)}}));
+ $$("#tasks .seg button").forEach(b=>b.addEventListener("click",()=>{const t=A.tasks.find(x=>x.id===b.dataset.t);t[b.dataset.f]=b.dataset.f==="energy"?+b.dataset.v:b.dataset.v;if(b.dataset.f==="risk"){t.riskSet=true;const gs=b.closest(".rv").querySelector(".guess");if(gs)gs.hidden=true}save();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));tally();gate()}));
  $$("#tasks .x").forEach(b=>b.addEventListener("click",()=>{A.tasks=A.tasks.filter(t=>t.id!==b.dataset.del);delete A.designs[b.dataset.del];if(A.focus===b.dataset.del)A.focus="";save();renderTasks();renderStarters();gate()}));
  tally();
 }
@@ -654,7 +658,7 @@ function bindReorder(d){const list=$("#steps");
    g.addEventListener("pointermove",onMove);g.addEventListener("pointerup",onUp);g.addEventListener("pointercancel",onUp)})})}
 $("#addStep").addEventListener("click",()=>{const d=D();if(d.steps.length<10){d.steps.push("");save();renderSteps();$$("#steps input").pop().focus()}});
 function renderPlaybook(){const d=D(),g=guideFor(focusTask(),d),pb=$("#playbook");pb.hidden=d.picked<0;pb.innerHTML=`<p class="pt">From the playbook · ${esc(g.name)}</p><p><b>Where AI helps:</b> ${esc(g.ai)}<br><b>What stays with people:</b> ${esc(g.human)}</p>`;
- $("#guard").placeholder=g.human;$("#format").placeholder="Format ("+g.format.toLowerCase()+")"}
+ $("#guard").placeholder=g.human;{const ft=focusTask(),lab=document.querySelector('label[for="guard"]');if(lab)lab.textContent=ft&&ft.risk==="serious"?"This task is always reviewed. What must a person check before it's used?":"What must a person always check before it's used?"}$("#format").placeholder="Format ("+g.format.toLowerCase()+")"}
 const SETW={business:"part of a small business or team",school:"an educator in a school or district",homeschool:"a homeschool parent or part of a homeschool co-op"};
 function buildPrompt(){const t=focusTask(),d=D(),g=guideFor(t,d),st=real(d),pk=st.find(s=>s.i===d.picked);
  const L=[`You are my assistant for one recurring task: ${t?t.name.trim():"[task]"}.`,`I'm ${SETW[A.audience]||"a professional"}${A.org.trim()?` at ${A.org.trim()}`:""}.${num(t&&t.hours)?` This takes about ${hrs(num(t.hours))} hours a week now.`:""}`];
@@ -729,7 +733,7 @@ function designRow({t,d}){const st=real(d),pk=st.find(s=>s.i===d.picked),g=guide
  similar_process:(d.rem||"").trim(),why_it_takes_long:(d.w1||"").trim(),tool_instructions:hasAI(d)?d.prompt||"":"",tests_done:Object.values(d.checks||{}).filter(Boolean).length,test_notes:(d.testNotes||"").trim(),pilot:"",time_goes_to:timePlan(),protect_the_time:"",
  build_kind:KINDS[kindOf(d)],new_workflow:hasFlow(d)?(d.newFlow||"").trim():"",templates_to_make:hasFlow(d)?(d.templates||"").trim():"",category:catLabel(catOf(t)),steps:f.steps,handoffs:f.hand,steps_waiting_hours:f.wh,steps_waiting_days:f.wd,baseline_minutes:d.base===""||d.base==null?"":num(d.base),follow_up_by:isoDay(followUp())}}
 function taskRow(t){const b=band(t),sc=score(t),w=wonBack(t);return{audit_id:A.id,name_or_role:A.who.trim(),organization:A.org.trim(),audience:A.audience,task:t.name.trim(),hours_per_week:num(t.hours),energy_drain:t.energy||"",repetitive:t.repetitive||"",human_touch:"",ai_fit_score:sc==null?"":sc,verdict:b?b.label:"Not scored",hours_won_back_per_week:Math.round(w*100)/100,tool_idea:t.name.trim()&&w>0?ideaFor(t.name,A.audience):"",time_plan:timePlan(),
- category:catLabel(catOf(t)),mistake_cost:t.risk?RISKL[t.risk]:"",team_size:A.size||""}}
+ category:catLabel(catOf(t)),mistake_cost:t.risk?RISKS[t.risk]:"",team_size:A.size||""}}
 function sketchList(){return builtDesigns().flatMap(imagesOf).slice(0,3).map(im=>({task:im.key,jpeg:im.src().split(",")[1]}))}
 function payload(){const s=totals(),rows=named().filter(t=>t.name.trim()||num(t.hours)).map(taskRow);
  return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp()),favorite_work:(A.favorite||"").trim(),next_steps:chosen().map(it=>it.name).join("; "),founding_client:chosen().length?(useF()?"yes":"no"):"",quote_total:quote().total||""},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
