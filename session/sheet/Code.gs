@@ -267,6 +267,13 @@ function setupEmail() {
   Logger.log("Paste this into Netlify as SESSION_MAIL_KEY:\n" + key);
 }
 
+// Run this if the key might have been seen by someone else: it makes a
+// new key right away (the old one stops working) and prints the new one.
+function rotateEmailKey() {
+  PropertiesService.getScriptProperties().deleteProperty("EMAIL_KEY");
+  setupEmail();
+}
+
 function sendClientEmail(data, sketches) {
   var want = PropertiesService.getScriptProperties().getProperty("EMAIL_KEY");
   if (!want || typeof data.key !== "string" || data.key !== want) {

@@ -1,5 +1,7 @@
 // Runs on every Netlify deploy (see netlify.toml).
-// Puts /session/ (Stu's client walkthrough) behind a password.
+// Hides /session/ if no login is set. The password check itself is done by
+// the edge function in netlify/edge-functions/session-auth.js, because
+// Netlify's free plan ignores Basic-Auth rules in _headers.
 // The password lives only in Netlify: Site configuration > Environment
 // variables > SESSION_LOGIN, written as  name:password  (for example
 // stu:some-long-phrase). It is never stored in this repository.
@@ -15,14 +17,7 @@ if (/^[^:\s]+:\S{8,}$/.test(login)) {
   console.log("make-headers: SESSION_LOGIN is not set (or too short), so /session/ is hidden.");
 }
 
-// The email key lets the session page ask Stu's Sheet script to email a
-// client. It lives only in Netlify (SESSION_MAIL_KEY) and in the script's
-// private settings, and is written here only when /session/ is locked,
-// so it's never public. Without it, the email button stays off.
-const mailKey = (process.env.SESSION_MAIL_KEY || "").trim();
-if (/^[^:\s]+:\S{8,}$/.test(login) && /^[A-Za-z0-9_-]{24,80}$/.test(mailKey)) {
-  fs.writeFileSync("session/key.js", `window.BO_MAIL_KEY=${JSON.stringify(mailKey)};\n`);
-  console.log("make-headers: client email is on.");
-} else {
-  console.log("make-headers: SESSION_MAIL_KEY is not set, so client email is off.");
-}
+// The client-email key is no longer written into the site. The edge
+// function (netlify/edge-functions/session-auth.js) hands it out only
+// after a correct login. Remove any copy left from an older build.
+try { fs.unlinkSync("session/key.js"); } catch (e) {}
