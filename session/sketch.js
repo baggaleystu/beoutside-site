@@ -12,23 +12,53 @@
   // and how it blends. Speed is page px per millisecond (about 0–4).
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var TOOLS = {
+    eraser: { label: "Eraser", width: function (p) { return 22 + p * 36; }, alpha: function () { return 1; }, erase: true, taper: 0 },
     // graphite: pressure darkens and widens, speed lightens, a lean shades wide
-    pencil: { label: "Pencil", width: function (p, t, v) { return (1.3 + p * 2.6) * (1 + t * 6) * clamp(1.08 - v * 0.12, 0.8, 1.08); },
+    pencil: { label: "Pencil", width: function (p, t, v) { return (1.4 + p * 2.8) * (1 + t * 7) * clamp(1.08 - v * 0.12, 0.8, 1.08); },
               alpha: function (p, t, v) { return clamp(0.55 + p * 0.45 - v * 0.08, 0.3, 0.95) * (1 - t * 0.45); }, grain: 0.45, taper: 8 },
-    // fountain pen: thick when slow, thin when fast, tapered ends
-    pen:    { label: "Pen", width: function (p, t, v) { return (3 + p * 7) * clamp(1.3 - v * 0.42, 0.42, 1.3); },
-              alpha: function () { return 1; }, taper: 22 },
-    // felt marker: even width, see-through, darker where strokes overlap
-    marker: { label: "Marker", width: function (p) { return 14 + p * 5; }, alpha: function () { return 0.5; }, multiply: true, taper: 0 },
-    // watercolor: soft wash with a darker wet edge; slow strokes lay down more pigment
-    water:  { label: "Watercolor", width: function (p, t, v) { return (26 + p * 38) * clamp(1.2 - v * 0.18, 0.75, 1.2); },
-              alpha: function (p, t, v) { return clamp(0.2 + p * 0.08 - v * 0.03, 0.12, 0.3); }, multiply: true, wet: true, ragged: true, taper: 34 },
-    eraser: { label: "Eraser", width: function (p) { return 20 + p * 34; }, alpha: function () { return 1; }, erase: true, taper: 0 },
+    // fountain pen: big and round when slow, hairline when fast
+    pen:    { label: "Fountain pen", width: function (p, t, v) { return (1.6 + 30 * Math.exp(-v * 1.25)) * (0.65 + 0.7 * p); },
+              alpha: function () { return 1; }, taper: 26 },
+    // fineliner: thin and even
+    fine:   { label: "Fineliner", width: function (p) { return 2.4 + p * 1.2; }, alpha: function () { return 1; }, taper: 4 },
+    // marker: thick, bright, nearly opaque, darker where it overlaps
+    marker: { label: "Marker", width: function (p, t, v) { return (20 + p * 12) * clamp(1.08 - v * 0.07, 0.85, 1.08); }, alpha: function () { return 0.94; }, multiply: true, taper: 0 },
+    // watercolor: blotchy stamps of pigment that pool where you slow down
+    water:  { label: "Watercolor", width: function (p, t, v) { return (44 + p * 48) * clamp(1.15 - v * 0.12, 0.75, 1.15); }, stamp: true, multiply: true },
+    // ruler: a perfectly straight line
+    line:   { label: "Ruler line", width: function () { return 3.2; }, alpha: function () { return 1; }, taper: 0, straight: true },
   };
+  var ORDER = ["eraser", "pencil", "pen", "fine", "marker", "water", "line"];
   var COLORS = [
-    ["#3B3A36", "Graphite"], ["#1E2820", "Ink"], ["#2C3A35", "Forest"], ["#667D6B", "Sage"],
-    ["#AE6E57", "Clay"], ["#D6A54A", "Sun"], ["#4F7FA8", "River"], ["#9C4A63", "Berry"],
+    ["#1F2421", "Ink"], ["#2F49E8", "Blue"], ["#59D63E", "Green"], ["#E2379A", "Pink"],
+    ["#AE6E57", "Clay"], ["#667D6B", "Sage"], ["#D6A54A", "Sun"], ["#6A1340", "Maroon"],
   ];
+
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // Soft, blotchy pigment stamps for the watercolor brush.
+  var BLOTS = (function () {
+    var out = [];
+    for (var v = 0; v < 4; v++) {
+      var N = 128, c = document.createElement("canvas"); c.width = c.height = N;
+      var g = c.getContext("2d"), im = g.createImageData(N, N), R = rng(17 + v * 31);
+      var G = 9, grid = []; for (var i = 0; i < G * G; i++) grid.push(R());
+      var noise = function (x, y) {
+        var gx = x * (G - 1), gy = y * (G - 1), x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0;
+        var at = function (a, b) { return grid[Math.min(G - 1, b) * G + Math.min(G - 1, a)]; };
+        fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        return (at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy) + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy;
+      };
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var dx = x / N - 0.5, dy = y / N - 0.5, r = Math.sqrt(dx * dx + dy * dy) * 2;
+        var n = noise(x / N, y / N), edge = 0.78 + (n - 0.5) * 0.42;           // ragged rim
+        var a = r > edge ? 0 : Math.pow(1 - r / edge, 0.3) * (0.5 + 0.5 * n);
+        im.data[(y * N + x) * 4 + 3] = Math.round(clamp(a, 0, 1) * 255);
+      }
+      g.putImageData(im, 0, 0); out.push(c);
+    }
+    return out;
+  })();
 
   // A small paper-grain tile used to give the pencil its texture.
   var grainTile = (function () {
@@ -111,35 +141,48 @@
     var bw = Math.min(scratch.width - bx, Math.ceil((b[2] - b[0]) * k + 2 * pad));
     var bh = Math.min(scratch.height - by, Math.ceil((b[3] - b[1]) * k + 2 * pad));
     if (bw <= 0 || bh <= 0) return;
-    var S = resample(P), o = outline(S, T, k);
     var g = scratch.getContext("2d");
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.filter = "none";
     g.clearRect(bx, by, bw, bh);
-    g.fillStyle = s.c || "#000"; g.strokeStyle = s.c || "#000"; g.lineJoin = "round"; g.lineCap = "round";
-    fillOutline(g, S, o, k);
-    if (T.grain) {
-      var tl = 0; S.forEach(function (q) { tl += q[3]; }); tl /= S.length;
-      g.globalCompositeOperation = "destination-out"; g.globalAlpha = Math.min(0.85, T.grain + tl * 0.3);
-      g.fillStyle = g.createPattern(grainTile, "repeat"); g.fillRect(bx, by, bw, bh);
+    var S = T.straight ? [P[0], P[P.length - 1]].map(function (q) { return [q[0], q[1], 0.5, 0, 0]; }) : resample(P);
+    if (T.straight && S.length === 2) {           // a few points along the line so the outline has a direction
+      var a0 = S[0], a1 = S[1]; S = []; for (var i = 0; i <= 8; i++) { var t = i / 8; S.push([a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t, 0.5, 0, 0]); }
     }
-    var ap = 0, at = 0, av = 0; S.forEach(function (q) { ap += q[2]; at += q[3]; av += q[4]; });
-    var alpha = T.alpha(ap / S.length, at / S.length, av / S.length);
+    var alpha = 1;
+    if (T.stamp) {
+      // watercolor: pigment stamps, more of them (darker) where the stroke slowed
+      var R = rng(Math.round(P[0][0] * 13 + P[0][1] * 7)), dist = 0, next = 0;
+      for (var j = 0; j < S.length; j++) {
+        if (j) dist += Math.hypot(S[j][0] - S[j - 1][0], S[j][1] - S[j - 1][1]);
+        var w = T.width(S[j][2], S[j][3], S[j][4]);
+        if (dist < next && j !== S.length - 1) continue;
+        next = dist + Math.max(2.5, w * 0.09);
+        var sz = w * k * (0.9 + R() * 0.3), ang = R() * Math.PI * 2;
+        g.globalAlpha = clamp(0.07 + 0.2 * Math.exp(-S[j][4] * 0.9), 0.06, 0.27) * (0.75 + 0.45 * S[j][2]);
+        g.save(); g.translate(S[j][0] * k + (R() - 0.5) * w * k * 0.08, S[j][1] * k + (R() - 0.5) * w * k * 0.08); g.rotate(ang);
+        g.drawImage(BLOTS[Math.floor(R() * BLOTS.length)], -sz / 2, -sz / 2, sz, sz); g.restore();
+      }
+      g.globalAlpha = 1; g.globalCompositeOperation = "source-in"; g.fillStyle = s.c || "#000"; g.fillRect(bx, by, bw, bh);
+      g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.18; g.fillStyle = g.createPattern(grainTile, "repeat"); g.fillRect(bx, by, bw, bh);
+      alpha = 0.96;
+    } else {
+      var o = outline(S, T, k);
+      g.fillStyle = s.c || "#000"; g.strokeStyle = s.c || "#000"; g.lineJoin = "round"; g.lineCap = "round";
+      fillOutline(g, S, o, k);
+      if (T.grain) {
+        var tl = 0; S.forEach(function (q) { tl += q[3]; }); tl /= S.length;
+        g.globalCompositeOperation = "destination-out"; g.globalAlpha = Math.min(0.85, T.grain + tl * 0.3);
+        g.fillStyle = g.createPattern(grainTile, "repeat"); g.fillRect(bx, by, bw, bh);
+      }
+      var ap = 0, at = 0, av = 0; S.forEach(function (q) { ap += q[2]; at += q[3]; av += q[4]; });
+      alpha = T.alpha(ap / S.length, at / S.length, av / S.length);
+    }
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = alpha;
     ctx.globalCompositeOperation = T.erase ? "destination-out" : T.multiply ? "multiply" : "source-over";
-    if (T.wet) {
-      // soft body…
-      ctx.globalAlpha = alpha; ctx.filter = "blur(" + (2.6 * k).toFixed(2) + "px)";
-      ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh);
-      // …and the darker wet edge where the pigment pools
-      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.clearRect(bx, by, bw, bh);
-      g.lineWidth = Math.max(1.2, 3.2 * k); tracePath(g, shape(S, o, k)); g.stroke();
-      ctx.globalAlpha = Math.min(1, alpha * 1.6); ctx.filter = "blur(" + (0.9 * k).toFixed(2) + "px)";
-      ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh);
-    } else {
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh);
-    }
+    if (T.stamp) ctx.filter = "blur(" + (0.35 * k).toFixed(2) + "px)";
+    ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh);
     ctx.restore();
   }
 
@@ -168,36 +211,58 @@
 
   function hasInk(ops) { return visible(ops || []).length > 0; }
 
+
+  // Hand-drawn tool illustrations for the tray. --tip takes the current color.
+  var ART = {
+    eraser: '<svg viewBox="0 0 60 120"><rect x="6" y="14" width="48" height="26" rx="5" fill="#8C8C8A"/><rect x="6" y="36" width="48" height="84" rx="3" fill="#1B1B1B"/><rect x="6" y="36" width="48" height="6" fill="#2E2E2E"/></svg>',
+    pencil: '<svg viewBox="0 0 60 120"><path d="M30 6 L19 40 H41 Z" fill="#E3C796"/><path d="M30 6 L26.5 17 H33.5 Z" fill="var(--tip)"/><rect x="19" y="40" width="22" height="80" fill="#B9C4BC"/><rect x="19" y="40" width="7" height="80" fill="#A2AFA6"/><rect x="34" y="40" width="7" height="80" fill="#CDD6CF"/></svg>',
+    pen:    '<svg viewBox="0 0 60 120"><path d="M30 4 C37 18 41 30 41 44 H19 C19 30 23 18 30 4 Z" fill="#C9CCCC"/><path d="M30 4 L30 30" stroke="#6B6E6E" stroke-width="1.6"/><circle cx="30" cy="31" r="2.6" fill="#6B6E6E"/><path d="M30 4 L28 10 H32 Z" fill="var(--tip)"/><rect x="18" y="44" width="24" height="10" fill="#C9A24A"/><rect x="18" y="54" width="24" height="66" fill="#2A2C2B"/></svg>',
+    fine:   '<svg viewBox="0 0 60 120"><rect x="28" y="6" width="4" height="12" rx="1" fill="var(--tip)"/><path d="M24 18 H36 L38 34 H22 Z" fill="#D9D9D6"/><rect x="21" y="34" width="18" height="86" rx="2" fill="#262626"/><rect x="21" y="60" width="18" height="10" fill="var(--tip)" opacity=".85"/></svg>',
+    marker: '<svg viewBox="0 0 60 120"><path d="M24 8 L36 4 L38 22 H22 Z" fill="var(--tip)"/><rect x="14" y="22" width="32" height="14" rx="3" fill="#3B3B3B"/><rect x="11" y="36" width="38" height="84" rx="5" fill="#556B72"/><rect x="11" y="78" width="38" height="42" fill="#46595F"/></svg>',
+    water:  '<svg viewBox="0 0 60 120"><path d="M30 2 C40 16 42 30 38 44 H22 C18 30 20 16 30 2 Z" fill="var(--tip)" opacity=".9"/><path d="M30 2 C33 18 34 30 33 44" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/><rect x="21" y="44" width="18" height="16" fill="#BDBFBF"/><rect x="23" y="60" width="14" height="60" rx="3" fill="#3B2F45"/></svg>',
+    line:   '<svg viewBox="0 0 60 120"><rect x="8" y="10" width="26" height="110" rx="2" fill="#E2DED2"/><g stroke="#8C877A" stroke-width="1.4">' +
+            [16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104].map(function (y, i) { return '<line x1="8" y1="' + y + '" x2="' + (i % 2 ? 15 : 20) + '" y2="' + y + '"/>'; }).join("") +
+            '</g><rect x="38" y="20" width="12" height="100" rx="2" fill="#262626"/><path d="M41 20 L44 8 L47 20 Z" fill="var(--tip)"/></svg>',
+  };
+
   function create(root, opts) {
     opts = opts || {};
-    var ops = [], redo = [], tool = "pen", color = COLORS[1][0], penSeen = false, showSteps = false;
+    var ops = [], redo = [], tool = "pen", color = COLORS[1][0], penSeen = false, showSteps = false, custom = null;
     root.classList.add("sk");
+    var colorDots = function () {
+      var list = COLORS.slice(); if (custom) list.push([custom, "Your color"]);
+      return list.map(function (c) { return '<button type="button" class="sk-dot" data-color="' + c[0] + '" aria-label="' + c[1] + '" title="' + c[1] + '" aria-pressed="' + (c[0] === color) + '" style="--c:' + c[0] + '"></button>'; }).join("");
+    };
     root.innerHTML =
-      '<div class="sk-bar" role="toolbar" aria-label="Sketch tools">' +
-        '<div class="sk-group sk-tools">' + Object.keys(TOOLS).map(function (t) {
-          return '<button type="button" data-tool="' + t + '" aria-pressed="' + (t === tool) + '"><i class="nib nib-' + t + '"></i>' + TOOLS[t].label + "</button>";
-        }).join("") + "</div>" +
-        '<div class="sk-group sk-colors">' + COLORS.map(function (c) {
-          return '<button type="button" data-color="' + c[0] + '" aria-label="' + c[1] + '" title="' + c[1] + '" aria-pressed="' + (c[0] === color) + '" style="--c:' + c[0] + '"></button>';
-        }).join("") + "</div>" +
-        '<div class="sk-group sk-acts">' +
-          '<button type="button" data-act="undo" aria-label="Undo">↶</button><button type="button" data-act="redo" aria-label="Redo">↷</button>' +
-          '<button type="button" data-act="steps" aria-pressed="false">Steps</button>' +
-          '<button type="button" data-act="clear">Clear</button>' +
+      '<div class="sk-stage"><div class="sk-page">' +
+        '<canvas class="sk-ink"></canvas><canvas class="sk-live"></canvas><ol class="sk-steps" hidden></ol>' +
+        '<div class="sk-top">' +
+          '<button type="button" data-act="steps" aria-pressed="false" title="Show the steps you typed">Steps</button>' +
           '<button type="button" data-act="full" aria-pressed="false">Full screen</button>' +
+          '<button type="button" class="sk-ico" data-act="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -3)"/></svg></button>' +
+          '<button type="button" class="sk-ico" data-act="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0 0 12h2" transform="translate(0 -3)"/></svg></button>' +
         "</div>" +
       "</div>" +
-      '<div class="sk-stage"><div class="sk-page"><canvas class="sk-ink"></canvas><canvas class="sk-live"></canvas><ol class="sk-steps" hidden></ol></div></div>' +
+      '<div class="sk-tray">' +
+        '<div class="sk-trayrow"><span></span><div class="sk-dots" role="group" aria-label="Colors">' + colorDots() + '</div>' +
+          '<button type="button" class="sk-ico sk-trash" data-act="clear" aria-label="Clear the page" title="Clear the page"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v6M13.5 11v6"/></svg></button></div>' +
+        '<div class="sk-shelf" role="toolbar" aria-label="Drawing tools">' +
+          ORDER.map(function (t) { return '<button type="button" class="sk-tool" data-tool="' + t + '" aria-pressed="' + (t === tool) + '" aria-label="' + TOOLS[t].label + '" title="' + TOOLS[t].label + '">' + ART[t] + "</button>"; }).join("") +
+          '<label class="sk-mixer" title="Mix a color"><input type="color" aria-label="Mix a color" value="#3A8FB7"><span></span></label>' +
+        "</div>" +
+      "</div></div>" +
       '<p class="sk-hint">Draw with Apple Pencil, a finger or a mouse. Two-finger tap to undo.</p>';
-    var bar = root.querySelector(".sk-bar"), page = root.querySelector(".sk-page"), ink = root.querySelector(".sk-ink"), live = root.querySelector(".sk-live"), stepsEl = root.querySelector(".sk-steps");
+    var page = root.querySelector(".sk-page"), tray = root.querySelector(".sk-tray"), ink = root.querySelector(".sk-ink"), live = root.querySelector(".sk-live"), stepsEl = root.querySelector(".sk-steps");
     var k = 1, dpr = 1;
+    var setTip = function () { root.style.setProperty("--tip", tool === "eraser" ? "#8C8C8A" : color); };
+    setTip();
 
     function fit() {
       var stage = root.querySelector(".sk-stage"), r = stage.getBoundingClientRect();
       if (!r.width) return;
-      var w = r.width, h = w * PH / PW;
-      if (root.classList.contains("sk-full")) { var avail = r.height; if (h > avail) { h = avail; w = h * PW / PH; } }
-      page.style.width = w + "px"; page.style.height = h + "px";
+      var full = root.classList.contains("sk-full"), w = r.width, h = w * PH / PW;
+      if (full) { var avail = window.innerHeight - 24; if (h > avail) { h = avail; w = h * PW / PH; } }
+      page.style.width = w + "px"; page.style.height = h + "px"; tray.style.width = Math.min(w, full ? 900 : w) + "px";
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       [ink, live].forEach(function (c) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); });
       k = w * dpr / PW;
@@ -205,21 +270,27 @@
     }
     function changed() { if (opts.onChange) opts.onChange(ops.slice()); syncButtons(); }
     function syncButtons() {
-      bar.querySelector('[data-act="undo"]').disabled = !ops.length;
-      bar.querySelector('[data-act="redo"]').disabled = !redo.length;
+      root.querySelector('[data-act="undo"]').disabled = !ops.length;
+      root.querySelector('[data-act="redo"]').disabled = !redo.length;
     }
     function undo() { if (!ops.length) return; redo.push(ops.pop()); render(ink, ops, k); changed(); }
     function redoIt() { if (!redo.length) return; ops.push(redo.pop()); render(ink, ops, k); changed(); }
+    function pickColor(c) {
+      color = c; root.querySelectorAll(".sk-dot").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.color === c); });
+      if (tool === "eraser") pickTool("pen"); setTip();
+    }
+    function pickTool(t) { tool = t; root.querySelectorAll(".sk-tool").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.tool === t); }); setTip(); }
+
+    var mixer = root.querySelector(".sk-mixer input");
+    mixer.addEventListener("input", function () {
+      custom = mixer.value; root.querySelector(".sk-dots").innerHTML = colorDots(); pickColor(custom);
+    });
 
     var sure = null;
-    bar.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.tool) { tool = b.dataset.tool; bar.querySelectorAll("[data-tool]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); return; }
-      if (b.dataset.color) {
-        color = b.dataset.color; bar.querySelectorAll("[data-color]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-        if (tool === "eraser") { tool = "pen"; bar.querySelectorAll("[data-tool]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.tool === "pen"); }); }
-        return;
-      }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || !root.contains(b)) return;
+      if (b.dataset.tool) { pickTool(b.dataset.tool); return; }
+      if (b.dataset.color) { pickColor(b.dataset.color); return; }
       var a = b.dataset.act;
       if (a === "undo") undo();
       if (a === "redo") redoIt();
@@ -230,13 +301,14 @@
       }
       if (a === "clear") {
         if (!hasInk(ops)) return;
-        if (sure !== b) { sure = b; b.textContent = "Tap again to clear"; setTimeout(function () { if (sure === b) { sure = null; b.textContent = "Clear"; } }, 3000); return; }
-        sure = null; b.textContent = "Clear"; ops.push({ clear: true }); redo = []; render(ink, ops, k); changed();
+        if (sure !== b) { sure = b; b.classList.add("sure"); b.setAttribute("aria-label", "Tap again to clear"); b.title = "Tap again to clear";
+          setTimeout(function () { if (sure === b) { sure = null; b.classList.remove("sure"); b.title = "Clear the page"; } }, 3000); return; }
+        sure = null; b.classList.remove("sure"); ops.push({ clear: true }); redo = []; render(ink, ops, k); changed();
       }
     });
     document.addEventListener("keydown", function (e) {
       if (!root.isConnected || !root.offsetParent) return;
-      if (e.key === "Escape" && root.classList.contains("sk-full")) bar.querySelector('[data-act="full"]').click();
+      if (e.key === "Escape" && root.classList.contains("sk-full")) root.querySelector('[data-act="full"]').click();
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z" && document.activeElement && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
         e.preventDefault(); if (e.shiftKey) redoIt(); else undo();
       }
@@ -247,7 +319,6 @@
       stepsEl.hidden = !showSteps || !list.length;
       stepsEl.innerHTML = list.map(function (t) { return "<li>" + String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }) + "</li>"; }).join("");
     }
-
     // ── drawing ─────────────────────────────────────────────
     var cur = null, curId = null, lastT = 0, speed = 0, touches = {}, tapStart = 0, tapMoved = false, maxTouches = 0;
     function pt(e) {
@@ -274,7 +345,7 @@
       drawStroke(g, scratch, cur, k);
     }
     function begin(e) {
-      var first = pt(e); lastT = first.pop(); speed = 0; first[4] = 0;
+      var first = pt(e); lastT = first.pop(); speed = 0.9; first[4] = 0.9;
       cur = { t: tool, c: color, p: [first] }; curId = e.pointerId; redo = [];
       try { live.setPointerCapture(e.pointerId); } catch (err) {}
       drawLive();
@@ -312,7 +383,7 @@
         speed = speed * 0.72 + Math.min(6, dist / dt) * 0.28; q[4] = Math.round(speed * 100) / 100;
         // light smoothing keeps lines calm without lag
         q[0] = Math.round((last[0] * 0.35 + q[0] * 0.65) * 10) / 10; q[1] = Math.round((last[1] * 0.35 + q[1] * 0.65) * 10) / 10;
-        cur.p.push(q);
+        if (TOOLS[cur.t].straight) cur.p = [cur.p[0], q]; else cur.p.push(q);
       });
       if (cur.p.length > 4000) { end(true); return; }
       drawLive();
