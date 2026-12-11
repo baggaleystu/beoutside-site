@@ -166,6 +166,16 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 .attached .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
 textarea.newflow{min-height:150px;font:15px/1.6 var(--sans)}
 #kind button{min-height:48px;padding:10px 18px;font-size:15px}
+.fswitch{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:4px 0 14px;background:var(--paper);border-left:3px solid var(--clay);cursor:pointer;font-size:15px;line-height:1.5}
+.fswitch input{width:22px;height:22px;margin-top:1px;accent-color:var(--clay)}
+.fswitch #foundingInfo{display:block;color:var(--muted);font-size:13.5px}
+.nextlist{list-style:none;margin:0;padding:0}
+.nextlist .ng{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);padding:16px 0 6px}
+.nextlist label{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer;min-height:44px}
+.nextlist input{width:20px;height:20px;accent-color:var(--forest)}
+.nextlist .pr{text-align:right;white-space:nowrap}
+.nextlist .pr .stdp{display:block;color:var(--muted);font-size:12.5px}
+.nexttotal{margin-top:14px;font-weight:600}
 /* sketch pad: paper page with a dark tool tray, in the spirit of Paper */
 .sk-stage{position:relative;display:flex;flex-direction:column;align-items:center}
 .sk-page{position:relative;background:#F6F4EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:6px 6px 0 0;box-shadow:0 1px 0 rgba(0,0,0,.04);border:1px solid #E4E0D6;border-bottom:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -353,7 +363,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
       <p class="hint">Use this as a think pad. Draw how the work really moves: who hands what to whom, where it waits, where it hurts. Then pull the key steps out below.</p>
       <p class="facnote"><b>Facilitator</b>Hand them the Pencil. Ask them to draw the last time it happened, then circle the step that hurts most.</p>
       <div id="sketch"></div>
-      <div class="attachrow"><label class="btn line attach"><input type="file" id="attach" accept="image/*" hidden>Attach a sketch or photo</label><span class="hint" id="attachMsg">Drew it in Markup, Paper or Notes? Attach the image and it goes in the plan and email too.</span></div>
+      <div class="attachrow"><button class="btn line" type="button" id="pasteBtn">Paste a sketch</button><label class="btn line attach"><input type="file" id="attach" accept="image/*" hidden>Attach a photo</label><span class="hint" id="attachMsg">Want Apple's own Markup tools? Swipe up from the bottom-right corner with the Pencil for a Quick Note, sketch there, copy it, and tap Paste a sketch.</span></div>
       <div class="attached" id="attached" hidden><img id="attachedImg" alt="Attached sketch"><button type="button" class="x" id="attachDel" aria-label="Remove the attached image">×</button></div>
     </div>
     <div class="panel">
@@ -417,6 +427,13 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
   <!-- 4 SUMMIT -->
   <section class="screen" data-i="4" aria-labelledby="h4">
     <div class="panel"><div id="plan"></div></div>
+    <div class="panel" id="nextPanel" hidden>
+      <h3>Next steps and prices</h3>
+      <p class="hint">Tick what you talked about. It shows on the plan and in the email, and Stu sends the real invoice afterward.</p>
+      <label class="fswitch" id="foundingRow" hidden><input type="checkbox" id="foundingOn"> <span><b>Founding client price</b> <span id="foundingInfo"></span></span></label>
+      <ul class="nextlist" id="nextList"></ul>
+      <p class="nexttotal" id="nextTotal"></p>
+    </div>
     <div class="panel send-panel" id="sendPanel">
       <h3>Send it to the client</h3>
       <p class="hint">They get the plan, the sketch and everything we built, from Stu's email. Stu gets a copy, and it's saved to the Time Audit sheet.</p>
@@ -442,6 +459,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 </footer>
 
 <script src="config.js"></script>
+<script src="../pricing.js"></script>
 <script src="sketch.js"></script>
 <script src="key.js" onerror="void 0"></script>
 <script>
@@ -487,7 +505,7 @@ const GENERAL={name:"General workflow support",ai:"A first draft, a sort or a ch
 function guideFor(t,d){const text=norm(((d&&d.steps[d.picked])||"")+" "+(t?t.name:""));let best=null,sc=0;for(const g of GUIDE){const s=g.keys.reduce((n,k)=>n+(text.includes(k)?1:0),0);if(s>sc){sc=s;best=g}}return best||GENERAL}
 
 /* ---------- state ---------- */
-const blank=()=>({favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
+const blank=()=>({next:[],founding:true,favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
 const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:"",kind:"both",newFlow:"",templates:"",sketchImg:""});
 const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,risk:RISK.includes(t.risk)?t.risk:({no:"easy",somewhat:"check",yes:"serious"}[t.humanTouch]||null),cat:CATS.some(c=>c.key===t.cat)?t.cat:""});
 function load(raw){const b=blank();if(!raw||typeof raw!=="object")return b;const a=Object.assign(b,raw);a.audience=CFG.audiences[a.audience]?a.audience:AUD_ORDER[0];a.tasks=Array.isArray(a.tasks)?a.tasks.map(cleanTask):[];a.designs=a.designs&&typeof a.designs==="object"?a.designs:{};a.timeChoices=Array.isArray(a.timeChoices)?a.timeChoices.map(String):[];a.i=Math.min(+a.i||0,4);a.max=Math.min(+a.max||0,4);return a}
@@ -630,7 +648,7 @@ $("#another").addEventListener("click",()=>{const built=new Set(builtDesigns().m
  else{show(0);const add=$("#addTask");if(add){add.scrollIntoView({block:"center"});add.focus()}const w=$("#why0");if(w)w.textContent="Add the next task here and rate it, then choose it to build."}});
 
 function renderBuild(){const t=focusTask(),d=D();if(!t||!d)return;$("#buildName").textContent=t.name.trim();bindDesign();renderSteps();renderPlaybook();
- if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);renderKind();renderAttached();$("#attachMsg").textContent="Drew it in Markup, Paper or Notes? Attach the image and it goes in the plan and email too.";
+ if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);renderKind();renderAttached();$("#attachMsg").textContent="Want Apple's own Markup tools? Swipe up from the bottom-right corner with the Pencil for a Quick Note, sketch there, copy it, and tap Paste a sketch.";
  save();if(SK){SK.load(d.sketch||[]);requestAnimationFrame(()=>SK.fit())}}
 
 /* sketch pad (session/sketch.js) */
@@ -642,12 +660,20 @@ const kindOf=d=>KINDS[d&&d.kind]?d.kind:"both",hasAI=d=>kindOf(d)!=="flow",hasFl
 function renderKind(){const d=D();if(!d)return;const k=kindOf(d);$$("#kind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kind===k));$("#kindHint").textContent=KHINT[k];$("#aiPanel").hidden=!hasAI(d);$("#flowPanel").hidden=!hasFlow(d)}
 $$("#kind button").forEach(b=>b.addEventListener("click",()=>{const d=D();if(!d)return;d.kind=b.dataset.kind;save();renderKind()}));
 // attach a sketch drawn somewhere else (Markup, Paper, Notes, a photo of a whiteboard)
-$("#attach").addEventListener("change",()=>{const f=$("#attach").files[0],d=D();if(!f||!d)return;const m=$("#attachMsg");
- if(!/^image\//.test(f.type)){m.textContent="That isn't an image. Try a PNG, JPEG or a screenshot.";return}
- const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const w=Math.min(1600,img.naturalWidth),h=Math.round(img.naturalHeight*w/img.naturalWidth),c=document.createElement("canvas");c.width=w;c.height=h;
+// Use a sketch drawn somewhere else: Quick Note / Notes / Markup (copy → Paste a sketch), Paper, or a photo.
+function useImage(blob,how){const d=D(),m=$("#attachMsg");if(!blob||!d)return;
+ if(!/^image\//.test(blob.type)){m.textContent="That isn't an image. Copy a drawing or a screenshot, then try again.";return}
+ const img=new Image(),url=URL.createObjectURL(blob);img.onload=()=>{const w=Math.min(1600,img.naturalWidth),h=Math.round(img.naturalHeight*w/img.naturalWidth),c=document.createElement("canvas");c.width=w;c.height=h;
   const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);d.sketchImg=c.toDataURL("image/jpeg",.84);$("#attach").value="";
-  try{save();m.textContent="Attached. It goes in the plan and the email."}catch(e){d.sketchImg="";m.textContent="That image is too big to keep. Try a smaller one or a screenshot."}renderAttached()};
- img.onerror=()=>{URL.revokeObjectURL(url);m.textContent="That image couldn't be opened. Try a screenshot instead."};img.src=url});
+  try{save();m.textContent=(how==="paste"?"Pasted. ":"Attached. ")+"It goes in the plan and the email."}catch(e){d.sketchImg="";m.textContent="That image is too big to keep. Try a smaller one or a screenshot."}renderAttached()};
+ img.onerror=()=>{URL.revokeObjectURL(url);m.textContent="That image couldn't be opened. Try a screenshot instead."};img.src=url}
+$("#attach").addEventListener("change",()=>useImage($("#attach").files[0],"file"));
+$("#pasteBtn").addEventListener("click",async()=>{const m=$("#attachMsg");
+ try{if(!navigator.clipboard||!navigator.clipboard.read)throw 0;const items=await navigator.clipboard.read();
+  for(const it of items){const t=it.types.find(x=>x.startsWith("image/"));if(t){useImage(await it.getType(t),"paste");return}}
+  m.textContent="Nothing to paste yet. In your Quick Note, select the drawing (lasso it or tap Select All) and tap Copy, then come back and tap Paste a sketch."}
+ catch(e){m.textContent="Your browser blocked pasting. Tap and hold here, then choose Paste."}});
+document.addEventListener("paste",e=>{if(A.i!==2)return;const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>x.type.startsWith("image/"));if(f){e.preventDefault();useImage(f,"paste")}});
 $("#attachDel").addEventListener("click",()=>{const d=D();if(!d)return;d.sketchImg="";save();renderAttached()});
 function renderAttached(){const d=D(),has=!!(d&&d.sketchImg);$("#attached").hidden=!has;if(has)$("#attachedImg").src=d.sketchImg}
 let fillSure=false;
@@ -678,7 +704,7 @@ function taskRow(t){const b=band(t),sc=score(t),w=wonBack(t);return{audit_id:A.i
  category:catLabel(catOf(t)),mistake_cost:t.risk?RISKL[t.risk]:"",team_size:A.size||""}}
 function sketchList(){return builtDesigns().flatMap(imagesOf).slice(0,3).map(im=>({task:im.key,jpeg:im.src().split(",")[1]}))}
 function payload(){const s=totals(),rows=named().filter(t=>t.name.trim()||num(t.hours)).map(taskRow);
- return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp()),favorite_work:(A.favorite||"").trim()},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
+ return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp()),favorite_work:(A.favorite||"").trim(),next_steps:chosen().map(it=>it.name).join("; "),founding_client:chosen().length?(useF()?"yes":"no"):"",quote_total:quote().total||""},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
 function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}),o=v=>esc(v)||"—";
  const designs=builtDesigns();
  $("#plan").innerHTML=`<div class="plan-head"><div><p class="eyebrow" style="margin-bottom:10px">Our plan</p><h3 id="h4" tabindex="-1">${o(A.org.trim()||A.who.trim()||"Your team")}</h3></div><div class="plan-meta">${esc(A.who.trim())}${A.who.trim()?"<br>":""}${esc(date)}<br>Plan ${esc(A.id.slice(-6).toUpperCase())}</div></div>
@@ -694,12 +720,13 @@ function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateSt
   ${hasAI(d)?`<h5>AI instructions · version 1</h5><div class="rp-prompt">${esc(d.prompt||"")}</div>
   <h5>Tested together</h5><p>${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}</p>`:""}</div></div>`}).join("")}
  <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${(A.favorite||"").trim()?`<h5>More time for your favorite work</h5><p>${esc(A.favorite.trim())}</p>`:""}${designs.length?`<h5>Starting point</h5><p>${designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")}</p>`:""}<h5>How we'll know</h5><p>Use it for two weeks and notice the hours again. Stu will check in by ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
+ ${quoteHTML()}
  <div class="plan-foot"><span>Be Outside LLC · Learning design, technology &amp; AI consulting · beoutside.life</span><span>Estimates, not promises.</span></div>`;
  const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Sent to the client ${new Date(A.emailedAt).toLocaleString()}. Sending again sends a fresh copy and updates the sheet.`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to the sheet ${new Date(A.sentAt).toLocaleString()}. Saving again updates the same entry.`}else{st.textContent="";st.className="status"}mailLabel();
 }
 function planText(){const s=totals();const L=[`BE OUTSIDE · OUR PLAN · ${A.org.trim()||A.who.trim()}`,`${hrs(s.total)} hours a week listed · about ${hrs(s.back)} could come back (${hrs(Math.round(s.back*s.weeks))} a ${aud(A.audience).yearLabel})`,"","TASKS",...ranked().map(t=>`- ${t.name.trim()} · ${hrs(num(t.hours))} h/wk · ${band(t).label}${wonBack(t)?` · Tool idea: ${ideaFor(t.name,A.audience)}`:""}`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,...(r.new_workflow?["The better workflow:",r.new_workflow]:[]),...(r.templates_to_make?[`Templates to make: ${r.templates_to_make}`]:[]),...(r.tool_instructions?["AI instructions:",r.tool_instructions]:[]))});
- L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,...((A.favorite||"").trim()?[`More time for: ${A.favorite.trim()}`]:[]),`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
+ L.push(...quoteText());L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,...((A.favorite||"").trim()?[`More time for: ${A.favorite.trim()}`]:[]),`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
 function emailText(){const s=totals(),first=(A.who.trim().split(/\s+/)[0]||"there"),when=followUp().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
  const L=[`Hi ${first},`,"","Thanks for walking through the Time Audit with me. Here's the plan we made and what we built together.","","WHERE THE TIME GOES",`${hrs(s.total)} hours a week on the tasks we listed. About ${hrs(s.back)} hours a week could come back, roughly ${hrs(Math.round(s.back*s.weeks))} over a ${aud(A.audience).yearLabel}.`,...ranked().slice(0,6).map(t=>`- ${t.name.trim()}: ${hrs(num(t.hours))} h/week (${band(t).label})`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`WHAT WE BUILT: ${r.task}`,"How it runs today:",r.workflow_steps,"",`Start with: ${r.focus_step||"the first step"}`,`A person always checks: ${r.person_always_checks}`,...imagesOf(x).flatMap(im=>["",`[[sketch: ${im.key}]]`]));
@@ -709,6 +736,7 @@ function emailText(){const s=totals(),first=(A.who.trim().split(/\s+/)[0]||"ther
  L.push("","TRY IT SAFELY","1. Start with made-up examples until your organization approves the tool for real information.","2. Read every result before you use it. You stay responsible for the final version.",`3. Use it for two weeks and notice the hours. Today ${builtDesigns().length?builtDesigns().map(x=>`${x.t.name.trim()} takes about ${hrs(num(x.t.hours))} hours a week`).join("; "):"we listed the hours above"}.`);
  if((A.favorite||"").trim())L.push("",`When the time comes back, give it to your favorite part of the work first: ${A.favorite.trim()}.`);
  if(timePlan())L.push("",`And remember where the time is going: ${timePlan()}.`);
+ L.push(...quoteText());
  L.push("",`I'll check in by ${when} to see how it's going. Reply anytime with questions.`,"","Stu Baggaley","Be Outside · Learning design, technology & AI consulting","beoutside.life");return L.join("\n")}
 $("#printBtn").addEventListener("click",()=>{try{print()}catch(e){}});
 const SEND=(CFG.sendTo&&/^https:\/\//.test(CFG.sendTo.url||""))?CFG.sendTo.url:"";
@@ -728,6 +756,34 @@ function post(extra,onOk){if(sending)return;const st=$("#status");
 $("#send").addEventListener("click",()=>post(null,()=>"Saved to the sheet. Nothing was sent to the client."));
 $("#mailBtn").addEventListener("click",()=>{const e=A.email.trim();if(!okEmail(e))return;
  post({action:"email",key:MAILKEY,to:e,email_subject:`Your Be Outside plan${A.org.trim()?": "+A.org.trim():""}`,email_text:emailText()},()=>{A.emailedAt=new Date().toISOString();save();return `Sent to ${e}. Stu has a copy, and it's saved to the sheet.`})});
+
+/* ---------- next steps & prices (from /pricing.js) ---------- */
+const PR=window.BO_PRICING||null;
+const fOpen=()=>!!(PR&&PR.foundingOpen());
+const useF=()=>fOpen()&&A.founding!==false;
+const chosen=()=>PR?PR.items.filter(it=>(A.next||[]).includes(it.id)):[];
+function quote(){const f=useF(),items=chosen().map(it=>{const fp=f?PR.priceText(it,true):null;return{it,std:PR.priceText(it,false),fnd:fp,amt:PR.fixed(it,f)}});
+ const fixed=items.filter(x=>x.amt!=null),total=fixed.reduce((a,x)=>a+x.amt,0);
+ const extra=[...items.filter(x=>x.amt==null&&x.it.unit).map(x=>`${x.fnd||x.std} for ${x.it.name.toLowerCase()}`),...(items.some(x=>x.amt==null&&!x.it.unit)?["the items we'll scope and quote"]:[])];
+ return{items,total,extra:extra.length?" plus "+extra.join(" and "):"",f}}
+function renderNext(){const P=$("#nextPanel");if(!PR){P.hidden=true;return}P.hidden=false;
+ const sw=$("#foundingRow");sw.hidden=!fOpen();if(fOpen()){$("#foundingOn").checked=useF();$("#foundingInfo").textContent=`${PR.founding.percent}% off the first project · through ${PR.untilText()} · ${PR.founding.spotsLeft} of ${PR.founding.spots} spots open`}
+ $("#nextList").innerHTML=PR.groups.map(g=>`<li class="ng"><span>${esc(g.label)}</span></li>`+PR.items.filter(it=>it.group===g.key).map(it=>{const on=(A.next||[]).includes(it.id),fp=useF()?PR.priceText(it,true):null;
+  return `<li><label><input type="checkbox" data-next="${it.id}"${on?" checked":""}><span class="nm">${esc(it.name)}</span><span class="pr">${fp?`<b>${esc(fp)}</b> <small class="stdp">standard ${esc(PR.priceText(it,false))}</small>`:`<b>${esc(PR.priceText(it,false))}</b>`}</span></label></li>`}).join("")).join("");
+ $$("#nextList input").forEach(c=>c.addEventListener("change",()=>{const id=c.dataset.next;A.next=(A.next||[]).filter(x=>x!==id);if(c.checked)A.next.push(id);save();renderPlan();renderNextTotal()}));
+ renderNextTotal()}
+function renderNextTotal(){const q=quote();$("#nextTotal").textContent=q.items.length?`${q.items.length} item${q.items.length>1?"s":""} · ${q.total?PR.money(q.total):""}${q.total?q.extra:q.extra.replace(/^ plus /,"")}${q.f?" · founding client prices":""}`:"Nothing ticked yet."}
+$("#foundingOn").addEventListener("change",()=>{A.founding=$("#foundingOn").checked;save();renderNext();renderPlan()});
+function quoteHTML(){const q=quote();if(!q.items.length)return "";
+ return `<div class="plan-sec"><h4><small>${"0"+(3+builtDesigns().length)}</small>Next steps</h4><div><table class="plan-table"><thead><tr><th>What</th><th>Price</th></tr></thead><tbody>${q.items.map(x=>`<tr><td>${esc(x.it.name)}<br><span class="muted" style="font-size:13px">${esc(x.it.desc)}</span></td><td class="n">${x.fnd?`<b>${esc(x.fnd)}</b><br><span style="font-size:12px">${esc(PR.founding.label)} price · standard ${esc(x.std)}</span>`:esc(x.std)}</td></tr>`).join("")}</tbody></table>
+  ${q.total?`<p style="margin-top:10px"><b>${PR.money(q.total)}</b> ${esc(q.extra)}.</p>`:""}
+  ${q.f?`<p class="muted" style="font-size:13.5px">${esc(PR.founding.label)}: ${esc(PR.founding.terms)}</p>`:""}
+  <p class="muted" style="font-size:13.5px">${PR.notes.map(esc).join(" ")}</p></div></div>`}
+function quoteText(){const q=quote();if(!q.items.length)return [];
+ const L=["","NEXT STEPS AND PRICES",...q.items.map(x=>`- ${x.it.name}: ${x.fnd?`${x.fnd} (${PR.founding.label.toLowerCase()} price; standard ${x.std})`:x.std}`)];
+ if(q.total)L.push(`Total: ${PR.money(q.total)}${q.extra}.`);
+ if(q.f)L.push("",`${PR.founding.label} offer: ${PR.founding.terms}`);
+ L.push("","When you're ready, reply and I'll send the invoice by email. You can pay online by card. Schools: purchase orders are welcome, and I can send a W-9.");return L}
 
 /* ---------- facilitator ---------- */
 function confirmTwice(b,label,fn){if(sure!==b){sure=b;const old=b.textContent;b.textContent=label;setTimeout(()=>{if(sure===b){sure=null;b.textContent=old}},3000);return}sure=null;fn()}
@@ -758,7 +814,7 @@ function show(i){
  if(i===1)renderChoose();
  if(i===2)renderBuild();
  if(i===3)renderTime();
- if(i===4)renderPlan();
+ if(i===4){renderPlan();renderNext()}
  gate();
  const h=$(`#h${i}`);if(h)h.focus({preventScroll:true});
  if(scrollY>$(".scene").offsetHeight*.6)scrollTo({top:$(".scene").offsetTop,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});

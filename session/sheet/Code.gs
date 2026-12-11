@@ -38,6 +38,7 @@ var PEOPLE_COLS = [
   "email",  // optional: only when the participant asks Stu to follow up
   // added Dec 2026 (kept at the end so older rows stay lined up)
   "team_size", "follow_up_by", "emailed_at", "favorite_work",
+  "next_steps", "founding_client", "quote_total",
 ];
 var TASK_COLS = [
   "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
@@ -58,7 +59,7 @@ var MAX_DESIGNS = 12;
 var NUMBER_COLS = {
   tasks: 1, tests_done: 1, hours_per_week: 1, hours_won_back_per_week: 1, hours_won_back_per_year: 1,
   energy_drain: 1, ai_fit_score: 1,
-  steps: 1, handoffs: 1, steps_waiting_hours: 1, steps_waiting_days: 1, baseline_minutes: 1,
+  quote_total: 1, steps: 1, handoffs: 1, steps_waiting_hours: 1, steps_waiting_days: 1, baseline_minutes: 1,
 };
 var MAX_EMAILS_PER_DAY = 25;
 var MAX_BYTES = 5000000;  // a few KB of answers, plus up to 3 sketch images
