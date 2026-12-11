@@ -206,6 +206,9 @@
 /* choose */
 .bx-choose{width:100%;display:flex;flex-direction:column;align-items:center}
 .bx-choose h2{color:#fff;font-size:clamp(32px,4vw,50px);text-align:center;margin-bottom:8px}
+.bx-mood{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(20,28,22,.45);backdrop-filter:blur(8px);margin:6px 0 14px}
+.bx-mood button{min-height:42px;padding:8px 20px;border-radius:999px;border:0;background:none;color:#DDE4DE;font:500 15px var(--sans);cursor:pointer;transition:background .4s,color .4s}
+.bx-mood button[aria-pressed=true]{background:#F4F1EA;color:var(--forest)}
 .bx-choose>p{color:#C9D3CB;font-size:16px;text-align:center;margin-bottom:28px;padding:0 20px}
 .bx-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:8px calc(50% - min(170px,41vw)) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .bx-track::-webkit-scrollbar{display:none}
@@ -214,8 +217,8 @@
 .bx-card .k{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sand);margin-bottom:12px}
 .bx-card h3{color:#fff;font-size:30px;margin-bottom:10px}
 .bx-card p:not(.k){color:#C9D3CB;font-size:15px;line-height:1.6;margin-bottom:18px;min-height:72px}
-.bx-pattern{display:flex;gap:6px;align-items:flex-end;height:38px}
-.bx-pattern i{display:block;background:rgba(214,188,142,.75);border-radius:2px;height:var(--h);flex:var(--w) 0 0;min-width:6px}
+.bx-pattern{display:flex;gap:3px;align-items:flex-end;height:38px}
+.bx-pattern i{display:block;background:rgba(214,188,142,.75);border-radius:2px;height:var(--h);flex:var(--w) 0 0;min-width:2px}
 .bx-pattern i.hold{background:rgba(255,255,255,.28)}
 .bx-pattern i.out{background:rgba(143,179,160,.8)}
 .bx-legend{display:flex;justify-content:space-between;margin-top:8px;font:500 12px var(--sans);color:#AEB9B1}
@@ -553,7 +556,8 @@
   <div class="bx-stage">
     <div class="bx-choose">
       <h2>Take a breath.</h2>
-      <p>Swipe to choose a practice. Breathe in through your nose; out through your nose or mouth.</p>
+      <div class="bx-mood" id="bxMood" role="group" aria-label="What do you need?"><button type="button" data-mood="calm" aria-pressed="true">Settle down</button><button type="button" data-mood="go" aria-pressed="false">Get going</button></div>
+      <p>Swipe to choose a practice.</p>
       <div class="bx-track" id="bxTrack" role="listbox" aria-label="Breathing practices"></div>
       <div class="bx-nav"><button type="button" id="bxPrev" aria-label="Previous practice">←</button><div class="bx-dots" id="bxDots"></div><button type="button" id="bxNext" aria-label="Next practice">→</button></div>
       <div class="bx-len" id="bxLen" role="group" aria-label="Length"></div>
@@ -602,41 +606,47 @@ if(band&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let tk=false;a
 /* breathe */
 {
 const P=[
- {id:"three",k:"Settle",name:"Three-part breath",desc:"Fill the belly, then the chest, then sip in a little more up to the collarbones. Let it all go.",
-  phases:[["Belly",3,.74,"in","Breathe in slowly and let your belly fill."],["Chest",2,.9,"in","Keep breathing in, into your chest."],["Collarbones",1,1,"in","Sip in a little more, up to your collarbones."],["Pause",1.5,1,"hold","Pause at the top."],["Let it go",6,.55,"out","Exhale it all. Soften your jaw. Drop your shoulders."]]},
- {id:"46",k:"Slow down",name:"4-6 breathing",desc:"In for four, out for six. A longer out-breath tells your body it's safe to slow down.",
+ {id:"three",k:"Settle",name:"Three-part breath",mood:"calm",desc:"Fill the belly, then the chest, then sip in a little more up to the collarbones. Let it all go.",
+  phases:[["Belly",3,.74,"in","Breathe in slowly and let your belly fill."],["Chest",2,.9,"in","Keep breathing in, into your chest."],["Collarbones",2.5,1,"in","Sip in a little more, up to your collarbones."],["Let it go",6,.55,"out","Exhale it all. Soften your jaw. Drop your shoulders."]]},
+ {id:"46",k:"Slow down",mood:"calm",name:"4-6 breathing",desc:"In for four, out for six. A longer out-breath tells your body it's safe to slow down.",
   phases:[["Breathe in",4,1,"in","In through your nose."],["Breathe out",6,.55,"out","A long, slow breath out."]]},
- {id:"box",k:"Steady",name:"Box breathing",desc:"Four counts in, hold, out, hold. Even and steady, like walking the four sides of a square.",
+ {id:"box",k:"Steady",mood:"calm",name:"Box breathing",desc:"Four counts in, hold, out, hold. Even and steady, like walking the four sides of a square.",
   phases:[["Breathe in",4,1,"in","In through your nose."],["Hold",4,1,"hold","Hold gently. Stay soft."],["Breathe out",4,.55,"out","Out, slow and even."],["Hold",4,.55,"hold","Rest at the bottom."]]},
- {id:"478",k:"Wind down",name:"4-7-8 breathing",desc:"In for four, hold for seven, out for eight. Deeply calming. Four rounds is plenty.",rounds:4,
-  phases:[["Breathe in",4,1,"in","Quietly in through your nose."],["Hold",7,1,"hold","Hold. Let your shoulders soften."],["Breathe out",8,.55,"out","Slowly out through your mouth."]]}];
+ {id:"478",k:"Wind down",mood:"calm",name:"4-7-8 breathing",desc:"In for four, hold for seven, out for eight. Deeply calming. Four rounds is plenty.",rounds:4,
+  phases:[["Breathe in",4,1,"in","Quietly in through your nose."],["Hold",7,1,"hold","Hold. Let your shoulders soften."],["Breathe out",8,.55,"out","Slowly out through your mouth."]]},
+ {id:"joy",k:"Wake up",mood:"go",name:"Breath of Joy",desc:"Stand up. Breathe in and reach your arms to the sky, then breathe out, hug yourself and fold forward.",rounds:8,
+  phases:[["Reach up",3,1,"in","Breathe in and reach both arms up high."],["Hug and fold",3,.55,"out","Breathe out, wrap your arms around yourself and fold forward."]]},
+ {id:"kapal",k:"Fire up",mood:"go",name:"Skull Shining Breath",desc:"Kapalabhati: quick, strong pushes out through the nose. Three short rounds to clear your head.",rounds:3,note:"Stop if you feel lightheaded.",
+  phases:[["Breathe in",3,1,"in","Breathe about halfway in."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.8,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Push out",.8,.9,"out","Short, strong pushes out through your nose. Let each in-breath happen on its own."],["Rest",5,.65,"out","Breathe normally and notice the buzz."]]},
+ {id:"lion",k:"Let it out",mood:"go",name:"Lion's Breath",desc:"Breathe in deep, then open your mouth wide, stick out your tongue and let out a big \"Haaah!\"",rounds:5,
+  phases:[["Breathe in",4,1,"in","A deep breath in through your nose."],["Haaah!",3,.55,"out","Mouth wide, tongue out. Let it all out."]]}];
 const LENS=[1,3,5];
 const $=s=>document.getElementById(s),ov=$("bx"),track=$("bxTrack"),dots=$("bxDots"),lenBox=$("bxLen"),ring=$("bxRing"),word=$("bxWord"),sec=$("bxSec"),cue=$("bxCue"),meta=$("bxMeta"),leaf=$("leafBtn");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur=0,len=1,timers=[],tick=null,lastFocus=null;
 const cycleSec=p=>p.phases.reduce((s,x)=>s+x[1],0);
-function patternHTML(p){const tot=cycleSec(p);return `<div class="bx-pattern" aria-hidden="true">${p.phases.map(([l,s,sc,t])=>`<i class="${t}" style="--w:${(s/tot*100).toFixed(1)}%;--h:${t==="out"?40:t==="hold"?(sc>.7?100:30):Math.round(sc*100)}%"></i>`).join("")}</div><div class="bx-legend"><span>${p.phases.map(x=>Math.round(x[1]*10)/10).join(" · ")} sec</span><span>${p.rounds?p.rounds+" rounds":"one breath = "+Math.round(cycleSec(p))+" sec"}</span></div>`}
-track.innerHTML=P.map((p,i)=>`<button class="bx-card" type="button" role="option" data-i="${i}"><p class="k">${p.k}</p><h3>${p.name}</h3><p>${p.desc}</p>${patternHTML(p)}</button>`).join("");
-dots.innerHTML=P.map(()=>"<b></b>").join("");
-const cards=[...track.children];
-function setActive(i){cur=Math.max(0,Math.min(P.length-1,i));cards.forEach((c,k)=>{c.classList.toggle("active",k===cur);c.setAttribute("aria-selected",k===cur)});[...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));renderLen()}
+function patternHTML(p){const tot=cycleSec(p);return `<div class="bx-pattern" aria-hidden="true">${p.phases.map(([l,s,sc,t])=>`<i class="${t}" style="--w:${(s/tot*100).toFixed(1)}%;--h:${t==="out"?40:t==="hold"?(sc>.7?100:30):Math.round(sc*100)}%"></i>`).join("")}</div><div class="bx-legend"><span>${p.phases.length>6?Math.round(cycleSec(p))+" sec a round":p.phases.map(x=>Math.round(x[1]*10)/10).join(" · ")+" sec"}</span><span>${p.rounds?p.rounds+" rounds":"one breath = "+Math.round(cycleSec(p))+" sec"}</span></div>`}
+let mood="calm",L=P.filter(p=>p.mood===mood),cards=[];
+function build(){L=P.filter(p=>p.mood===mood);track.innerHTML=L.map((p,i)=>`<button class="bx-card" type="button" role="option" data-i="${i}"><p class="k">${p.k}</p><h3>${p.name}</h3><p>${p.desc}${p.note?" "+p.note:""}</p>${patternHTML(p)}</button>`).join("");
+ dots.innerHTML=L.map(()=>"<b></b>").join("");cards=[...track.children];cards.forEach((c,k)=>c.addEventListener("click",()=>k===cur?start():goTo(k)));track.scrollLeft=0;setActive(0)}
+document.querySelectorAll("#bxMood button").forEach(b=>b.addEventListener("click",()=>{mood=b.dataset.mood;document.querySelectorAll("#bxMood button").forEach(x=>x.setAttribute("aria-pressed",x===b));build();requestAnimationFrame(()=>goTo(0))}));
+function setActive(i){cur=Math.max(0,Math.min(L.length-1,i));cards.forEach((c,k)=>{c.classList.toggle("active",k===cur);c.setAttribute("aria-selected",k===cur)});[...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));renderLen()}
 function goTo(i){setActive(i);cards[cur].scrollIntoView({behavior:reduce?"auto":"smooth",inline:"center",block:"nearest"})}
 let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,k)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=k}});if(best!==cur)setActive(best)},60)},{passive:true});
-cards.forEach((c,k)=>c.addEventListener("click",()=>k===cur?start():goTo(k)));
 $("bxPrev").addEventListener("click",()=>goTo(cur-1));$("bxNext").addEventListener("click",()=>goTo(cur+1));
-function renderLen(){const p=P[cur];if(p.rounds){lenBox.innerHTML=`<span class="note">${p.rounds} rounds · about ${Math.round(p.rounds*cycleSec(p))} seconds</span>`;return}
+function renderLen(){const p=L[cur];if(p.rounds){lenBox.innerHTML=`<span class="note">${p.rounds} rounds · about ${Math.round(p.rounds*cycleSec(p))} seconds</span>`;return}
  lenBox.innerHTML=LENS.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===len}">${m} min</button>`).join("");
  lenBox.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{len=+b.dataset.m;renderLen()}))}
 function clear(){timers.forEach(clearTimeout);timers=[];clearInterval(tick)}
 function setRing(scale,secs){ring.style.transitionDuration=reduce?"0s":secs+"s";ring.style.transform=`scale(${scale})`}
 function say(wd,c){if(word.textContent===wd){cue.textContent=c;return}word.classList.add("fade");cue.style.opacity=0;setTimeout(()=>{word.textContent=wd;cue.textContent=c;word.classList.remove("fade");cue.style.opacity=1},reduce?0:500)}
 function start(){
- clear();const p=P[cur],cs=cycleSec(p),rounds=p.rounds||Math.max(1,Math.round(len*60/cs));
+ clear();const p=L[cur],cs=cycleSec(p),rounds=p.rounds||Math.max(1,Math.round(len*60/cs));
  ov.classList.remove("done");ov.classList.add("running");
  say("Get comfortable","Sit tall. Let your eyes close or soften.");meta.textContent=p.name;setRing(.55,1.5);
  let t=4500;
  for(let r=0;r<rounds;r++)p.phases.forEach(([label,s,scale,type,c])=>{
-  timers.push(setTimeout(()=>{say(label,c);meta.textContent=`${p.name} · breath ${r+1} of ${rounds}`;setRing(scale,s)},t));t+=s*1000});
+  timers.push(setTimeout(()=>{say(label,c);meta.textContent=`${p.name} · ${p.phases.length>6?"round":"breath"} ${r+1} of ${rounds}`;setRing(scale,s)},t));t+=s*1000});
  timers.push(setTimeout(()=>{clear();ov.classList.remove("running");ov.classList.add("done");setRing(.55,1);$("bxDoneMsg").textContent=`That was ${Math.round(rounds*cs/60*10)/10} minutes back. Notice how you feel right now.`;$("bxAgain").focus()},t+300));
  $("bxStop").focus();
 }
@@ -647,7 +657,7 @@ function close(){clear();ov.classList.remove("on","running","done");document.bod
 leaf.addEventListener("click",open);ov.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",close));
 document.addEventListener("keydown",e=>{if(!ov.classList.contains("on"))return;if(e.key==="Escape")close();if(!ov.classList.contains("running")&&!ov.classList.contains("done")){if(e.key==="ArrowRight")goTo(cur+1);if(e.key==="ArrowLeft")goTo(cur-1)}
  if(e.key==="Tab"){const f=[...ov.querySelectorAll("button")].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-setActive(0);
+build();
 }
 
 </script>
