@@ -81,9 +81,12 @@ em.accent,h1 em,h2 em{font-style:italic;color:var(--clay)}
 .site-foot .mid{text-align:center;font-size:17px}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:10px;font-size:14px;opacity:.8}
 .site-foot nav a{text-decoration:none}.site-foot nav a:hover{text-decoration:underline}
-.site-foot .loc{text-align:right;font-size:17px}
+.site-foot .loc{text-align:right;font-size:17px;display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.site-foot .social{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;color:#E4EAE4;opacity:.85;transition:opacity .15s,transform .15s;--li-ink:var(--forest)}
+.site-foot .social svg{width:28px;height:28px}
+.site-foot .social:hover,.site-foot .social:focus-visible{opacity:1;transform:translateY(-1px)}
 .site-foot .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:13px;opacity:.65}
-@media (max-width:760px){.site-foot .wrap{grid-template-columns:1fr;text-align:left}.site-foot .mid,.site-foot .loc{text-align:left}.site-foot nav{justify-content:flex-start}}
+@media (max-width:760px){.site-foot .wrap{grid-template-columns:1fr;text-align:left}.site-foot .mid,.site-foot .loc{text-align:left}.site-foot .loc{justify-content:flex-start}.site-foot nav{justify-content:flex-start}}
 
 /* CTA band */
 .cta-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
@@ -117,6 +120,7 @@ figure.grain>.photo,figure.arch>.photo{position:absolute;inset:0}
   html:not(.light-only) .band{background:#161616}
   html:not(.light-only) .site-head{background:var(--paper)}
   html:not(.light-only) .site-foot{background:#0A0A0A;border-top:1px solid var(--line)}
+  html:not(.light-only) .site-foot .social{--li-ink:#0A0A0A}
   html:not(.light-only) .btn{background:var(--sand);border-color:var(--sand);color:#141414}
   html:not(.light-only) .btn:hover{background:#E8D4AE;border-color:#E8D4AE}
   html:not(.light-only) .btn.line{background:transparent;color:var(--head);border-color:rgba(255,255,255,.3)}
