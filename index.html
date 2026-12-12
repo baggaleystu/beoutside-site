@@ -323,14 +323,28 @@
 
 /* Phone menu */
 .mnav{display:none;position:relative}
-.mnav summary{list-style:none;cursor:pointer;min-height:52px;display:inline-flex;align-items:center;padding:0 16px;border:1.5px solid var(--ink);border-radius:2px;font:600 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.mnav summary{list-style:none;cursor:pointer;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.mnav summary:hover,.mnav summary:focus-visible{background:var(--sagelt)}
+.mnav .hb{position:relative;width:22px;height:16px;display:block}
+.mnav .hb i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s,top .2s}
+.mnav .hb i:nth-child(1){top:0}.mnav .hb i:nth-child(2){top:7px}.mnav .hb i:nth-child(3){top:14px}
+.mnav[open] .hb i:nth-child(1){top:7px;transform:rotate(45deg)}.mnav[open] .hb i:nth-child(2){opacity:0}.mnav[open] .hb i:nth-child(3){top:7px;transform:rotate(-45deg)}
 .mnav summary::-webkit-details-marker{display:none}
-.mnav[open] summary{background:var(--ink);color:var(--paper)}
-.mnav-panel{position:absolute;left:0;top:calc(100% + 8px);z-index:70;min-width:220px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(16,24,19,.45);display:grid;padding:6px 0}
+.mnav[open] summary{background:var(--sagelt)}
+.mnav-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:70;min-width:220px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(16,24,19,.45);display:grid;padding:6px 0}
 .site-nav .mnav-panel a{display:block;padding:13px 20px;font-size:17px;color:var(--ink);text-decoration:none;min-height:44px}
 .site-nav .mnav-panel a:hover,.site-nav .mnav-panel a:focus-visible{background:var(--sagelt)}
 @media (max-width:900px){.mnav{display:block}.site-nav{gap:10px;flex-wrap:nowrap}}
-@media (max-width:420px){.site-nav .btn{padding:14px 16px;letter-spacing:.08em}.site-nav .btn .arr{display:none}}
+.site-nav .mnav-panel a.mnav-cta{display:none}
+@media (max-width:600px){
+ .site-head .wrap{flex-wrap:nowrap;gap:12px;padding:18px 0 16px}
+ .site-nav .btn{display:none}
+ .site-nav .mnav-panel a.mnav-cta{display:block;font-weight:600;color:var(--clay);border-bottom:1px solid var(--line)}
+ .brand small{letter-spacing:.2em;font-size:10.5px;margin-top:6px}
+ .brand .logo{height:28px}
+ .mnav{margin-right:-8px}
+}
+@media (max-width:360px){.brand small{letter-spacing:.12em;font-size:9.5px}}
 /* Keep the breathing button off the contact form on small screens */
 .leaf-btn.tuck{opacity:0;pointer-events:none;transform:translateY(12px)}
 
@@ -350,9 +364,11 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <a href="#pricing">Pricing</a>
       <a href="#story">Why Be Outside</a>
       <a href="#about">About Stu</a>
+      <a class="btn" href="#contact">Book a session <span class="arr">→</span></a>
       <details class="mnav">
-        <summary aria-label="Menu">Menu</summary>
+        <summary aria-label="Menu"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span></summary>
         <div class="mnav-panel">
+          <a class="mnav-cta" href="#contact">Book a session →</a>
           <a href="#journey">How it works</a>
           <a href="#build-for-you">We build it</a>
           <a href="#pricing">Pricing</a>
@@ -361,7 +377,6 @@ video.hero-bg{animation:none;object-position:74% 50%}
           <a href="#contact">Contact</a>
         </div>
       </details>
-      <a class="btn" href="#contact">Book a session <span class="arr">→</span></a>
     </nav>
   </div>
 </header>
