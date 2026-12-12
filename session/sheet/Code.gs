@@ -342,7 +342,10 @@ function emailHtml(text, cids) {
     out.push('<p style="margin:0 0 4px;font:15px/1.6 Georgia,serif;color:#1E2820">' + esc(line) + "</p>");
   });
   if (box !== null) out.push("<pre>" + esc(box.join("\n")) + "</pre>");
-  return '<div style="max-width:640px">' + out.join("") + "</div>";
+  // Letterhead: logo and contour lines on top, contact line at the bottom.
+  var head = '<img src="https://beoutside.life/brand/letterhead.png" width="640" alt="Be Outside · Don\'t wait for summer vacation" style="display:block;width:100%;max-width:640px;height:auto;border:0;margin:0 0 22px">';
+  var foot = '<p style="margin:30px 0 0;padding-top:12px;border-top:2px solid #2C3A35;font:13px/1.5 Arial,sans-serif;color:#58625B"><b style="color:#2C3A35">Be Outside LLC</b> · Stu Baggaley · <a href="mailto:stu@beoutside.life" style="color:#58625B">stu@beoutside.life</a> · <a href="https://beoutside.life" style="color:#58625B">beoutside.life</a> · Smithfield, Utah</p>';
+  return '<div style="max-width:640px">' + head + out.join("") + foot + "</div>";
 }
 
 // ── insights across every client ─────────────────────────────

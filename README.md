@@ -9,6 +9,9 @@ The website for Be Outside LLC. Netlify publishes the `main` branch to beoutside
 - `404.html`: the page shown for a broken link.
 - `images/`: photos. Pages use the `.webp` copies. The `.jpg` copies are kept for share previews (`og:image`).
 - `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest`: the leaf icon. Its source is `favicon.svg`.
+- `brand/`: the one-line logo (light and dark SVG), logo PNGs for email, and `letterhead.png`, the logo-and-contour-lines header used on the client plan, its PDF and the client email.
+- `video/`: the homepage loops (trail hero, aster band) with still posters.
+- `images/be-outside-email-card.gif`: the animated email signature card. In Gmail, insert it by URL (https://beoutside.life/images/be-outside-email-card.gif) and link it to https://beoutside.life.
 
 The contact form uses Netlify Forms. Submissions appear in Netlify under **Forms**. Email alerts are set under **Forms → Form notifications**.
 
@@ -24,7 +27,6 @@ These open from a direct link (job applications and the like), but nothing publi
 
 - `session/`: Stu's facilitated Time Audit session at beoutside.life/session/. It sits behind a password, enforced by `netlify/edge-functions/session-auth.js` using the `SESSION_LOGIN` environment variable in Netlify (name:password). The same function serves `session/key.js` from `SESSION_MAIL_KEY`, which lets the session email a client their plan.
 - `session/config.js`: scoring, the three settings (business, school, homeschool), example tasks, kinds of work, team sizes and the Sheet address.
-- `session/sketch.js`: the sketch pad.
 - `session/sheet/`: the Google Apps Script that receives sessions, saves them to the Sheet and sends the client email. Setup steps are in `session/sheet/SETUP.md`.
 
 Old links to `/time-audit/` and `/field-walk/` go to the homepage contact form. `/session/classic/` goes to `/session/`.
