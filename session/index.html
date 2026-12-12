@@ -253,7 +253,66 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .lh-top{display:block;width:calc(100% + 2*clamp(20px,3vw,36px));max-width:none;margin:calc(-1*clamp(20px,3vw,36px)) calc(-1*clamp(20px,3vw,36px)) 26px;height:auto}
 .lh-foot{margin:34px 0 0;padding-top:14px;border-top:2px solid var(--forest);font-size:13px;letter-spacing:.02em;color:var(--muted)}
 .lh-foot b{color:var(--forest);font-weight:600}
-@media print{.lh-top{width:100%;margin:0 0 22px}.plan-foot{break-inside:avoid}.confetti{display:none!important}.rp-skwrap{break-inside:avoid;page-break-inside:avoid}.rp-sketch{break-inside:avoid;page-break-inside:avoid;max-height:9in;width:auto;max-width:100%}}
+@page{size:letter;margin:.55in .6in .6in}
+.pd{display:none}
+@media print{
+ #plan{display:none!important}.screen>.panel:first-child{display:none!important}
+ .pd{display:block;color:#1E2820;font:10pt/1.5 Inter,Arial,sans-serif}
+ .pd-k{font:600 7.5pt/1.2 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#667D6B;margin:0 0 4pt}
+ .pd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24pt}
+ .pd-brand img{height:30pt;width:auto;display:block}
+ .pd-brand p{margin:5pt 0 0;font:600 7pt Inter,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#667D6B}
+ .pd-top address{font-style:normal;text-align:right;font-size:8.5pt;line-height:1.5;color:#58625B}
+ .pd-topo{display:block;width:100%;height:30pt;object-fit:cover;object-position:50% 40%;opacity:.55;margin:10pt 0 0;border-bottom:1.5pt solid #2C3A35}
+ .pd-title{display:flex;justify-content:space-between;align-items:flex-end;gap:24pt;margin:18pt 0 12pt}
+ .pd-title h1{font:400 26pt/1.05 Newsreader,Georgia,serif;margin:0;color:#2C3A35}
+ .pd-meta{border-collapse:collapse;font-size:9pt}
+ .pd-meta th{text-align:left;font-weight:600;color:#58625B;padding:2pt 12pt 2pt 0}.pd-meta td{text-align:right;padding:2pt 0}
+ .pd-for{border:1pt solid #DAD4C6;background:#F7F4EF;padding:9pt 12pt;margin:0 0 6pt;width:55%}
+ .pd-for p:last-child{margin:0}
+ .pd-h{display:flex;align-items:baseline;gap:9pt;font:400 15pt/1.2 Newsreader,Georgia,serif;color:#2C3A35;margin:18pt 0 8pt;padding-bottom:4pt;border-bottom:1pt solid #2C3A35;break-after:avoid}
+ .pd-h span{font:600 9pt Inter,Arial,sans-serif;color:#AE6E57;letter-spacing:.08em}
+ .pd-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1pt solid #DAD4C6;margin:0 0 10pt}
+ .pd-stats div{padding:8pt 10pt;border-left:1pt solid #DAD4C6}.pd-stats div:first-child{border-left:0}
+ .pd-stats b{display:block;font:400 18pt/1.1 Newsreader,Georgia,serif;color:#2C3A35}.pd-stats span{font-size:8pt;color:#58625B}
+ .pd-tbl{width:100%;border-collapse:collapse;font-size:9pt;margin:0 0 8pt}
+ .pd-tbl th{text-align:left;font:600 7.5pt Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#58625B;background:#F1EEE6;padding:5pt 6pt;border-bottom:1pt solid #2C3A35}
+ .pd-tbl td{padding:5pt 6pt;border-bottom:.75pt solid #DAD4C6;vertical-align:top}
+ .pd-tbl tr{break-inside:avoid}.pd-tbl .r{text-align:right;white-space:nowrap}.pd-tbl .muted{color:#58625B}
+ .pd-tbl tr.pick td{background:#FBF3EC}.pd-tbl em{font-style:normal;color:#AE6E57;font-size:8pt}
+ .pd-lines td:nth-child(2){color:#58625B;font-size:8.5pt}
+ .pd-lines tfoot td{border-bottom:0;padding-top:7pt;font-size:10pt}.pd-lines tfoot tr:first-child td{border-top:1.5pt solid #2C3A35}
+ .pd-lines tfoot tr.sub td{padding-top:0;font-size:8.5pt;color:#58625B}
+ .pd-lines td:first-child{width:27%}
+ .pd-lines tfoot tr:first-child td{font:600 10.5pt Inter,Arial,sans-serif;color:#1E2820}
+ .pd-lines tfoot tr:first-child td b{font:400 16pt Newsreader,Georgia,serif;color:#2C3A35}
+ .pd-kv{width:100%;border-collapse:collapse;font-size:9pt;margin:4pt 0 8pt}
+ .pd-kv th{width:28%;text-align:left;vertical-align:top;font-weight:600;color:#2C3A35;padding:4pt 10pt 4pt 0;border-bottom:.75pt solid #E8E3D6}
+ .pd-kv td{padding:4pt 0;border-bottom:.75pt solid #E8E3D6}.pd-kv tr{break-inside:avoid}
+ .pd-fig{margin:6pt 0 10pt;break-inside:avoid}.pd-fig img{display:block;max-width:100%;max-height:4.2in;width:auto;border:.75pt solid #DAD4C6}
+ .pd-fig figcaption{font-size:7.5pt;color:#58625B;margin-top:3pt}
+ .pd-prompt{border:1pt solid #DAD4C6;padding:8pt 10pt;margin:6pt 0 8pt}
+ .pd-prompt pre{margin:0;white-space:pre-wrap;font:8.5pt/1.45 "SF Mono",Menlo,Consolas,monospace;color:#1E2820}
+ .pd-note{font-size:8.5pt;color:#58625B;margin:6pt 0}
+ .pd-terms{border-top:.75pt solid #DAD4C6;margin-top:10pt;padding-top:8pt;font-size:8.5pt;color:#58625B;break-inside:avoid}.pd-terms p{margin:0 0 3pt}
+ .pd-est{break-inside:avoid}
+ .pd-foot{display:flex;justify-content:space-between;gap:12pt;margin-top:22pt;padding-top:6pt;border-top:1.5pt solid #2C3A35;font-size:7.5pt;color:#58625B;break-inside:avoid}
+}
+@media print{
+ :root{--paper:#fff;--card:#fff}
+ html,body,main,.screen,.panel,#plan{background:#fff!important}
+ .screen>.panel:not(:first-child),#nextPanel,#sendPanel{display:none!important}
+ .wrap{max-width:none!important;padding:0!important}
+ .plan-sec{grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;break-inside:auto}
+ .plan-sec>h4{break-after:avoid}
+ .plan-head{break-after:avoid}
+ .plan-table tr{break-inside:avoid}
+ h5{break-after:avoid}
+ .rp-prompt{font-size:11.5px;line-height:1.5}
+ .rp-sketch{max-height:4.6in;width:auto;max-width:100%;object-fit:contain}
+ body{font-size:13px}
+}
+@media print{.lh-top{width:100%;margin:0 0 18px}.plan-foot{break-inside:avoid}.confetti{display:none!important}.rp-skwrap{break-inside:avoid;page-break-inside:avoid}.rp-sketch{break-inside:avoid;page-break-inside:avoid;max-height:9in;width:auto;max-width:100%}}
 .plan-meta{text-align:right;font-size:14px;color:var(--muted);line-height:1.7}
 .plan-sec{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;padding:24px 0;border-bottom:1px solid var(--line)}
 .plan-sec>h4{font:400 24px/1.15 var(--serif);color:var(--forest)}
@@ -275,6 +334,8 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .rp-map svg,.rp-map img{position:absolute;inset:0;width:100%;height:100%}
 .plan-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:2px solid var(--forest);font-size:13px;color:var(--muted)}
 .plan-foot b{color:var(--forest);font-weight:600}
+.ns-table td:first-child{width:62%}.ns-table td.n{white-space:normal}
+.ns-d{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--muted)}
 .send-row{display:flex;flex-direction:column;gap:12px;align-items:stretch}
 .send-main{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;width:100%;min-height:72px;padding:16px 22px;border:0;border-radius:6px;background:var(--clay);color:#fff;text-align:left;cursor:pointer;box-shadow:0 10px 24px -12px rgba(174,110,87,.75);transition:transform .15s,box-shadow .15s,background .15s}
 .send-main svg{width:28px;height:28px}
@@ -288,7 +349,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .status.ok{color:var(--sage);font-weight:600}.status.warn{color:#9B3D2A}
 @media (max-width:760px){.plan-sec{grid-template-columns:1fr;gap:8px}.plan-head{grid-template-columns:1fr}.plan-meta{text-align:left}}
 @media print{.site-head,.scene,.facbar,.nav-row,.send-panel,.site-foot,.facnote{display:none!important}body{background:#fff}.panel{border:0;padding:0}.rp-prompt{max-height:none}
- html:not(.light-only){--paper:#F4F1EA;--card:#FBFAF6;--band:#E8E3D6;--forest:#2C3A35;--deep:#1D2A23;--ink:#1E2820;--muted:#58625B;--line:#DAD4C6;--sage:#667D6B;--sagelt:#E7EBE4;--clay:#AE6E57;--sand:#D6BC8E;--head:#2C3A35;color-scheme:light}}
+ html:not(.light-only){--paper:#FFFFFF;--card:#FFFFFF;--band:#E8E3D6;--forest:#2C3A35;--deep:#1D2A23;--ink:#1E2820;--muted:#58625B;--line:#DAD4C6;--sage:#667D6B;--sagelt:#E7EBE4;--clay:#AE6E57;--sand:#D6BC8E;--head:#2C3A35;color-scheme:light}}
 /* dark mode: same principles as the homepage — neutral near-black, lighter surfaces for depth,
    soft white text, sand for buttons and selected answers, clay for the step you start with */
 @media screen and (prefers-color-scheme:dark){
@@ -487,6 +548,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
   <!-- 4 SUMMIT -->
   <section class="screen" data-i="4" aria-labelledby="h4">
     <div class="panel"><div id="plan"></div></div>
+    <div id="printDoc" class="pd" aria-hidden="true"></div>
     <div class="panel" id="nextPanel" hidden>
       <h3>Next steps and prices</h3>
       <p class="hint">Tick what you talked about. It shows on the plan and in the email, and Stu sends the real invoice afterward.</p>
@@ -810,10 +872,35 @@ function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateSt
  <div class="plan-foot"><span><b>Be Outside LLC</b> · Stu Baggaley · stu@beoutside.life · beoutside.life · Smithfield, Utah</span><span>Estimates, not promises.</span></div>`;
  const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Sent to the client ${new Date(A.emailedAt).toLocaleString()}. Sending again sends a fresh copy and updates the sheet.${FAC?" Done with this client? Press New client before the next one.":""}`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to the sheet ${new Date(A.sentAt).toLocaleString()}. Saving again updates the same entry.${FAC?" Done with this client? Press New client before the next one.":""}`}else{st.textContent="";st.className="status"}mailLabel();
 }
-// Letterhead around the plan: logo and contour lines on top, contact line at the bottom (screen, print and PDF).
-const _renderPlan=renderPlan;renderPlan=function(){_renderPlan();const pl=$("#plan");if(!pl||pl.querySelector(".lh-top"))return;
- pl.insertAdjacentHTML("afterbegin",'<img class="lh-top" src="/brand/letterhead.png" alt="Be Outside · Don\'t wait for summer vacation">');
-};
+// Letterhead on the on-screen plan.
+const _renderPlan=renderPlan;renderPlan=function(){_renderPlan();const pl=$("#plan");if(pl&&!pl.querySelector(".lh-top"))pl.insertAdjacentHTML("afterbegin",'<img class="lh-top" src="/brand/letterhead.png" alt="Be Outside · Don\'t wait for summer vacation">');renderPrintDoc()};
+// The printed / PDF version: a business document (letterhead, prepared-for box, numbered sections, estimate with line items).
+function renderPrintDoc(){const el=$("#printDoc");if(!el)return;const s=totals(),R=ranked(),designs=builtDesigns(),q=PR?quote():{items:[]},o=v=>esc(v)||"—";
+ const dt=d=>d.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}),no=A.id.slice(-6).toUpperCase();
+ let sec=0;const H=t=>`<h2 class="pd-h"><span>${pad2(++sec)}</span>${esc(t)}</h2>`;
+ const kv=rows=>`<table class="pd-kv">${rows.filter(r=>r[1]).map(r=>`<tr><th>${esc(r[0])}</th><td>${r[1]}</td></tr>`).join("")}</table>`;
+ el.innerHTML=`<header class="pd-top"><div class="pd-brand"><img src="/brand/logo-light.svg" alt="Be Outside"><p>Don't wait for summer vacation</p></div>
+  <address>Be Outside LLC<br>Stu Baggaley<br>stu@beoutside.life<br>beoutside.life<br>Smithfield, Utah</address></header>
+ <img class="pd-topo" src="/images/topo.svg" alt="">
+ <div class="pd-title"><div><p class="pd-k">Time Audit</p><h1>Plan &amp; Estimate</h1></div>
+  <table class="pd-meta"><tr><th>Plan no.</th><td>${esc(no)}</td></tr><tr><th>Date</th><td>${esc(dt(new Date()))}</td></tr><tr><th>Check-in by</th><td>${esc(dt(followUp()))}</td></tr></table></div>
+ <div class="pd-for"><p class="pd-k">Prepared for</p><p><b>${o(A.org.trim()||A.who.trim())}</b>${A.org.trim()&&A.who.trim()?"<br>"+esc(A.who.trim()):""}${okEmail(A.email.trim())?"<br>"+esc(A.email.trim()):""}</p></div>
+ ${H("Where the time goes")}
+ <div class="pd-stats"><div><b>${hrs(s.total)}</b><span>hours a week listed</span></div><div><b>${hrs(s.back)}</b><span>hours a week that could come back</span></div><div><b>${hrs(Math.round(s.back*s.weeks))}</b><span>hours over a ${esc(aud(A.audience).yearLabel)}</span></div></div>
+ <table class="pd-tbl"><thead><tr><th>#</th><th>Task</th><th class="r">Hours/wk</th><th>Fit</th><th>Tool idea</th></tr></thead><tbody>${R.map((t,k)=>`<tr><td>${k+1}</td><td>${esc(t.name)}</td><td class="r">${hrs(num(t.hours))}</td><td>${esc(band(t).label)}</td><td>${wonBack(t)?esc(ideaFor(t.name,A.audience)):"—"}</td></tr>`).join("")}</tbody></table>
+ ${designs.map(({t,d})=>{const st=real(d),pk=st.find(x=>x.i===d.picked),g=guideFor(t,d),f=flowStats(d),ims=imagesOf({t,d});
+  return `<section class="pd-sec">${H("Built together: "+t.name.trim())}
+  <table class="pd-tbl"><thead><tr><th>#</th><th>How it runs today</th><th>Who</th><th>Waits</th></tr></thead><tbody>${st.map((x,k)=>`<tr${x.i===d.picked?' class="pick"':""}><td>${k+1}</td><td>${esc(x.t)}${x.i===d.picked?" <em>· start here</em>":""}</td><td>${esc(WHOL[d.who[x.i]]||"Me")}</td><td>${d.wait[x.i]&&d.wait[x.i]!=="none"?esc(d.wait[x.i][0].toUpperCase()+d.wait[x.i].slice(1)):"No"}</td></tr>`).join("")}</tbody></table>
+  ${kv([["Where the time hides",f.hand||f.wh||f.wd?`${f.hand} handoff${f.hand===1?"":"s"} · ${f.wh+f.wd} step${f.wh+f.wd===1?"":"s"} that wait${f.wd?` (${f.wd} for days)`:""}`:""],["Start here",o(pk&&pk.t)],["A person always checks",o((d.guard||"").trim()||g.human)],["The better workflow",hasFlow(d)&&(d.newFlow||"").trim()?esc(d.newFlow.trim()).replace(/\n/g,"<br>"):""],["Templates to make",hasFlow(d)&&(d.templates||"").trim()?esc(d.templates.trim()):""],["Tested together",hasAI(d)?`${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}`:""]])}
+  ${ims.map((im,k)=>`<figure class="pd-fig"><img src="${im.src()}" alt="Workflow sketch"><figcaption>Sketch${ims.length>1?" "+(k+1):""} · ${esc(t.name.trim())}</figcaption></figure>`).join("")}
+  ${hasAI(d)?`<div class="pd-prompt"><p class="pd-k">AI instructions · version 1</p><pre>${esc(d.prompt||"")}</pre></div>`:""}</section>`}).join("")}
+ <section class="pd-sec">${H("Using the time")}${kv([["The time goes to",o(timePlan())],["More time for",(A.favorite||"").trim()?esc(A.favorite.trim()):""],["Starting point",designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")],["How we'll know",`Use it for two weeks and notice the hours again. Stu will check in by ${esc(dt(followUp()))}. A person stays responsible for every final decision.`]])}</section>
+ ${q.items.length?`<section class="pd-sec pd-est">${H("Estimate")}
+  <table class="pd-tbl pd-lines"><thead><tr><th>Item</th><th>Description</th>${q.f?'<th class="r">Standard</th>':""}<th class="r">${q.f?"Your price":"Price"}</th></tr></thead><tbody>${q.items.map(x=>`<tr><td><b>${esc(x.it.name)}</b></td><td>${esc(x.it.desc||"")}</td>${q.f?`<td class="r muted">${esc(x.std)}</td>`:""}<td class="r"><b>${esc(x.fnd||x.std)}</b></td></tr>`).join("")}</tbody>
+  <tfoot><tr><td colspan="${q.f?3:2}" class="r">Total${q.extra?" (fixed items)":""}</td><td class="r"><b>${q.total?PR.money(q.total):"—"}</b></td></tr>${q.extra?`<tr class="sub"><td colspan="${q.f?4:3}" class="r">${esc(q.extra.replace(/^ plus /,"Plus "))}</td></tr>`:""}</tfoot></table>
+  ${q.f?`<p class="pd-note"><b>${esc(PR.founding.label)}.</b> ${esc(PR.founding.terms)}</p>`:""}
+  <div class="pd-terms"><p class="pd-k">Terms</p><p>This is an estimate, not an invoice. When you're ready, reply and Stu will send the invoice by email.</p>${(PR.notes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}</div></section>`:""}
+ <footer class="pd-foot"><span>Be Outside LLC · stu@beoutside.life · beoutside.life · Smithfield, Utah</span><span>Plan ${esc(no)} · Estimates, not promises.</span></footer>`}
 function planText(){const s=totals();const L=[`BE OUTSIDE · OUR PLAN · ${A.org.trim()||A.who.trim()}`,`${hrs(s.total)} hours a week listed · about ${hrs(s.back)} could come back (${hrs(Math.round(s.back*s.weeks))} a ${aud(A.audience).yearLabel})`,"","TASKS",...ranked().map(t=>`- ${t.name.trim()} · ${hrs(num(t.hours))} h/wk · ${band(t).label}${wonBack(t)?` · Tool idea: ${ideaFor(t.name,A.audience)}`:""}`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,...(r.new_workflow?["The better workflow:",r.new_workflow]:[]),...(r.templates_to_make?[`Templates to make: ${r.templates_to_make}`]:[]),...(r.tool_instructions?["AI instructions:",r.tool_instructions]:[]))});
  L.push(...quoteText());L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,...((A.favorite||"").trim()?[`More time for: ${A.favorite.trim()}`]:[]),`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
@@ -865,8 +952,8 @@ function renderNext(){const P=$("#nextPanel");if(!PR){P.hidden=true;return}P.hid
 function renderNextTotal(){const q=quote();$("#nextTotal").textContent=q.items.length?`${q.items.length} item${q.items.length>1?"s":""} · ${q.total?PR.money(q.total):""}${q.total?q.extra:q.extra.replace(/^ plus /,"")}${q.f?" · founding client prices":""}`:"Nothing ticked yet."}
 $("#foundingOn").addEventListener("change",()=>{A.founding=$("#foundingOn").checked;save();renderNext();renderPlan()});
 function quoteHTML(){const q=quote();if(!q.items.length)return "";
- return `<div class="plan-sec"><h4><small>${"0"+(3+builtDesigns().length)}</small>Next steps</h4><div><table class="plan-table"><thead><tr><th>What</th><th>Price</th></tr></thead><tbody>${q.items.map(x=>`<tr><td>${esc(x.it.name)}<br><span class="muted" style="font-size:13px">${esc(x.it.desc)}</span></td><td class="n">${x.fnd?`<b>${esc(x.fnd)}</b><br><span style="font-size:12px">${esc(PR.founding.label)} price · standard ${esc(x.std)}</span>`:esc(x.std)}</td></tr>`).join("")}</tbody></table>
-  ${q.total?`<p style="margin-top:10px"><b>${PR.money(q.total)}</b> ${esc(q.extra)}.</p>`:""}
+ return `<div class="plan-sec"><h4><small>${"0"+(3+builtDesigns().length)}</small>Next steps</h4><div><table class="plan-table ns-table"><thead><tr><th>What</th><th>Price</th></tr></thead><tbody>${q.items.map(x=>`<tr><td>${esc(x.it.name)}<span class="ns-d">${esc(x.it.desc)}</span></td><td class="n">${x.fnd?`<b>${esc(x.fnd)}</b><br><span style="font-size:12px">${esc(PR.founding.label)} price · standard ${esc(x.std)}</span>`:esc(x.std)}</td></tr>`).join("")}</tbody></table>
+  ${q.total?`<p style="margin-top:10px">Total: <b>${PR.money(q.total)}</b>${q.extra?" "+esc(q.extra):""}</p>`:""}
   ${q.f?`<p class="muted" style="font-size:13.5px">${esc(PR.founding.label)}: ${esc(PR.founding.terms)}</p>`:""}
   <p class="muted" style="font-size:13.5px">${PR.notes.map(esc).join(" ")}</p></div></div>`}
 function quoteText(){const q=quote();if(!q.items.length)return [];
