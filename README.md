@@ -19,6 +19,7 @@ These open from a direct link (job applications and the like), but nothing publi
 - `portfolio/`: learning design portfolio. Shared photos come from `/images/`; `portfolio/img/` holds the portfolio's own screenshots.
 - `experiences/`: outdoor experiences.
 - `trail-walk/`: the free Trail Walk film, lessons and PDFs in `trail-walk/downloads/`.
+- `number-birds/`: Number Birds, a K–4 bird math game in one self-contained page. Progress saves in each player's browser.
 
 ## Client session (private)
 
