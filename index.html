@@ -56,11 +56,20 @@
 @media (max-width:860px){.walk{grid-template-columns:1fr}.walk-photos{display:none}.walk-steps{padding:64px 0}.walk-steps>.sec-head,.walk-steps>.jlinks{padding:0 20px}.wstep{min-height:0;opacity:1;max-width:none;margin-bottom:56px}.wstep>*:not(img){padding:0 20px}
 .wstep-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent)}}
 
-/* values band */
-.values .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px clamp(22px,3vw,40px);padding:38px 0}
-.values span{display:inline-flex;align-items:baseline;gap:14px}
-.values b{white-space:nowrap;font:400 clamp(28px,2.7vw,40px)/1.1 var(--serif);color:var(--sand);letter-spacing:-.01em}
-.values i{font-style:normal;font-size:16px;letter-spacing:.06em;color:#E4EAE4}
+/* trail strip: the five stops as trail markers */
+.trail-strip{background:var(--paper);border-bottom:1px solid var(--line)}
+.trail-strip .wrap{display:flex;align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(30px,3.4vw,44px) 0}
+.trail-strip .eyebrow{white-space:nowrap;margin:0}
+.trail-strip ol{list-style:none;flex:1;display:flex;justify-content:space-between;position:relative;margin:0;padding:0}
+.trail-strip ol::before{content:"";position:absolute;left:7px;right:7px;top:7px;border-top:2px dashed var(--clay);opacity:.55}
+.trail-strip li{position:relative}
+.trail-strip a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--head,var(--forest))}
+.trail-strip a::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--clay);margin-bottom:8px;transition:background .2s}
+.trail-strip a:hover::before,.trail-strip a:focus-visible::before{background:var(--clay)}
+.trail-strip i{font:600 12px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--clay)}
+.trail-strip b{font:400 clamp(17px,2vw,28px)/1.1 var(--serif);font-weight:400;letter-spacing:-.01em;white-space:nowrap}
+.trail-strip li:last-child a{align-items:flex-end;text-align:right}
+@media (max-width:760px){.trail-strip .wrap{flex-direction:column;align-items:stretch;gap:20px}.trail-strip b{white-space:normal}}
 
 /* journey links */
 .jlinks{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:clamp(44px,5vw,68px);padding-top:28px;border-top:1px solid var(--line);align-items:center}
@@ -402,14 +411,18 @@ video.hero-bg{animation:none;object-position:74% 50%}
   <a class="trailhead" href="#what">Begin the walk <span>↓</span></a>
 </section>
 
-<section class="dark values" aria-label="What we stand for">
+<nav class="trail-strip topo" aria-label="How it works, in five stops">
   <div class="wrap">
-    <span><b>15+ years</b><i>teaching and learning design</i></span>
-    <span><b>Built together</b><i>for your real work</i></span>
-    <span><b>People first</b><i>technology second</i></span>
-    <span><b>Room to breathe</b><i>by design</i></span>
+    <p class="eyebrow">The walk</p>
+    <ol>
+      <li><a href="#journey"><i>01</i><b>Notice</b></a></li>
+      <li><a href="#journey"><i>02</i><b>Wonder</b></a></li>
+      <li><a href="#journey"><i>03</i><b>Sketch</b></a></li>
+      <li><a href="#journey"><i>04</i><b>Field test</b></a></li>
+      <li><a href="#journey"><i>05</i><b>Publish</b></a></li>
+    </ol>
   </div>
-</section>
+</nav>
 
 
 
