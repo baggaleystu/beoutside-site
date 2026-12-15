@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/walk.css">
 <style>
 /* hero: walk into the photo */
 .hero-walk{position:relative;min-height:clamp(640px,94vh,1000px);display:flex;align-items:center;overflow:hidden}
@@ -56,20 +57,6 @@
 @media (max-width:860px){.walk{grid-template-columns:1fr}.walk-photos{display:none}.walk-steps{padding:64px 0}.walk-steps>.sec-head,.walk-steps>.jlinks{padding:0 20px}.wstep{min-height:0;opacity:1;max-width:none;margin-bottom:56px}.wstep>*:not(img){padding:0 20px}
 .wstep-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent)}}
 
-/* trail strip: the five stops as trail markers */
-.trail-strip{background:var(--paper);border-bottom:1px solid var(--line)}
-.trail-strip .wrap{display:flex;align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(30px,3.4vw,44px) 0}
-.trail-strip .eyebrow{white-space:nowrap;margin:0}
-.trail-strip ol{list-style:none;flex:1;display:flex;justify-content:space-between;position:relative;margin:0;padding:0}
-.trail-strip ol::before{content:"";position:absolute;left:7px;right:7px;top:7px;border-top:2px dashed var(--clay);opacity:.55}
-.trail-strip li{position:relative}
-.trail-strip a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--head,var(--forest))}
-.trail-strip a::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--clay);margin-bottom:8px;transition:background .2s}
-.trail-strip a:hover::before,.trail-strip a:focus-visible::before{background:var(--clay)}
-.trail-strip i{font:600 12px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--clay)}
-.trail-strip b{font:400 clamp(17px,2vw,28px)/1.1 var(--serif);font-weight:400;letter-spacing:-.01em;white-space:nowrap}
-.trail-strip li:last-child a{align-items:flex-end;text-align:right}
-@media (max-width:760px){.trail-strip .wrap{flex-direction:column;align-items:stretch;gap:20px}.trail-strip b{white-space:normal}}
 
 /* journey links */
 .jlinks{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:clamp(44px,5vw,68px);padding-top:28px;border-top:1px solid var(--line);align-items:center}
@@ -408,23 +395,130 @@ video.hero-bg{animation:none;object-position:74% 50%}
       </div>
     </div>
   </div>
-  <a class="trailhead" href="#what">Begin the walk <span>↓</span></a>
+  <a class="trailhead" href="#walk">Begin the walk <span>↓</span></a>
 </section>
 
-<nav class="trail-strip topo" aria-label="How it works, in five stops">
-  <div class="wrap">
-    <p class="eyebrow">The walk</p>
-    <ol>
-      <li><a href="#journey"><i>01</i><b>Notice</b></a></li>
-      <li><a href="#journey"><i>02</i><b>Wonder</b></a></li>
-      <li><a href="#journey"><i>03</i><b>Sketch</b></a></li>
-      <li><a href="#journey"><i>04</i><b>Field test</b></a></li>
-      <li><a href="#journey"><i>05</i><b>Publish</b></a></li>
-    </ol>
+
+
+
+<!-- The walk: an illustrated version of the sections below. Drawn by /js/walk.js, styled by /css/walk.css. Hidden without JavaScript. -->
+<section class="wk" id="walk" aria-label="Take the walk" hidden>
+  <div class="wk-stage">
+    <div class="wk-sky"></div>
+    <div class="wk-stars"></div>
+    <canvas class="wk-sun" width="160" height="160" aria-hidden="true"></canvas>
+    <div class="wk-layer wk-L-clouds" data-f=".05" aria-hidden="true"></div>
+    <div class="wk-layer wk-L-far" data-f=".13" aria-hidden="true"></div>
+    <div class="wk-layer wk-L-mid" data-f=".3" aria-hidden="true"></div>
+    <div class="wk-layer wk-L-hills" data-f=".58" aria-hidden="true"></div>
+    <div class="wk-layer wk-L-world" data-f="1" aria-hidden="true"></div>
+    <div class="wk-dusk"></div>
+    <div class="wk-signs">
+      <div class="wk-sign" data-x=".9" data-id="trailhead" aria-hidden="true">
+        <div class="wk-boards"><span class="wk-board wk-big">Trailhead</span><span class="wk-board wk-r">The walk · 1 mile</span></div>
+        <div class="wk-post"></div>
+      </div>
+      <article class="wk-sign" data-x="1.9" data-label="What I do">
+        <div class="wk-card">
+          <p class="eyebrow">What I do</p>
+          <h2>Teach. Build. <em>Empower.</em></h2>
+          <div class="wk-items">
+            <div><h3>Teach you to build.</h3><p>Hands-on workshops where you leave with a working tool, not a slideshow.</p></div>
+            <div><h3>Build it with you.</h3><p>Custom tools and workflows designed around how your team already works.</p></div>
+            <div><h3>Empower your team.</h3><p>Pilot, pick the best and roll it out with training and ongoing support, so everyone can build and use them.</p></div>
+          </div>
+        </div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-r">Teach</span><span class="wk-board wk-l">Build</span><span class="wk-board wk-r">Empower</span></div>
+        <div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="3.0" data-label="Who it's for">
+        <div class="wk-card">
+          <p class="eyebrow">Who it's for</p>
+          <h2>Two trails. <em>Same view.</em></h2>
+          <div class="wk-items">
+            <div><h3>Schools &amp; districts</h3><p>Teacher-built tools that fit your students and cut what you spend on software.</p></div>
+            <div><h3>Businesses</h3><p>Workflows that give your team hours back each week.</p></div>
+          </div>
+        </div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-l">Schools &amp; districts</span><span class="wk-board wk-r">Businesses</span></div>
+        <div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="4.1" data-label="Notice">
+        <div class="wk-card"><img class="wk-photo" src="images/san-juan-canyon.webp" alt="The San Juan River winding through a sandstone canyon" loading="lazy"><p class="eyebrow">How it works · Stop 1 of 5</p><h2>Notice.</h2><p>We start with a Time Audit to see where your time actually goes.</p></div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">01</span></div><div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="5.0" data-label="Wonder">
+        <div class="wk-card"><img class="wk-photo" src="images/mountain-lake-sunset.webp" alt="A still mountain lake at dusk" loading="lazy"><p class="eyebrow">How it works · Stop 2 of 5</p><h2>Wonder.</h2><p>We ask what would change if that work took half the time.</p></div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">02</span></div><div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="5.9" data-label="Sketch">
+        <div class="wk-card"><img class="wk-photo" src="images/trail-walk-journal.webp" alt="A nature-journal sketch of a juniper and a desert flower" loading="lazy"><p class="eyebrow">How it works · Stop 3 of 5</p><h2>Sketch.</h2><p>We design a tool or workflow together on paper first.</p></div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">03</span></div><div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="6.8" data-label="Field test">
+        <div class="wk-card"><img class="wk-photo" src="images/mt-naomi-hike.webp" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy"><p class="eyebrow">How it works · Stop 4 of 5</p><h2>Field test.</h2><p>You try it in your real work and see what holds up.</p></div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">04</span></div><div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="7.7" data-label="Publish">
+        <div class="wk-card"><img class="wk-photo" src="images/bears-ears-ridge.webp" alt="A red-rock ridge above a green river valley near Bears Ears" loading="lazy"><p class="eyebrow">How it works · Stop 5 of 5</p><h2>Publish.</h2><p>We polish it, share it and empower others to use it and build their own.</p></div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">05</span></div><div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="8.8" data-label="Why me">
+        <div class="wk-card">
+          <p class="eyebrow">Why me</p>
+          <h2>Hi, I'm Stu Baggaley.</h2>
+          <p><img class="wk-stu" src="images/stu-on-trail.webp" alt="Stu Baggaley smiling on a trail" loading="lazy">I'm a teacher with 15+ years in the classroom and an M.Ed. in Learning and Technology. I built my own AI tools for my students and colleagues, and now I teach others to do the same.</p>
+          <p style="margin-top:10px;clear:both">I'm not a tech company selling software. I'm a teacher who shows you how to build your own.</p>
+        </div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-big">Overlook</span></div>
+        <div class="wk-post"></div>
+      </article>
+      <article class="wk-sign" data-x="9.9" data-label="Camp">
+        <div class="wk-card">
+          <p class="eyebrow">End of the trail</p>
+          <h2>Don't wait for <em>summer vacation.</em></h2>
+          <p>The tools you build give you time back every week, to teach better, lead better and take care of yourself.</p>
+          <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
+        </div>
+        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-big">Camp</span></div>
+        <div class="wk-post"></div>
+      </article>
+      <div class="wk-fire" data-x="10.2" aria-hidden="true"><span class="wk-glow"></span></div>
+    </div>
+    <div class="wk-hiker" aria-hidden="true">
+      <svg viewBox="0 0 46 74">
+        <defs><filter id="wkwob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
+        <g filter="url(#wkwob)">
+          <ellipse cx="23" cy="72" rx="14" ry="2.6" fill="#3C4A3A" opacity=".25"/>
+          <g class="lg lg2"><path d="M22 44 L19 58 L20 70" stroke="#3B4C55" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/><path d="M20 70 l5 0" stroke="#4A3526" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="ar ar2"><path d="M22 27 L18 37 L19 44" stroke="#5E7A66" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/></g>
+          <g class="bod">
+            <rect x="11" y="22" width="11" height="17" rx="4" fill="#AE6E57" opacity=".92"/>
+            <rect x="12.5" y="19.5" width="8" height="4" rx="2" fill="#8E5442" opacity=".9"/>
+            <path d="M18 24 Q23 21 27 25 L28 44 Q22 47 17 44 Z" fill="#6F8D78"/>
+            <circle cx="24" cy="14" r="6.2" fill="#E8C4A2"/>
+            <path d="M16.5 12 Q24 4 31.5 12 Z" fill="#2C3A35"/><path d="M15 12.2 h18" stroke="#2C3A35" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g class="lg lg1"><path d="M23 44 L26 57 L25 70" stroke="#2F3F48" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25 70 l5 0" stroke="#3A291D" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="ar ar1"><path d="M24 27 L29 37 L31 44" stroke="#58735F" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M31 44 L34 70" stroke="#6B4D33" stroke-width="2" stroke-linecap="round"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="wk-layer wk-L-front" data-f="1.35" aria-hidden="true"></div>
+    <div class="wk-paper"></div>
+    <div class="wk-intro">
+      <p class="eyebrow">Take the walk</p>
+      <h2>A nature walk <em>for your work.</em></h2>
+    </div>
+    <p class="wk-hint" aria-hidden="true">Scroll to start the walk <span>↓</span></p>
+    <div class="wk-bar">
+      <p class="eyebrow">The walk</p>
+      <nav class="wk-map" aria-label="Trail map"><span class="wk-line"></span><span class="wk-walked"></span><span class="wk-me"></span></nav>
+      <a class="wk-skip" href="#what">Skip the walk ↓</a>
+    </div>
+    <div class="wk-loader" aria-hidden="true">Lacing up our boots…</div>
   </div>
-</nav>
-
-
+</section>
 
 <section class="sec band" id="what">
   <div class="wrap">
@@ -814,5 +908,6 @@ var lb=document.getElementById('leafBtn'),f=document.querySelector('#contact for
 document.querySelectorAll('video.loopvid').forEach(function(v){if(reduce||slow){v.removeAttribute('autoplay');v.pause();v.preload='none';return}
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.15}).observe(v)}else v.play()})})();
 </script>
+<script src="/js/walk.js" defer></script>
 </body>
 </html>
