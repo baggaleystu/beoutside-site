@@ -24,6 +24,11 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
+  for = "/number-birds/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
   for = "/portfolio/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
