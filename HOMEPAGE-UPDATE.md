@@ -156,7 +156,7 @@ Under "Who it's for → Schools & districts", replace the USBE guidance line wit
 
 ## 7. Why me: fold in "Why Be Outside"
 
-Remove the separate "Why Be Outside" section and the "AI takes the busywork. You take the walk." block. Add this short paragraph to "Why me", after the "I'm not a tech company…" line:
+Remove the separate "Why Be Outside" section. **Keep** the "AI takes the busywork. You take the walk." line, but move it into its own short band right after the trail (see section 10). Add this short paragraph to "Why me", after the "I'm not a tech company…" line:
 
 *Be Outside is named for what the hours are for: your students, your customers, each other, or simply outside. I spent years taking my classes outside to learn. Same idea, new work.*
 
@@ -175,6 +175,20 @@ Keep the credentials list as is.
 Remove the longer "Don't wait for summer vacation to feel like yourself again…" line from the old "Why Be Outside" block.
 
 ---
+
+## 10. Taglines and seasonal photos
+
+**Taglines** (Stu wants these kept and placed on purpose):
+- **Don't wait for summer vacation.** Brand line: logo/footer and the closing headline.
+- **AI takes the busywork. You take the walk.** A short full-width band right after the trail, as its payoff. Use a seasonal photo behind it.
+- **Work smarter, not harder, and not alone.** One line under the "What I do" heading (Teach. Build. Empower.).
+- In the closing, after the "Don't wait for summer vacation" headline and before the button, add: *You shouldn't have to work through your vacations to catch up. The time is already in your week.*
+
+**Seasonal photos:**
+- Group site photos into sets: winter (Dec–Feb), spring (Mar–May), summer (Jun–Aug), fall (Sep–Nov).
+- On page load, pick the set for the current month and swap the hero, the photo band and the trail stop photos. If a season has no photo for a spot, use the best year-round photo.
+- Keep the share/social image and the search data image fixed all year.
+- Make it easy for Stu to add photos later: one list (e.g. `seasons.js`) with each spot and its photo per season.
 
 ## 9. Contact form
 
