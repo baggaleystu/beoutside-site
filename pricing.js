@@ -14,7 +14,7 @@ window.BO_PRICING = {
   groups: [
     { key: "start",   label: "Start" },
     { key: "build",   label: "Build" },
-    { key: "district", label: "Districts" },
+    { key: "district", label: "Pilots" },
     { key: "train",   label: "Train" },
     { key: "support", label: "Support" },
   ],
@@ -24,6 +24,7 @@ window.BO_PRICING = {
     { id: "team",     group: "build", name: "Workflow build · team", desc: "Up to three workflows, or one small custom tool, with a check-in for each.", range: [3500, 5000], foundingRange: [2450, 3500] },
     { id: "app",      group: "build", name: "Custom app or tool", desc: "A tool built for one job your people do every week. Scoped together, then quoted.", from: 6000, foundingFrom: 4200 },
     { id: "pilot",    group: "district", name: "District pilot", desc: "A full-day Build workshop for a pilot team, six weeks of guided field-test coaching, and a showcase where your district picks the tools worth scaling. Everything is built inside the systems your district already approves, and student data never leaves them.", price: 7500, founding: 5250 },
+    { id: "teampilot", group: "district", name: "Business team pilot", desc: "A Time Audit session, one workflow built for your team, and a half-day training so everyone can use it and build the next one.", price: 2750, founding: 1925 },
     { id: "half",     group: "train", name: "Staff training · half day", desc: "Up to 30 people, hands-on, with breathing room built in.", price: 1200, founding: 850 },
     { id: "full",     group: "train", name: "Staff training · full day", desc: "Up to 30 people. Everyone leaves with something they built.", price: 2200, founding: 1550 },
     { id: "virtual",  group: "train", name: "Staff training · 90-min virtual", desc: "A live online session for any size team.", price: 600, founding: 425 },
