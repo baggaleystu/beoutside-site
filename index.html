@@ -68,6 +68,7 @@
 .tpanel .get b{display:block;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:4px}
 .trail-nav{display:none;gap:12px;margin-top:28px}.js .trail-nav{display:flex}
 .trail-nav .btn:disabled{opacity:.35;cursor:default}
+@media (min-width:761px) and (max-width:1100px){.tpanel{align-items:stretch}.tpanel img{aspect-ratio:auto;height:100%;min-height:280px}}
 @media (max-width:760px){.tpanel{grid-template-columns:1fr}.trail-map i{font-size:10px;letter-spacing:.1em}.trail-nav .btn{flex:1;padding:16px 12px}}
 @media (prefers-reduced-motion:reduce){.hiker{transition:none}.tpanel{animation:none}}
 /* journey links */
@@ -106,6 +107,7 @@
 .who ul{list-style:none;border-top:1px solid var(--line)}
 .who li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}
 .who .note{margin-top:20px;font-size:15px;color:var(--muted)}
+.who.two article{display:flex;flex-direction:column}.who.two ul{margin-bottom:auto}
 @media (max-width:1100px){.who{grid-template-columns:1fr 1fr}.who article:last-child{grid-column:1/-1}}
 .who.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .who.two .who-line{font:400 clamp(24px,2.2vw,30px)/1.25 var(--serif);color:var(--forest);margin-bottom:22px}
@@ -517,7 +519,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
     <article class="fg-plate" aria-labelledby="fg-write-h">
       <div class="fg-meta">
-        <p class="fg-no">Specimen 01</p>
+        <p class="fg-no">Classroom tool · Grades 3–8 writing</p>
         <h3 id="fg-write-h">Writing revision tool</h3>
         <dl class="fg-tags"><dt>Habitat</dt><dd>Grades 3–8 writing</dd><dt>Built with</dt><dd>My sixth graders</dd></dl>
         <p>Students paste a draft and get a score out of 24 across six skills, plus one clear next step. Short revision lessons use the student's own sentences as the practice. Nothing is saved or sent, and no names are used.</p>
@@ -545,7 +547,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
     <article class="fg-plate fg-flip" aria-labelledby="fg-birds-h">
       <div class="fg-meta">
-        <p class="fg-no">Specimen 02</p>
+        <p class="fg-no">Math game · Grades K–4</p>
         <h3 id="fg-birds-h">Number Birds</h3>
         <dl class="fg-tags"><dt>Habitat</dt><dd>K–4 math, Utah Core</dd><dt>Field notes</dt><dd>Progress saves on each device</dd></dl>
         <p>A nature-journal math game. Kids take numbers apart with twigs, sketches and number paths while local birds coach them. Help unlocks only after they try, and new strategies kids invent hatch a bird named after them. Aligned to the Utah Core.</p>
