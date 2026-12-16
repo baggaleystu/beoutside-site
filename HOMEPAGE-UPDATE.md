@@ -166,34 +166,9 @@ Keep the credentials list as is.
 
 ## 8. Closing
 
-Use the closing from section 10 (the summer vacation line is retired):
-
-> **Don't wait for summer vacation.**
-> The tools you build give you time back every week, to teach better, lead better and take care of yourself.
-> [Book a free 30-minute call →]
-
-Remove the longer "Don't wait for summer vacation to feel like yourself again…" line from the old "Why Be Outside" block.
+Use the closing from section 10. The summer vacation line is retired.
 
 ---
-
-## 10. Taglines and seasonal photos
-
-**Stu retired "Don't wait for summer vacation" (Dec 16).** Remove it from the whole site: homepage, `session/`, header/brand area, footer, page `<title>` and meta/share descriptions, and the breathing overlay if it appears there. The keynote listed in prices is the only exception until Stu renames it; leave its title alone.
-
-**Taglines now:**
-- **Main tagline: AI takes the busywork. You take the walk.** Use it wherever the old line was in the header/brand area and footer, in the page `<title>`/meta description, and as a short full-width band right after the trail with a seasonal photo behind it.
-- **Support line: Work smarter, not harder, and not alone.** One line under the "What I do" heading (Teach. Build. Empower.).
-- **Closing** (replaces section 8's headline):
-  > **The time is already in your week.**
-  > You shouldn't have to work through your vacations to catch up. The tools you build give you time back every week, to teach better, lead better and take care of yourself.
-  > [Book a free 30-minute call →]
-
-**Seasonal photos:**
-- Group site photos into sets: winter (Dec–Feb), spring (Mar–May), summer (Jun–Aug), fall (Sep–Nov).
-- On page load, pick the set for the current month and swap the hero, the photo band and the trail stop photos. If a season has no photo for a spot, use the best year-round photo.
-- **The Field test stop must always show a trail photo**, in every season. Only use trail photos for that spot in `seasons.js`; if a season has no trail photo, use the best year-round trail photo.
-- Keep the share/social image and the search data image fixed all year.
-- Make it easy for Stu to add photos later: one list (e.g. `seasons.js`) with each spot and its photo per season.
 
 ## 9. Contact form
 
