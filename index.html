@@ -8,12 +8,12 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#2C3A35">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Be Outside | Design your own AI tools · Smithfield, Utah</title>
-<meta name="description" content="I teach educators and business teams to design their own AI tools and workflows, built around the work they know best. Then I help your whole school, district or company use the best ones. Smithfield, Utah.">
+<title>Be Outside | AI takes the busywork. You take the walk.</title>
+<meta name="description" content="AI takes the busywork. You take the walk. I teach educators and business teams to design their own AI tools and workflows, built around the work they know best. Then I help your whole school, district or company use the best ones. Smithfield, Utah.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beoutside.life/">
 <meta property="og:title" content="Be Outside | The future is designing your own AI tools.">
-<meta property="og:description" content="I teach educators and business teams to design their own AI tools and workflows. Then I help your whole school, district or company use the best ones.">
+<meta property="og:description" content="AI takes the busywork. You take the walk. I teach educators and business teams to design their own AI tools and workflows. Then I help your whole school, district or company use the best ones.">
 <meta property="og:image" content="https://beoutside.life/images/winter-alpenglow.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -311,11 +311,11 @@
  .site-head .wrap{flex-wrap:nowrap;gap:12px;padding:18px 0 16px}
  .site-nav .btn{display:none}
  .site-nav .mnav-panel a.mnav-cta{display:block;font-weight:600;color:var(--clay);border-bottom:1px solid var(--line)}
- .brand small{letter-spacing:.2em;font-size:10.5px;margin-top:6px}
+ .brand small{letter-spacing:.1em;font-size:10px;margin-top:6px}
  .brand .logo{height:28px}
  .mnav{margin-right:-8px}
 }
-@media (max-width:360px){.brand small{letter-spacing:.12em;font-size:9.5px}}
+@media (max-width:360px){.brand small{letter-spacing:.04em;font-size:9.5px}}
 /* Keep the breathing button off the contact form on small screens */
 .leaf-btn.tuck{opacity:0;pointer-events:none;transform:translateY(12px)}
 
@@ -330,6 +330,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
 .pband .wrap{position:relative;z-index:2;padding-bottom:clamp(32px,5vw,68px)}
 .pband p{font:400 clamp(34px,4.6vw,64px)/1.05 var(--serif);letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .pband em{color:#F2DDB4}
+.site-foot .fb small{display:block;margin-top:10px;font:500 13px/1.4 var(--sans);letter-spacing:0;color:#C9D3CB}
 @media (max-width:700px){.pband::before{background:linear-gradient(rgba(20,30,24,.1),rgba(20,30,24,.78) 55%)}}
 .pband span{display:block;margin-top:16px;max-width:46ch;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:#EEF2EE;text-shadow:0 1px 12px rgba(0,0,0,.4)}
 .plain{margin-top:clamp(32px,4vw,48px);border:1px solid rgba(255,255,255,.18);padding:clamp(20px,2.6vw,30px);max-width:880px}
@@ -373,7 +374,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>Don't wait for summer vacation</small></a>
+    <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>AI takes the busywork. You take the walk.</small></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#journey">How it works</a>
       <a href="#what">What I do</a>
@@ -400,8 +401,8 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 <main>
 <section class="hero-walk grain">
-  <img class="hero-bg" src="images/winter-alpenglow.webp" data-spring="images/film-petunias-pansies.webp" data-summer="images/alpine-lake-camp.webp" data-fall="images/schwabacher-landing.webp" alt="" fetchpriority="high">
-  <script>{const q=new URLSearchParams(location.search).get("season"),m=new Date().getMonth(),S=["winter","spring","summer","fall"].includes(q)?q:["winter","winter","spring","spring","spring","summer","summer","summer","fall","fall","fall","winter"][m];document.documentElement.dataset.season=S;window.boSeason=e=>{if(S!=="winter"&&e.dataset[S])e.src=e.dataset[S]};document.querySelectorAll("[data-fall]").forEach(boSeason)}</script>
+  <img class="hero-bg" src="images/winter-alpenglow.webp" data-spot="hero" alt="" fetchpriority="high">
+  <script src="/js/seasons.js"></script>
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">For educators &amp; business teams</p>
@@ -427,14 +428,19 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <p class="lead">Five stops. We build it with your people, so the skill stays when I go.</p>
     </div>
     <div class="trail-map" role="tablist" aria-label="The five stops"><svg class="hiker" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 2 5.5 2 11c0 7.5 10 20 10 20s10-12.5 10-20C22 5.5 18 1 12 1z" fill="var(--forest)"/><circle cx="12" cy="11" r="4" fill="var(--paper)"/></svg><button type="button" role="tab" id="tt1" aria-controls="tp1"><i>01</i><b>Notice</b></button><button type="button" role="tab" id="tt2" aria-controls="tp2"><i>02</i><b>Wonder</b></button><button type="button" role="tab" id="tt3" aria-controls="tp3"><i>03</i><b>Sketch</b></button><button type="button" role="tab" id="tt4" aria-controls="tp4"><i>04</i><b>Field test</b></button><button type="button" role="tab" id="tt5" aria-controls="tp5"><i>05</i><b>Publish</b></button></div>
-    <article class="tpanel" id="tp1" role="tabpanel" aria-labelledby="tt1"><img src="images/moose-pond.webp" alt="A moose standing in a still pond at dusk"><div><p class="n">Stop 1 of 5</p><h3>Notice.</h3><p>We start with a Time Audit and a quick needs check: where your time goes, and what would lighten your load the most.</p><p class="get"><b>You leave with</b>A clear picture of your week, the tasks weighing on you, and the tools you pay for but barely use.</p></div></article>
-    <article class="tpanel" id="tp2" role="tabpanel" aria-labelledby="tt2"><img src="images/lake-stars.webp" alt="Stars over a mountain reflected in a dark lake" loading="lazy"><div><p class="n">Stop 2 of 5</p><h3>Wonder.</h3><p>You know your students, or your customers, better than any software does. We ask what you notice that no tool shows you, and which of your favorite strategies a tool could carry for you.</p><p class="get"><b>You leave with</b>One idea worth building, grounded in your own expertise and data.</p></div></article>
-    <article class="tpanel" id="tp3" role="tabpanel" aria-labelledby="tt3"><img src="images/rabbitbrush-tetons.webp" alt="Rabbitbrush in bloom below the Tetons at sunset" loading="lazy"><div><p class="n">Stop 3 of 5</p><h3>Sketch.</h3><p>We design a tool or workflow together on paper first.</p><p class="get"><b>You leave with</b>A paper plan your team helped draw, before anything gets built.</p></div></article>
-    <article class="tpanel" id="tp4" role="tabpanel" aria-labelledby="tt4"><img src="images/taggart-lake.webp" alt="Clear water and snow-dusted peaks at a mountain lake" loading="lazy"><div><p class="n">Stop 4 of 5</p><h3>Field test.</h3><p>You try it in your real work with me beside you: regular check-ins, quick fixes and a simple way to see what's working.</p><p class="get"><b>You leave with</b>A tool that works, tested by the people who use it, and the confidence to adjust it yourself.</p></div></article>
-    <article class="tpanel" id="tp5" role="tabpanel" aria-labelledby="tt5"><img src="images/teton-alpenglow.webp" alt="The Tetons in pink alpenglow above golden autumn trees" loading="lazy"><div><p class="n">Stop 5 of 5</p><h3>Publish.</h3><p>We polish it, share it and empower others to use it and build their own.</p><p class="get"><b>You leave with</b>A finished tool, training, and the know-how to build the next one.</p></div></article>
+    <article class="tpanel" id="tp1" role="tabpanel" aria-labelledby="tt1"><img src="images/moose-pond.webp" data-spot="notice" alt="A moose standing in a still pond at dusk"><div><p class="n">Stop 1 of 5</p><h3>Notice.</h3><p>We start with a Time Audit and a quick needs check: where your time goes, and what would lighten your load the most.</p><p class="get"><b>You leave with</b>A clear picture of your week, the tasks weighing on you, and the tools you pay for but barely use.</p></div></article>
+    <article class="tpanel" id="tp2" role="tabpanel" aria-labelledby="tt2"><img src="images/lake-stars.webp" data-spot="wonder" alt="Stars over a mountain reflected in a dark lake" loading="lazy"><div><p class="n">Stop 2 of 5</p><h3>Wonder.</h3><p>You know your students, or your customers, better than any software does. We ask what you notice that no tool shows you, and which of your favorite strategies a tool could carry for you.</p><p class="get"><b>You leave with</b>One idea worth building, grounded in your own expertise and data.</p></div></article>
+    <article class="tpanel" id="tp3" role="tabpanel" aria-labelledby="tt3"><img src="images/rabbitbrush-tetons.webp" data-spot="sketch" alt="Rabbitbrush in bloom below the Tetons at sunset" loading="lazy"><div><p class="n">Stop 3 of 5</p><h3>Sketch.</h3><p>We design a tool or workflow together on paper first.</p><p class="get"><b>You leave with</b>A paper plan your team helped draw, before anything gets built.</p></div></article>
+    <article class="tpanel" id="tp4" role="tabpanel" aria-labelledby="tt4"><img src="images/ski-trail.webp" data-spot="fieldTest" alt="A trail through the trees" loading="lazy"><div><p class="n">Stop 4 of 5</p><h3>Field test.</h3><p>You try it in your real work with me beside you: regular check-ins, quick fixes and a simple way to see what's working.</p><p class="get"><b>You leave with</b>A tool that works, tested by the people who use it, and the confidence to adjust it yourself.</p></div></article>
+    <article class="tpanel" id="tp5" role="tabpanel" aria-labelledby="tt5"><img src="images/teton-alpenglow.webp" data-spot="publish" alt="The Tetons in pink alpenglow above golden autumn trees" loading="lazy"><div><p class="n">Stop 5 of 5</p><h3>Publish.</h3><p>We polish it, share it and empower others to use it and build their own.</p><p class="get"><b>You leave with</b>A finished tool, training, and the know-how to build the next one.</p></div></article>
     <div class="trail-nav"><button class="btn line" type="button" data-step="-1">← Back</button><button class="btn line" type="button" data-step="1">Next stop →</button></div>
     <div class="jlinks"><p>No tech background needed.</p><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></div>
   </div>
+</section>
+
+<section class="pband" aria-label="AI takes the busywork. You take the walk.">
+  <img src="images/snowy-canyon-trail.webp" data-spot="walkBand" alt="" loading="lazy" width="1600" height="1200">
+  <div class="wrap"><p>AI takes the busywork.<br><em>You take the walk.</em></p></div>
 </section>
 
 
@@ -443,6 +449,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
     <div class="sec-head">
       <p class="eyebrow">What I do</p>
       <h2>Teach. Build. <em>Empower.</em></h2>
+      <p class="lead">Work smarter, not harder, and not alone.</p>
     </div>
     <div class="bfy-proof what-cards">
       <article><p class="k">01</p><h3>Teach you to build.</h3><p>Hands-on workshops where you leave with a working tool, not a slideshow.</p></article>
@@ -492,10 +499,6 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 
-<section class="pband" aria-label="AI takes the busywork.<br>You take the walk.">
-  <img src="images/ski-trail.webp" data-spring="images/alpine-lake-blue.webp" data-summer="images/mt-naomi-hike.webp" data-fall="images/aspen-grove.webp" alt="" loading="lazy" width="1600" height="1200">
-  <div class="wrap"><p>AI takes the busywork.<br><em>You take the walk.</em></p></div>
-</section>
 
 <section class="fg" id="built" aria-labelledby="fg-h">
   <svg class="fg-defs" aria-hidden="true" focusable="false">
@@ -616,10 +619,8 @@ video.hero-bg{animation:none;object-position:74% 50%}
   </div>
 </section>
 
-<section class="pband" aria-label="Work smarter,<br>not harder.">
-  <img src="images/teton-barn-snow.webp" data-spring="images/film-hawthorn-sky.webp" data-summer="images/kayak-sunset.webp" data-fall="images/red-rock-sunset.webp" alt="" loading="lazy" width="1600" height="1200">
-  <div class="wrap"><p>Work smarter,<br><em>not harder.</em></p><span>The right tools take the repeat work, so your best hours go to the work only you can do.</span></div>
-</section>
+
+<figure class="pband" aria-hidden="true"><img src="images/teton-barn-snow.webp" data-spot="band2" alt="" loading="lazy" width="1600" height="1200"></figure>
 
 <section class="sec" id="pricing">
   <div class="wrap">
@@ -671,10 +672,8 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 
-<section class="pband" aria-label="Vacation is for being outside,<br>not catching up.">
-  <img src="images/snowy-canyon-trail.webp" data-spring="images/film-white-flowers-golden.webp" data-summer="images/film-san-juan-kayaks.webp" data-fall="images/story-canyon-camp.webp" alt="" loading="lazy" width="1600" height="1200">
-  <div class="wrap"><p>Vacation is for being outside,<br><em>not catching up.</em></p><span>More support all year means a better balance now, not someday.</span></div>
-</section>
+
+<figure class="pband" aria-hidden="true"><img src="images/taggart-lake.webp" data-spot="band3" alt="" loading="lazy" width="1600" height="1200"></figure>
 
 <section class="sec" id="about">
   <div class="wrap about">
@@ -700,8 +699,8 @@ video.hero-bg{animation:none;object-position:74% 50%}
 <section class="sec tight band cta-band topo">
   <div class="wrap">
     <div>
-      <h2>Don't wait for summer vacation.</h2>
-      <p>The tools you build give you time back every week, to teach better, lead better and take care of yourself.</p>
+      <h2>The time is already in your week.</h2>
+      <p>You shouldn't have to work through your vacations to catch up. The tools you build give you time back every week, to teach better, lead better and take care of yourself.</p>
     </div>
     <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
   </div>
@@ -743,7 +742,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 <footer class="site-foot">
   <div class="wrap">
-    <span class="fb">Be Outside</span>
+    <span class="fb">Be Outside<small>AI takes the busywork. You take the walk.</small></span>
     <div class="mid">Learning design · Technology · AI consulting
       <nav aria-label="Footer"><a href="#contact">Contact</a><a href="/session/#facilitator" rel="nofollow" class="lock-link" title="For Stu's client sessions. Needs a password.">🔒 Client session</a></nav>
     </div>
@@ -757,7 +756,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14-.3 9-5.8 14-14 14z"/><path d="M5 19c3.2-3.4 6.2-6.3 9.5-9"/></svg>
 </button>
 <div class="bx" id="bx" role="dialog" aria-modal="true" aria-label="Take a breath">
-  <img class="bx-bg" src="images/winter-alpenglow.webp" data-spring="images/film-petunias-pansies.webp" data-summer="images/alpine-lake-camp.webp" data-fall="images/schwabacher-landing.webp" alt="" loading="lazy">
+  <img class="bx-bg" src="images/winter-alpenglow.webp" data-spot="hero" alt="" loading="lazy">
   <button class="bx-close" type="button" data-close aria-label="Close">×</button>
   <div class="bx-stage">
     <div class="bx-choose">
@@ -794,7 +793,6 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 <script src="/js/fieldguide.js" defer></script>
-<script>document.querySelectorAll("[data-fall]").forEach(e=>window.boSeason&&boSeason(e))</script>
 <script src="/pricing.js"></script>
 <script>
 // Pricing, from /pricing.js. Founding prices sit beside the standard price, never as a crossed-out "was" price.

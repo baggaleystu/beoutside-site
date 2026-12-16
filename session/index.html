@@ -397,7 +397,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>Don't wait for summer vacation</small></a>
+    <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>AI takes the busywork. You take the walk.</small></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/#journey">How it works</a>
       <a href="/#pricing">Ways to work together</a>
@@ -958,13 +958,13 @@ function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateSt
  const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Sent to the client ${new Date(A.emailedAt).toLocaleString()}. Sending again sends a fresh copy and updates the sheet.${FAC?" Done with this client? Press New client before the next one.":""}`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to the sheet ${new Date(A.sentAt).toLocaleString()}. Saving again updates the same entry.${FAC?" Done with this client? Press New client before the next one.":""}`}else{st.textContent="";st.className="status"}mailLabel();
 }
 // Letterhead on the on-screen plan.
-const _renderPlan=renderPlan;renderPlan=function(){_renderPlan();const pl=$("#plan");if(pl&&!pl.querySelector(".lh-top"))pl.insertAdjacentHTML("afterbegin",'<img class="lh-top" src="/brand/letterhead.png" alt="Be Outside · Don\'t wait for summer vacation">');renderPrintDoc()};
+const _renderPlan=renderPlan;renderPlan=function(){_renderPlan();const pl=$("#plan");if(pl&&!pl.querySelector(".lh-top"))pl.insertAdjacentHTML("afterbegin",'<img class="lh-top" src="/brand/letterhead.png" alt="Be Outside · AI takes the busywork. You take the walk.">');renderPrintDoc()};
 // The printed / PDF version: a business document (letterhead, prepared-for box, numbered sections, estimate with line items).
 function renderPrintDoc(){const el=$("#printDoc");if(!el)return;const s=totals(),R=ranked(),designs=builtDesigns(),q=PR?quote():{items:[]},o=v=>esc(v)||"—";
  const dt=d=>d.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}),no=A.id.slice(-6).toUpperCase();
  let sec=0;const H=t=>`<h2 class="pd-h"><span>${pad2(++sec)}</span>${esc(t)}</h2>`;
  const kv=rows=>`<table class="pd-kv">${rows.filter(r=>r[1]).map(r=>`<tr><th>${esc(r[0])}</th><td>${r[1]}</td></tr>`).join("")}</table>`;
- el.innerHTML=`<header class="pd-top"><div class="pd-brand"><img src="/brand/logo-light.svg" alt="Be Outside"><p>Don't wait for summer vacation</p></div>
+ el.innerHTML=`<header class="pd-top"><div class="pd-brand"><img src="/brand/logo-light.svg" alt="Be Outside"><p>AI takes the busywork. You take the walk.</p></div>
   <address>Be Outside LLC<br>Stu Baggaley<br>stu@beoutside.life<br>beoutside.life<br>Smithfield, Utah</address></header>
  <img class="pd-topo" src="/images/topo.svg" alt="">
  <div class="pd-title"><div><p class="pd-k">Time Audit</p><h1>Plan &amp; Estimate</h1></div>

@@ -48,6 +48,7 @@ em.accent,h1 em,h2 em{font-style:italic;color:var(--clay)}
 .brand b{display:block;font:500 clamp(30px,3vw,42px)/1 var(--serif);letter-spacing:-.03em;color:var(--forest)}
 .brand .logo{display:block;height:clamp(30px,3vw,40px);width:auto;margin-left:-2px}
 .brand small{display:block;margin-top:8px;font:600 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--sage)}
+@media (max-width:560px){.brand small{font-size:10px;letter-spacing:.12em}}
 .site-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);flex-wrap:wrap}
 .site-nav a:not(.btn){font-size:18px;text-decoration:none;color:var(--ink)}
 .site-nav a:not(.btn):hover{color:var(--clay)}
