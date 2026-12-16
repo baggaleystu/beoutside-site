@@ -28,6 +28,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .title::before{content:"";position:absolute;inset:-6px -18px -4px -16px;background:var(--wash-title) center/100% 100% no-repeat;z-index:-1;opacity:.9}
 h1{font:700 clamp(40px,6vw,58px)/1 Caveat,cursive;margin:0;letter-spacing:-.01em}
 .title p{margin:2px 0 0;color:var(--soft);font-size:17px}
+@media (max-width:520px){.title::before{right:-2px}}
 .where{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .where label{color:var(--soft)}
 select,input{font:inherit;font-size:18px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px 4px 12px 4px;padding:6px 10px;min-height:44px}

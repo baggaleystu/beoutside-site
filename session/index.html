@@ -161,7 +161,6 @@ label.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:
 .flownote b{color:var(--clay)}
 details.more{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 details.more summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--forest);min-height:32px;list-style-position:outside}
-.basebox{display:flex;align-items:center;gap:12px}.basebox .field{max-width:140px}.basebox span{color:var(--muted)}
 .roles{list-style:none;border-top:1px solid var(--line)}
 .roles li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .roles .t b{font:400 18px var(--serif);color:var(--clay);margin-right:10px}
@@ -193,9 +192,6 @@ textarea.prompt{min-height:300px;font:14.5px/1.6 ui-monospace,SFMono-Regular,Men
 .thumb{position:relative;margin:0}.thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:#fff}
 .thumb .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
 @media (max-width:560px){.drop{grid-template-columns:1fr}.drop svg{grid-row:auto}.drop-btns{grid-column:1}}
-.attachrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
-.attachrow .attach{cursor:pointer;min-height:44px}
-.attachrow .hint{margin:0;max-width:52ch}
 .attached{position:relative;margin-top:14px;max-width:420px}
 .attached img{display:block;width:100%;border:1px solid var(--line)}
 .attached .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
@@ -255,8 +251,6 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .plan-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;border-bottom:2px solid var(--forest);padding-bottom:16px;margin-bottom:20px}
 .plan-head h3{font-size:clamp(28px,3.2vw,42px)}
 .lh-top{display:block;width:calc(100% + 2*clamp(20px,3vw,36px));max-width:none;margin:calc(-1*clamp(20px,3vw,36px)) calc(-1*clamp(20px,3vw,36px)) 26px;height:auto}
-.lh-foot{margin:34px 0 0;padding-top:14px;border-top:2px solid var(--forest);font-size:13px;letter-spacing:.02em;color:var(--muted)}
-.lh-foot b{color:var(--forest);font-weight:600}
 @page{size:letter;margin:.55in .6in .6in}
 .pd{display:none}
 @media print{
@@ -334,8 +328,6 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 .plan-table th{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
 .plan-table td.n{white-space:nowrap}
 .rp-prompt{white-space:pre-wrap;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#FDFCF8;border:1px solid var(--line);padding:14px 16px;max-height:360px;overflow:auto}
-.rp-map{height:260px;position:relative;border:1px solid var(--line);background:#FDFCF8;margin-top:14px}
-.rp-map svg,.rp-map img{position:absolute;inset:0;width:100%;height:100%}
 .plan-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:14px;border-top:2px solid var(--forest);font-size:13px;color:var(--muted)}
 .plan-foot b{color:var(--forest);font-weight:600}
 .ns-table td:first-child{width:62%}.ns-table td.n{white-space:normal}
@@ -384,10 +376,6 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
  html:not(.light-only) .plan-head{border-bottom-color:rgba(255,255,255,.3)}
  html:not(.light-only) .steps .star[aria-pressed=true]{color:#141414}
  html:not(.light-only) .status.warn{color:#F0A08A}
- html:not(.light-only) .mapwrap,html:not(.light-only) .rp-map{background:#161616;border-color:rgba(255,255,255,.1)}
- html:not(.light-only) .m-grid{stroke:#232323}html:not(.light-only) .m-c{stroke:#4A4438}html:not(.light-only) .m-ci{stroke:#6B614E}
- html:not(.light-only) .m-wp{fill:#161616;stroke:var(--sand)}html:not(.light-only) .m-wpn{fill:var(--sand)}
- html:not(.light-only) .m-lbl{fill:#E6E6E6}html:not(.light-only) .m-halo{stroke:#161616}
  html:not(.light-only) .tools button{background:#262626;color:var(--head)}
  html:not(.light-only) .scene img{filter:brightness(.9)}
 }
@@ -644,7 +632,7 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
 
 <script src="config.js"></script>
 <script src="../pricing.js"></script>
-<script src="key.js" onerror="void 0"></script>
+<script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.write('<script src="key.js" onerror="void 0"><\/script>')</script>
 <script>
 {
 const CFG=window.TIME_AUDIT_CONFIG;

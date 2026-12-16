@@ -24,7 +24,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1{font-size:clamp(46px,6.6vw,96px);line-height:.98;letter-spacing:-.04em}
 h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em}
 h3{font-size:clamp(24px,2.3vw,34px);line-height:1.12}
-em.accent,h1 em,h2 em{font-style:italic;color:var(--clay)}
+h1 em,h2 em{font-style:italic;color:var(--clay)}
 .eyebrow{font:600 13px/1.5 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sage)}
 .eyebrow.sand{color:var(--sand)}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.7;color:var(--muted);max-width:60ch}
@@ -35,11 +35,8 @@ em.accent,h1 em,h2 em{font-style:italic;color:var(--clay)}
 .btn:hover{background:var(--deep);border-color:var(--deep)}
 .btn.line{background:transparent;color:var(--forest)}
 .btn.line:hover{background:var(--forest);color:var(--paper)}
-.btn.light{background:var(--paper);color:var(--forest);border-color:var(--paper)}
 .btn:disabled{background:#DDBFB2;border-color:#DDBFB2;color:#fff;cursor:not-allowed}
 .btn .arr{font-size:18px;line-height:0;font-weight:400}
-.tlink{color:var(--clay);font-weight:600;text-decoration:none;border-bottom:1px solid transparent}
-.tlink:hover{border-bottom-color:currentColor}
 
 /* site header */
 .site-head{border-bottom:1px solid var(--line)}
@@ -106,9 +103,8 @@ textarea.field{resize:vertical;min-height:88px}
 .grain{position:relative;isolation:isolate}
 .grain::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .photo{display:block;width:100%;height:100%;object-fit:cover}
-figure.grain,figure.arch{position:relative}
-figure.grain>.photo,figure.arch>.photo{position:absolute;inset:0}
-.arch{border-radius:48% 48% 0 0/26% 26% 0 0;overflow:hidden}
+figure.grain{position:relative}
+figure.grain>.photo{position:absolute;inset:0}
 
 /* dark mode — follows the visitor's device. Modeled on YouTube / Material dark:
    neutral near-black base, elevation by lighter surfaces (not borders), soft white text
@@ -126,7 +122,6 @@ figure.grain>.photo,figure.arch>.photo{position:absolute;inset:0}
   html:not(.light-only) .btn:hover{background:#E8D4AE;border-color:#E8D4AE}
   html:not(.light-only) .btn.line{background:transparent;color:var(--head);border-color:rgba(255,255,255,.3)}
   html:not(.light-only) .btn.line:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:var(--head)}
-  html:not(.light-only) .btn.light{background:var(--sand);border-color:var(--sand);color:#141414}
   html:not(.light-only) .btn:disabled{background:#2A2A2A;border-color:#2A2A2A;color:#777}
   html:not(.light-only) .field,html:not(.light-only) .choice{background:#1E1E1E;border-color:rgba(255,255,255,.12)}
   html:not(.light-only) .field::placeholder{color:#8A8A8A}
