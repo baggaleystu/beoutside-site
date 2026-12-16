@@ -93,6 +93,50 @@ Replace the line under the AI instructions with:
 
 ---
 
+## 8. Speak each client's language (Setting)
+
+The session already asks for a Setting (School / District, Business / Team, Homeschool / Co-op). Use it to swap the small subtitle under each stop. Keep the stop names the same for everyone.
+
+| Stop | School / District subtitle | Business / Team subtitle |
+|---|---|---|
+| 01 Notice | Time Audit and needs check | Time and cost audit, needs check |
+| 02 Wonder | Your expertise and your students | Your know-how and your customers |
+| 03 Sketch | Plan the tool together | Map the workflow |
+| 04 Field test | Try it in class, with support | Pilot it with the team, check accuracy |
+| 05 Publish | Share it; your district scales the best | Roll it out, document it, keep building |
+
+Homeschool / Co-op uses the School subtitles.
+
+Facilitator notes for business sessions only (small, under each stop):
+- Wonder: *Delegation: what goes to AI, and what stays human?*
+- Sketch: *Description: give it the context a new employee would need.*
+- Field test: *Discernment: ask it to flag what it's assuming versus what it knows.*
+- Publish: *Diligence: who reviews before anything goes out?*
+
+---
+
+## 9. Setting-specific questions
+
+**School / District only**, in the needs check:
+- Who on your tech or data privacy team should review this plan? (name, role, email)
+Show it on the plan with the line: *Your tech team reviews the plan before anything reaches students.*
+
+**Business / Team only**, as a small card in Sketch, titled "Plain answers":
+- **What can the AI see?** Only what you choose to give it, inside the accounts you already use.
+- **Does my data train the AI?** We check your tool's business settings together before we start. (Add a checkbox: *Checked together.*)
+- **Who checks before anything goes out?** (short answer: a name on their team)
+
+---
+
+## 10. Publish: share the story
+
+In "Who else could use this?", add a checkbox:
+- **OK to share what we built, without your name, so others can learn from it.** (Matches the founding client terms in `pricing.js`.)
+
+Save it to the Sheet so Stu knows which projects he can use as examples.
+
+---
+
 ## Checklist
 
 - [ ] Five steps with the new names, existing screens moved, nothing lost
@@ -100,6 +144,9 @@ Replace the line under the AI instructions with:
 - [ ] Wonder prompts and Publish prompts show on the plan
 - [ ] Field test has a check-in date that shows in the plan and email
 - [ ] Pilots appear in next steps and prices
+- [ ] Stop subtitles change with the Setting (school vs business)
+- [ ] Tech reviewer field (schools) and Plain answers card (business) save to the plan and Sheet
+- [ ] "OK to share without your name" checkbox saves to the Sheet
 - [ ] Old session files still open (add defaults for the new fields)
 - [ ] Password protection still works
 - [ ] Checked on iPad width (Stu runs sessions on an iPad)
