@@ -209,3 +209,12 @@ Just confirm both show correctly on the homepage and in `session/`.
 - [ ] No "Write to the Summit" anywhere
 - [ ] Checked on phone width and desktop
 - [ ] Preview shared with Stu; nothing merged to `main`
+
+
+## 11. "Different work. Same problem." (done in index.html, Dec 16)
+
+Already applied in `index.html`; keep it if you touch this section.
+- Lead: "You know your work better than any software does. Yet the hours go to busywork, and the tools you pay for weren't built around how you actually work. Here's where most people start."
+- Schools list: new first item, "Favorite teaching strategies turned into tools students actually use".
+- Businesses line: "Workflows built around how your team already works, so the busywork goes and the know-how stays."
+- Businesses note (matches the schools note): "Your team learns to build them inside the tools you already pay for, then builds the next one without me."
