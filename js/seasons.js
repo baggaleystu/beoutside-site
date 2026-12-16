@@ -13,7 +13,7 @@ window.SPOTS = {
   wonder:   { year: "lake-stars", spring: "lake-below-cliff" },
   sketch:   { year: "rabbitbrush-tetons", spring: "sunlit-cottonwood" },
   // Field test: trail photos only, where the trail is clearly the subject
-  fieldTest:{ year: "mt-naomi-hike", winter: "ski-trail" },  // a photo where the trail is the subject, in every season
+  fieldTest:{ year: "mt-naomi-hike", winter: "ski-trail", spring: "spring-trail" },  // a photo where the trail is the subject, in every season
   publish:  { year: "teton-alpenglow" }
 };
 (function () {
