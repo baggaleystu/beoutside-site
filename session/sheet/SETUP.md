@@ -97,6 +97,12 @@ its answers in the new columns at the end (`top_areas`, `hours_range`,
 `hand_off`, `unused_software`, `already_uses`). Full sessions show
 **time audit** in that column.
 
+Full sessions also fill `hand_off`, `unused_software` and `already_uses` from
+the new needs check, plus `three_hours_back`, `who_uses_next` and
+`build_next_alone`. The **Designs** tab gains `wonder_notice` and
+`wonder_strategies`, and `follow_up_by` is now the check-in date picked on
+the Field test step.
+
 To turn the new columns on:
 
 1. Copy the updated `session/sheet/Code.gs` into Apps Script, replacing what's there, and save.

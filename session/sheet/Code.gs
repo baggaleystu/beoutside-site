@@ -41,6 +41,8 @@ var PEOPLE_COLS = [
   "next_steps", "founding_client", "quote_total",
   // added Dec 16 2026: the homepage Mini Time Audit (source = "mini audit")
   "source", "top_areas", "hours_range", "hand_off", "unused_software", "already_uses",
+  // added Dec 16 2026: the session's needs check and Publish prompts
+  "three_hours_back", "who_uses_next", "build_next_alone",
 ];
 var TASK_COLS = [
   "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
@@ -55,6 +57,8 @@ var DESIGN_COLS = [
   "pilot", "time_goes_to", "protect_the_time",
   "category", "steps", "handoffs", "steps_waiting_hours", "steps_waiting_days", "baseline_minutes", "follow_up_by",
   "sketch_url", "build_kind", "new_workflow", "templates_to_make",
+  // added Dec 16 2026: the Wonder prompts
+  "wonder_notice", "wonder_strategies",
 ];
 var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500, new_workflow: 3000 };
 var MAX_DESIGNS = 12;

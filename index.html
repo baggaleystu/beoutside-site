@@ -825,7 +825,7 @@ if("IntersectionObserver" in window){new IntersectionObserver((en,o)=>{en.forEac
   if(window.BO_PREVIEW)return;
   const send={kind:"be-outside-time-audit-send",version:3,audit_id:"mini-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
    participant:{source:"mini audit",name_or_role:name,email,organization:"",audience:one("scope"),tasks:0,hours_per_week:hours==="10+"?10:+MID[hours],
-    time_plan:E.three_hours.value.trim(),top_areas:order.join(", "),hours_range:hours,hand_off:E.hand_off.value.trim(),unused_software:one("software"),already_uses:vals("uses").join(", ")},tasks:[],designs:[]};
+    time_plan:E.three_hours.value.trim(),three_hours_back:E.three_hours.value.trim(),top_areas:order.join(", "),hours_range:hours,hand_off:E.hand_off.value.trim(),unused_software:one("software"),already_uses:vals("uses").join(", ")},tasks:[],designs:[]};
   cfg().then(C=>fetch(C.sendTo.url,{method:"POST",body:JSON.stringify(send),redirect:"follow"})).then(r=>r.json()).then(r=>{if(!r||!r.ok)throw 0})
    .catch(()=>{document.getElementById("miniSendErr").textContent="Your answers didn't reach me. Book the call below and we'll go over them together."})})}}
 /* breathe */

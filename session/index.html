@@ -32,7 +32,7 @@
 .scene .lead{color:#E7ECE6;max-width:56ch;margin-bottom:28px}
 .handoff{display:none;margin:-8px 0 24px;padding:12px 16px;border-left:3px solid var(--sand);background:rgba(16,24,19,.45);font-size:15px;max-width:56ch}
 .handoff.on{display:block}
-.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,22px)}
+.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,22px)}
 .stop{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:14px 0 4px;border-top:3px solid rgba(255,255,255,.3);color:rgba(255,255,255,.75)}
 .stop[disabled]{cursor:default;opacity:.6}
 .stop b{font:400 26px/1 var(--serif)}
@@ -396,9 +396,9 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
     <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>Don't wait for summer vacation</small></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/#journey">How it works</a>
-      <a href="/#services">Services</a>
-      <a href="/#about">About Stu</a>
-      <a class="btn" href="/#contact">Talk with Stu <span class="arr">↗</span></a>
+      <a href="/#pricing">Ways to work together</a>
+      <a href="/#about">Why me</a>
+      <a class="btn" href="/#contact">Contact <span class="arr">↗</span></a>
     </nav>
   </div>
 </header>
@@ -412,13 +412,14 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
   <div class="wrap">
     <p class="kicker" id="kicker">The Time Audit walkthrough</p>
     <h1 id="sceneTitle">Find the hours. <em>Build the flow.</em></h1>
-    <p class="lead" id="sceneLead">List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. The audit takes about 20 minutes, and the rest of our 90-minute session goes to building. No technical background needed.</p>
+    <p class="lead" id="sceneLead">Notice where the time goes, choose what's worth solving, then sketch, test and publish your first tool together. The audit takes about 20 minutes, and the rest of our 90-minute session goes to building. No technical background needed.</p>
     <p class="handoff" id="handoff"></p>
     <nav class="stops" aria-label="Walkthrough stops">
       <button class="stop" type="button" data-go="0"><b>01</b><span>Notice</span></button>
-      <button class="stop" type="button" data-go="1"><b>02</b><span>Choose</span></button>
-      <button class="stop" type="button" data-go="2"><b>03</b><span>Build</span></button>
-      <button class="stop" type="button" data-go="3"><b>04</b><span>Use the time</span></button>
+      <button class="stop" type="button" data-go="1"><b>02</b><span>Wonder</span></button>
+      <button class="stop" type="button" data-go="2"><b>03</b><span>Sketch</span></button>
+      <button class="stop" type="button" data-go="3"><b>04</b><span>Field test</span></button>
+      <button class="stop" type="button" data-go="4"><b>05</b><span>Publish</span></button>
     </nav>
   </div>
 </section>
@@ -453,22 +454,43 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
       <button class="addtask" type="button" id="addTask">+ Add a task</button>
       <div class="tally" id="tally"></div>
     </div>
+    <div class="panel" id="needs">
+      <h3>What would lighten your load?</h3>
+      <p class="facnote"><b>Facilitator</b>If they took the mini Time Audit on the homepage, start from their snapshot and answers in the Sheet.</p>
+      <label class="q" for="nHand" style="margin-top:0">What one task would you hand off tomorrow if you could?</label>
+      <input class="field" id="nHand" data-n="handOff">
+      <label class="q" for="nSoft">Do you pay for software that doesn't quite fit, or that people barely use? Which?</label>
+      <input class="field" id="nSoft" data-n="software" placeholder="Yes: the reading app we renew every year · not sure · no">
+      <label class="q">What do you already use and have approved?</label>
+      <div class="chips" id="nUses"></div>
+      <input class="field" id="nUsesOther" data-n="usesOther" placeholder="Which AI tool, or anything else" aria-label="Which AI tool, or anything else">
+      <label class="q" for="nThree">What would you do with three hours back each week?</label>
+      <input class="field" id="nThree" data-n="threeHours">
+    </div>
     <div class="nav-row"><span class="why" id="why0"></span><button class="btn" type="button" id="next0">See my hours <span class="arr">→</span></button></div>
   </section>
 
-  <!-- 1 CHOOSE -->
+  <!-- 1 WONDER -->
   <section class="screen" data-i="1" aria-labelledby="h1">
     <h2 id="h1" tabindex="-1">Here's where the time is.</h2>
     <p class="sub">The tasks that repeat, drain your energy and are easy to fix when AI gets them wrong are the best place to start. Choose one to build together.</p>
     <p class="facnote"><b>Facilitator</b>Read the top two out loud. Ask: "If only one of these got easier, which would you feel most?"</p>
     <div class="big" id="big"></div>
     <div class="panel"><ul class="rank" id="rank"></ul><p class="est" id="est"></p></div>
+    <div class="panel" id="wonderPanel">
+      <h3>Wonder</h3>
+      <p class="facnote"><b>Facilitator</b>This is where their expertise goes into the tool. Write their words, not ours.</p>
+      <label class="q" for="wNotice" style="margin-top:0">What do you notice about your students, or customers, that no tool shows you?</label>
+      <textarea class="field" id="wNotice" data-d="notice" rows="3"></textarea>
+      <label class="q" for="wStrat">Which of your favorite strategies should this tool carry?</label>
+      <textarea class="field" id="wStrat" data-d="strategies" rows="3"></textarea>
+    </div>
     <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><span class="why" id="why1"></span><button class="btn" type="button" id="next1">Build it together <span class="arr">→</span></button></div>
   </section>
 
-  <!-- 2 BUILD -->
+  <!-- 2 SKETCH -->
   <section class="screen" data-i="2" aria-labelledby="h2">
-    <h2 id="h2" tabindex="-1">Build: <em id="buildName">your task</em></h2>
+    <h2 id="h2" tabindex="-1">Sketch: <em id="buildName">your task</em></h2>
     <p class="sub">Sketch it in Paper, then pull out the key steps. Your answers become a plan the client can use this week.</p>
     <div class="panel">
       <label class="q" style="margin-top:0">What are we building?</label>
@@ -512,26 +534,38 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
       <p class="facnote"><b>Facilitator</b>Open their approved AI tool in a second tab. Paste the instructions, then a made-up example, and read the result together. Make edits here so the plan keeps the final version.</p>
       <textarea class="field prompt" id="prompt" spellcheck="false" aria-label="AI instructions"></textarea>
       <div class="copyrow"><button class="btn line" type="button" id="copyPrompt">Copy instructions</button><span class="hint" id="copyMsg" role="status" style="margin:0"></span></div>
-      <p class="note-safe">Nothing you type on this page is sent to an AI service. Test with made-up examples until your organization approves the tool for real information.</p>
-      <details class="more"><summary>Fine-tune and test (optional)</summary>
+      <p class="note-safe">Nothing you type on this page is sent to an AI service. We build inside the tools your organization already approves. Test with made-up examples, and never enter student information here.</p>
+      <details class="more"><summary>Fine-tune (optional)</summary>
         <div class="row2" style="margin-top:14px"><input class="field" id="tone" data-d="tone" placeholder="Voice (warm, clear, brief)" aria-label="Voice and tone"><input class="field" id="format" data-d="format" aria-label="Output format"></div>
-        <label class="q">Try it before you trust it</label>
-        <p class="hint">Tick these as you test it together. They show on the plan and in the sheet, so everyone knows it's been tried.</p>
-        <ul class="checks" id="checks">
-          <li><label><input type="checkbox" data-c="typ"> Tried a typical example with made-up data</label></li>
-          <li><label><input type="checkbox" data-c="edge"> Tried a messy example (missing info, an odd request)</label></li>
-          <li><label><input type="checkbox" data-c="acc"> Checked it for accuracy, and that it asks instead of guessing</label></li>
-        </ul>
-        <label class="q" for="testNotes">What worked, and what to change</label>
-        <input class="field" id="testNotes" data-d="testNotes" placeholder="Good structure. Too formal. Should ask for the job address if it's missing.">
       </details>
     </div>
-    <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn line" type="button" id="another">Build another task</button><button class="btn" type="button" id="next2">Use the time well <span class="arr">→</span></button></div>
+    <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn line" type="button" id="another">Build another task</button><button class="btn" type="button" id="next2">Field test it <span class="arr">→</span></button></div>
   </section>
 
-  <!-- 3 TIME -->
+  <!-- 3 FIELD TEST -->
   <section class="screen" data-i="3" aria-labelledby="h3">
-    <h2 id="h3" tabindex="-1">Where should the time go?</h2>
+    <h2 id="h3" tabindex="-1">Field test: <em id="ftName">your tool</em></h2>
+    <p class="sub">Try it in real work, with support. We test it together now, then check in after two weeks.</p>
+    <p class="facnote"><b>Facilitator</b>Agree on one real task they'll try this week, and when we'll check in.</p>
+    <div class="panel">
+      <h3>Try it before you trust it</h3>
+      <p class="hint">Tick these as you test it together. They show on the plan and in the sheet, so everyone knows it's been tried.</p>
+      <ul class="checks" id="checks">
+        <li><label><input type="checkbox" data-c="typ"> Tried a typical example with made-up data</label></li>
+        <li><label><input type="checkbox" data-c="edge"> Tried a messy example (missing info, an odd request)</label></li>
+        <li><label><input type="checkbox" data-c="acc"> Checked it for accuracy, and that it asks instead of guessing</label></li>
+      </ul>
+      <label class="q" for="testNotes">What worked, and what to change</label>
+      <input class="field" id="testNotes" data-d="testNotes" placeholder="Good structure. Too formal. Should ask for the job address if it's missing.">
+      <label class="q" for="checkIn">Check-in date</label>
+      <input class="field" type="date" id="checkIn" style="max-width:240px">
+    </div>
+    <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn" type="button" id="next3">Publish <span class="arr">→</span></button></div>
+  </section>
+
+  <!-- 4 PUBLISH: the time, who's next -->
+  <section class="screen" data-i="4" aria-labelledby="h4">
+    <h2 id="h4" tabindex="-1">Where should the time go?</h2>
     <p class="sub">Saving time is only the start. Decide now where it goes, so it doesn't fill up with more tasks.</p>
     <p class="facnote"><b>Facilitator</b>Get a specific answer: a day, a time, a person. Vague time disappears.</p>
     <div class="panel">
@@ -542,11 +576,19 @@ html.sk-lock,html.sk-lock body{overflow:hidden}
       <p class="hint">The time we win back should go here first.</p>
       <input class="field" id="favorite" data-k="favorite" placeholder="Coaching my team · designing lessons · time with customers">
     </div>
-    <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn" type="button" id="next3">See our plan <span class="arr">→</span></button></div>
+    <div class="panel">
+      <h3>Who else could use this?</h3>
+      <p class="facnote"><b>Facilitator</b>The goal is that they can build the next one without me.</p>
+      <label class="q" for="whoNext" style="margin-top:0">Who on your team could use this tool next?</label>
+      <input class="field" id="whoNext" data-k="whoNext">
+      <label class="q" for="buildNext">What would you build next on your own?</label>
+      <input class="field" id="buildNext" data-k="buildNext">
+    </div>
+    <div class="nav-row"><button class="btn line back" type="button" data-prev>Back</button><button class="btn" type="button" id="next4">See our plan <span class="arr">→</span></button></div>
   </section>
 
-  <!-- 4 SUMMIT -->
-  <section class="screen" data-i="4" aria-labelledby="h4">
+  <!-- 5 PUBLISH: plan, prices, send -->
+  <section class="screen" data-i="5" aria-labelledby="h5">
     <div class="panel"><div id="plan"></div></div>
     <div id="printDoc" class="pd" aria-hidden="true"></div>
     <div class="panel" id="nextPanel" hidden>
@@ -602,7 +644,7 @@ const CATS=CFG.categories||[{key:"other",label:"Other",words:[]}];
 const catFor=name=>{const n=" "+norm(name)+" ";for(const c of CATS)for(const w of c.words)if(n.includes(w.toLowerCase()))return c.key;return "other"};
 const catOf=t=>t.cat||catFor(t.name),catLabel=k=>(CATS.find(c=>c.key===k)||CATS.at(-1)).label;
 const FUD=(CFG.sendTo&&CFG.sendTo.followUpDays)||14;
-const followUp=()=>{const d=A.sentAt?new Date(A.sentAt):new Date();d.setDate(d.getDate()+FUD);return d};
+const followUp=()=>{if(A.checkIn){const c=new Date(A.checkIn+"T12:00");if(!isNaN(c))return c}const d=A.sentAt?new Date(A.sentAt):new Date();d.setDate(d.getDate()+FUD);return d};
 const isoDay=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
 const AUD_ORDER=["business","school","homeschool"].filter(k=>CFG.audiences[k]);
 const aud=k=>CFG.audiences[k]||CFG.audiences[AUD_ORDER[0]];
@@ -628,10 +670,11 @@ const GENERAL={name:"General workflow support",ai:"A first draft, a sort or a ch
 function guideFor(t,d){const text=norm(((d&&d.steps[d.picked])||"")+" "+(t?t.name:""));let best=null,sc=0;for(const g of GUIDE){const s=g.keys.reduce((n,k)=>n+(text.includes(k)?1:0),0);if(s>sc){sc=s;best=g}}return best||GENERAL}
 
 /* ---------- state ---------- */
-const blank=()=>({cheered:false,next:[],founding:true,favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
-const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:"",kind:"both",newFlow:"",templates:"",sketchImg:""});
+const blank=()=>({v:2,needs:{handOff:"",software:"",uses:[],usesOther:"",threeHours:""},checkIn:"",whoNext:"",buildNext:"",cheered:false,next:[],founding:true,favorite:"",emailedAt:"",id:uid(),audience:AUD_ORDER[0],who:"",org:"",email:"",size:"",tasks:[],focus:"",designs:{},timeChoices:[],timeOther:"",first:"",protect:"",i:0,max:0,sentAt:""});
+const blankDesign=()=>({steps:["","",""],who:[],wait:[],picked:-1,roles:{},w1:"",guard:"",rem:"",tone:"",format:"",prompt:"",promptEdited:false,checks:{},testNotes:"",ink:"",base:"",kind:"both",newFlow:"",templates:"",sketchImg:"",notice:"",strategies:""});
 const cleanTask=t=>({id:t.id||uid(),name:String(t.name||""),hours:t.hours===""||t.hours==null?"":(isFinite(parseFloat(t.hours))?parseFloat(t.hours):""),energy:[1,2,3,4,5].includes(+t.energy)?+t.energy:null,repetitive:YN.includes(t.repetitive)?t.repetitive:null,risk:RISK.includes(t.risk)?t.risk:({no:"easy",somewhat:"check",yes:"serious"}[t.humanTouch]||guessRisk(t.name)),riskSet:t.riskSet!=null?!!t.riskSet:RISK.includes(t.risk),cat:CATS.some(c=>c.key===t.cat)?t.cat:""});
-function load(raw){const b=blank();if(!raw||typeof raw!=="object")return b;const a=Object.assign(b,raw);a.audience=CFG.audiences[a.audience]?a.audience:AUD_ORDER[0];a.tasks=Array.isArray(a.tasks)?a.tasks.map(cleanTask):[];a.designs=a.designs&&typeof a.designs==="object"?a.designs:{};a.timeChoices=Array.isArray(a.timeChoices)?a.timeChoices.map(String):[];a.i=Math.min(+a.i||0,4);a.max=Math.min(+a.max||0,4);return a}
+function load(raw){const b=blank();if(!raw||typeof raw!=="object")return b;const a=Object.assign(b,raw);a.audience=CFG.audiences[a.audience]?a.audience:AUD_ORDER[0];a.tasks=Array.isArray(a.tasks)?a.tasks.map(cleanTask):[];a.designs=a.designs&&typeof a.designs==="object"?a.designs:{};a.timeChoices=Array.isArray(a.timeChoices)?a.timeChoices.map(String):[];a.i=+a.i||0;a.max=+a.max||0;if(!raw.v){if(a.i>=3)a.i++;if(a.max>=3)a.max++}a.v=2;a.i=Math.min(a.i,5);a.max=Math.min(a.max,5);
+ const n=raw.needs&&typeof raw.needs==="object"?raw.needs:{};a.needs=Object.assign(b.needs,n);a.needs.uses=Array.isArray(n.uses)?n.uses.map(String):[];return a}
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 let A=load(read(KEY));
 if(!read(KEY)){const old=read(OLD);if(old&&Array.isArray(old.tasks)&&old.tasks.length){A=load({id:old.id,audience:old.audience,who:old.who,org:old.org,email:old.email,tasks:old.tasks,timeChoices:old.timeChoices,timeOther:old.timeOther})}}
@@ -644,7 +687,7 @@ const named=()=>A.tasks.filter(t=>t.name.trim());
 const Q=new URLSearchParams(location.search);
 if(Q.get("org")&&!A.org.trim())A.org=Q.get("org").slice(0,80);
 const fk=Q.get("for")||Q.get("aud");if(fk&&CFG.audiences[fk==="schools"?"school":fk]&&!A.tasks.length)A.audience=fk==="schools"?"school":fk;
-if(Q.get("task")&&!A.tasks.some(t=>norm(t.name)===norm(Q.get("task")))){A.tasks.push(cleanTask({name:Q.get("task").slice(0,120),hours:Q.get("hours")||""}));$("#handoff").textContent="We added your task. Rate it, then add anything else that eats your week.";$("#handoff").classList.add("on")}
+if(Q.get("task")&&!A.tasks.some(t=>norm(t.name)===norm(Q.get("task")))){A.tasks.push(cleanTask({name:Q.get("task").slice(0,120),hours:Q.get("hours")||""}));if(!A.needs.handOff)A.needs.handOff=Q.get("task").slice(0,120);$("#handoff").textContent="We added your task. Rate it, then add anything else that eats your week.";$("#handoff").classList.add("on")}
 save();
 
 let FAC=location.hash==="#facilitator"||Q.get("mode")==="facilitator";
@@ -700,7 +743,16 @@ function confetti(el,opt){opt=opt||{};if(matchMedia("(prefers-reduced-motion: re
    g.save();g.globalAlpha=Math.max(0,1-Math.max(0,t-.9)/.6);g.translate(p.x,p.y);g.rotate(p.rot);g.fillStyle=p.c;p.leaf?leaf(p):spark(p);g.restore()});
   if(t<1.5)requestAnimationFrame(tick);else cv.remove()})(t0)}
 
-/* ---------- 1 choose ---------- */
+/* ---------- 0 notice: needs check ---------- */
+const USES=["Google","Microsoft","Canvas","An AI tool","Other"];
+function renderNeeds(){$$("[data-n]").forEach(el=>{el.value=A.needs[el.dataset.n]||""});
+ $("#nUses").innerHTML=USES.map(u=>`<button class="choice" type="button" aria-pressed="${A.needs.uses.includes(u)}">${esc(u)}</button>`).join("");
+ $$("#nUses .choice").forEach(b=>b.addEventListener("click",()=>{const v=b.textContent,u=A.needs.uses;A.needs.uses=u.includes(v)?u.filter(x=>x!==v):[...u,v];b.setAttribute("aria-pressed",A.needs.uses.includes(v));save()}))}
+$$("[data-n]").forEach(el=>el.addEventListener("input",()=>{A.needs[el.dataset.n]=el.value;save()}));
+const usesText=()=>[...A.needs.uses,...(A.needs.usesOther.trim()?[A.needs.usesOther.trim()]:[])].join(", ");
+const needRows=()=>[["Hand off tomorrow",A.needs.handOff],["Software that doesn't fit",A.needs.software],["Already uses",usesText()],["With three hours back",A.needs.threeHours]].map(r=>[r[0],String(r[1]||"").trim()]).filter(r=>r[1]);
+
+/* ---------- 1 wonder ---------- */
 function ranked(){return named().filter(t=>num(t.hours)&&isScored(t)).sort((a,b)=>wonBack(b)-wonBack(a)||num(b.hours)-num(a.hours))}
 function renderChoose(){
  const s=totals(),R=ranked(),max=Math.max(...R.map(t=>num(t.hours)),1);
@@ -712,7 +764,8 @@ function renderChoose(){
   <p class="meta">${hrs(num(t.hours))} h/week${w?` · about ${hrs(w)} h back`:""}</p>${w?`<p class="idea"><b>Tool idea:</b> ${esc(ideaFor(t.name,A.audience))}</p>`:""}</div>
   ${b.key!=="human"?`<button class="pick${built?" built":""}" type="button" data-p="${t.id}" aria-pressed="${on}">${on?"★ Our pick":"Pick this one"}</button>`:`<span class="meta">Keep it human</span><button class="pick ghost" type="button" data-p="${t.id}" aria-pressed="${on}">${on?"★ Our pick":"Pick anyway"}</button>`}
   <div class="bar"><i class="${b.key}" style="width:${num(t.hours)/max*100}%"></i></div></li>`}).join("")||"<li>Rate at least one task to see results.</li>";
- $$("#rank .pick").forEach(b=>b.addEventListener("click",()=>{const was=A.focus;A.focus=b.dataset.p;save();renderChoose();if(was!==A.focus){const nb=document.querySelector(`#rank .pick[data-p="${A.focus}"]`);if(nb)confetti(nb)}}));
+ $$("#rank .pick").forEach(b=>b.addEventListener("click",()=>{const was=A.focus;A.focus=b.dataset.p;save();renderChoose();bindDesign();if(was!==A.focus){const nb=document.querySelector(`#rank .pick[data-p="${A.focus}"]`);if(nb)confetti(nb)}}));
+ $("#wonderPanel").hidden=!focusTask();bindDesign();
  $("#est").textContent=`Estimate: great candidates ${Math.round(CFG.scoring.bands[0].winBack*100)}% of their hours back, possible ones ${Math.round(CFG.scoring.bands[1].winBack*100)}%. Your real numbers come from trying it.`;
  gate();
 }
@@ -774,6 +827,8 @@ const SETW={business:"part of a small business or team",school:"an educator in a
 function buildPrompt(){const t=focusTask(),d=D(),g=guideFor(t,d),st=real(d),pk=st.find(s=>s.i===d.picked);
  const L=[`You are my assistant for one recurring task: ${t?t.name.trim():"[task]"}.`,`I'm ${SETW[A.audience]||"a professional"}${A.org.trim()?` at ${A.org.trim()}`:""}.${num(t&&t.hours)?` This takes about ${hrs(num(t.hours))} hours a week now.`:""}`];
  if(st.length>1)L.push("",`HOW IT WORKS TODAY`,...st.map((s,k)=>`${k+1}. ${s.t}`));
+ if((d.notice||"").trim())L.push("","WHAT I NOTICE THAT NO TOOL SHOWS",d.notice.trim());
+ if((d.strategies||"").trim())L.push("","STRATEGIES TO USE (MINE)",d.strategies.trim());
  L.push("","YOUR JOB",`Help me with this step: ${pk?pk.t:(st[0]?st[0].t:"[step]")}. Specifically, ${g.job}.`);
  L.push("","WHAT TO GIVE BACK",`Format: ${(d.format||"").trim()||g.format}.`,`Voice and tone: ${(d.tone||"").trim()||"clear, warm and professional"}.`,"","RULES",
   "1. Use only the information I give you. Never invent names, dates, numbers, prices or promises.",
@@ -791,8 +846,12 @@ $("#another").addEventListener("click",()=>{const built=new Set(builtDesigns().m
  else{show(0);const add=$("#addTask");if(add){add.scrollIntoView({block:"center"});add.focus()}const w=$("#why0");if(w)w.textContent="Add the next task here and rate it, then choose it to build."}});
 
 function renderBuild(){const t=focusTask(),d=D();if(!t||!d)return;$("#buildName").textContent=t.name.trim();bindDesign();renderSteps();renderPlaybook();
- if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);renderKind();renderAttached();$("#attachMsg").textContent=HOWTO;
+ if(!d.prompt)d.prompt=buildPrompt();$("#prompt").value=d.prompt;renderKind();renderAttached();$("#attachMsg").textContent=HOWTO;
  save()}
+
+/* ---------- 3 field test ---------- */
+function renderField(){const t=focusTask(),d=D();if(!t||!d)return;$("#ftName").textContent=t.name.trim();bindDesign();$$("#checks input").forEach(c=>c.checked=!!d.checks[c.dataset.c]);$("#checkIn").value=A.checkIn||isoDay(followUp())}
+$("#checkIn").addEventListener("input",e=>{A.checkIn=e.target.value;save()});
 
 /* sketch pad (session/sketch.js) */
 const drawMap=()=>{};
@@ -847,27 +906,29 @@ const stepLine=(d,s,k)=>{const w=d.who[s.i],x=d.wait[s.i],tags=[w?WHOL[w]:"",x&&
 function designRow({t,d}){const st=real(d),pk=st.find(s=>s.i===d.picked),g=guideFor(t,d),f=flowStats(d);return{task:t.name.trim(),hours_per_week:num(t.hours),workflow_steps:st.map((s,k)=>stepLine(d,s,k)).join("\n"),focus_step:pk?pk.t:"",
  ai_assisted_steps:pk?pk.t:"",human_led_steps:"",person_always_checks:(d.guard||"").trim()||g.human,
  similar_process:(d.rem||"").trim(),why_it_takes_long:(d.w1||"").trim(),tool_instructions:hasAI(d)?d.prompt||"":"",tests_done:Object.values(d.checks||{}).filter(Boolean).length,test_notes:(d.testNotes||"").trim(),pilot:"",time_goes_to:timePlan(),protect_the_time:"",
- build_kind:KINDS[kindOf(d)],new_workflow:hasFlow(d)?(d.newFlow||"").trim():"",templates_to_make:hasFlow(d)?(d.templates||"").trim():"",category:catLabel(catOf(t)),steps:f.steps,handoffs:f.hand,steps_waiting_hours:f.wh,steps_waiting_days:f.wd,baseline_minutes:d.base===""||d.base==null?"":num(d.base),follow_up_by:isoDay(followUp())}}
+ build_kind:KINDS[kindOf(d)],new_workflow:hasFlow(d)?(d.newFlow||"").trim():"",templates_to_make:hasFlow(d)?(d.templates||"").trim():"",category:catLabel(catOf(t)),steps:f.steps,handoffs:f.hand,steps_waiting_hours:f.wh,steps_waiting_days:f.wd,baseline_minutes:d.base===""||d.base==null?"":num(d.base),follow_up_by:isoDay(followUp()),wonder_notice:(d.notice||"").trim(),wonder_strategies:(d.strategies||"").trim()}}
 function taskRow(t){const b=band(t),sc=score(t),w=wonBack(t);return{audit_id:A.id,name_or_role:A.who.trim(),organization:A.org.trim(),audience:A.audience,task:t.name.trim(),hours_per_week:num(t.hours),energy_drain:t.energy||"",repetitive:t.repetitive||"",human_touch:"",ai_fit_score:sc==null?"":sc,verdict:b?b.label:"Not scored",hours_won_back_per_week:Math.round(w*100)/100,tool_idea:t.name.trim()&&w>0?ideaFor(t.name,A.audience):"",time_plan:timePlan(),
  category:catLabel(catOf(t)),mistake_cost:t.risk?RISKS[t.risk]:"",team_size:A.size||""}}
 function sketchList(){return builtDesigns().flatMap(imagesOf).slice(0,3).map(im=>({task:im.key,jpeg:im.src().split(",")[1]}))}
 function payload(){const s=totals(),rows=named().filter(t=>t.name.trim()||num(t.hours)).map(taskRow);
- return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp()),favorite_work:(A.favorite||"").trim(),next_steps:chosen().map(it=>it.name).join("; "),founding_client:chosen().length?(useF()?"yes":"no"):"",quote_total:quote().total||""},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
+ return{kind:"be-outside-time-audit-send",version:3,audit_id:A.id,participant:{name_or_role:A.who.trim(),organization:A.org.trim(),email:A.email.trim(),audience:A.audience,tasks:rows.length,hours_per_week:Math.round(s.total*100)/100,hours_won_back_per_week:Math.round(s.back*100)/100,hours_won_back_per_year:Math.round(s.back*s.weeks),time_plan:timePlan(),team_size:A.size||"",follow_up_by:isoDay(followUp()),favorite_work:(A.favorite||"").trim(),next_steps:chosen().map(it=>it.name).join("; "),founding_client:chosen().length?(useF()?"yes":"no"):"",quote_total:quote().total||"",hand_off:A.needs.handOff.trim(),unused_software:A.needs.software.trim(),already_uses:usesText(),three_hours_back:A.needs.threeHours.trim(),who_uses_next:(A.whoNext||"").trim(),build_next_alone:(A.buildNext||"").trim()},tasks:rows,designs:builtDesigns().map(designRow),sketches:sketchList()}}
 function renderPlan(){const s=totals(),R=ranked(),date=new Date().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}),o=v=>esc(v)||"—";
  const designs=builtDesigns();
- $("#plan").innerHTML=`<div class="plan-head"><div><p class="eyebrow" style="margin-bottom:10px">Our plan</p><h3 id="h4" tabindex="-1">${o(A.org.trim()||A.who.trim()||"Your team")}</h3></div><div class="plan-meta">${esc(A.who.trim())}${A.who.trim()?"<br>":""}${esc(date)}<br>Plan ${esc(A.id.slice(-6).toUpperCase())}</div></div>
+ $("#plan").innerHTML=`<div class="plan-head"><div><p class="eyebrow" style="margin-bottom:10px">Our plan</p><h3 id="h5" tabindex="-1">${o(A.org.trim()||A.who.trim()||"Your team")}</h3></div><div class="plan-meta">${esc(A.who.trim())}${A.who.trim()?"<br>":""}${esc(date)}<br>Plan ${esc(A.id.slice(-6).toUpperCase())}</div></div>
  <div class="plan-sec"><h4><small>01</small>Where the time goes</h4><div><p><b>${hrs(s.total)}</b> hours a week listed · about <b>${hrs(s.back)}</b> hours a week that could come back (<b>${hrs(Math.round(s.back*s.weeks))}</b> over a ${esc(aud(A.audience).yearLabel)}).</p>
-  <table class="plan-table" style="margin-top:12px"><thead><tr><th>Task</th><th>Hours/wk</th><th>Fit</th><th>Tool idea</th></tr></thead><tbody>${R.map(t=>{const b=band(t);return `<tr><td>${esc(t.name)}</td><td class="n">${hrs(num(t.hours))}</td><td>${esc(b.label)}</td><td>${wonBack(t)?esc(ideaFor(t.name,A.audience)):"—"}</td></tr>`}).join("")}</tbody></table></div></div>
+  <table class="plan-table" style="margin-top:12px"><thead><tr><th>Task</th><th>Hours/wk</th><th>Fit</th><th>Tool idea</th></tr></thead><tbody>${R.map(t=>{const b=band(t);return `<tr><td>${esc(t.name)}</td><td class="n">${hrs(num(t.hours))}</td><td>${esc(b.label)}</td><td>${wonBack(t)?esc(ideaFor(t.name,A.audience)):"—"}</td></tr>`}).join("")}</tbody></table>
+  ${needRows().length?`<h5 style="margin-top:18px">What would lighten the load</h5>${needRows().map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join("")}`:""}</div></div>
  ${designs.map(({t,d},n)=>{const st=real(d),pk=st.find(x=>x.i===d.picked),g=guideFor(t,d);return `<div class="plan-sec"><h4><small>0${2+n}</small>Built together: ${esc(t.name)}</h4><div>
   <h5>How it runs today</h5><ol>${st.map((x,k)=>{const w=d.who[x.i],wt=d.wait[x.i];return `<li><b>${pad2(k+1)}</b><span>${esc(x.t)}${x.i===d.picked?" ★":""}</span>${w&&w!=="me"?`<span class="tag you">${WHOL[w]}</span>`:""}${wt&&wt!=="none"?`<span class="tag ai">Waits ${wt}</span>`:""}</li>`}).join("")}</ol>
   ${(()=>{const f=flowStats(d);return f.hand||f.wh||f.wd?`<h5>Where the time hides</h5><p>${f.hand} handoff${f.hand===1?"":"s"} · ${f.wh+f.wd} step${f.wh+f.wd===1?"":"s"} that wait${f.wd?` (${f.wd} for days)`:""}</p>`:""})()}
+  ${(d.notice||"").trim()?`<h5>What you notice that no tool shows</h5><p>${esc(d.notice.trim())}</p>`:""}${(d.strategies||"").trim()?`<h5>Strategies it carries</h5><p>${esc(d.strategies.trim())}</p>`:""}
   <h5>Start here</h5><p>${o(pk&&pk.t)}</p><h5>A person always checks</h5><p>${o((d.guard||"").trim()||g.human)}</p>
   ${imagesOf({t,d}).map((im,k)=>`<div class="rp-skwrap">${k?"":`<h5>Our sketch${imagesOf({t,d}).length>1?"es":""}</h5>`}<img class="rp-sketch" src="${im.src()}" alt="Workflow sketch from the session"></div>`).join("")}
   ${hasFlow(d)&&(d.newFlow||"").trim()?`<h5>The better workflow</h5><div class="rp-flow">${esc(d.newFlow.trim()).replace(/\n/g,"<br>")}</div>`:""}
   ${hasFlow(d)&&(d.templates||"").trim()?`<h5>Templates to make</h5><p>${esc(d.templates.trim())}</p>`:""}
   ${hasAI(d)?`<h5>AI instructions · version 1</h5><div class="rp-prompt">${esc(d.prompt||"")}</div>
   <h5>Tested together</h5><p>${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}</p>`:""}</div></div>`}).join("")}
- <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${(A.favorite||"").trim()?`<h5>More time for your favorite work</h5><p>${esc(A.favorite.trim())}</p>`:""}${designs.length?`<h5>Starting point</h5><p>${designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")}</p>`:""}<h5>How we'll know</h5><p>Use it for two weeks and notice the hours again. Stu will check in by ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
+ <div class="plan-sec"><h4><small>0${2+designs.length}</small>Use the time well</h4><div><h5>The time goes to</h5><p>${o(timePlan())}</p>${(A.favorite||"").trim()?`<h5>More time for your favorite work</h5><p>${esc(A.favorite.trim())}</p>`:""}${designs.length?`<h5>Starting point</h5><p>${designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")}</p>`:""}${(A.whoNext||"").trim()?`<h5>Who uses it next</h5><p>${esc(A.whoNext.trim())}</p>`:""}${(A.buildNext||"").trim()?`<h5>What you'll build next on your own</h5><p>${esc(A.buildNext.trim())}</p>`:""}<h5>How we'll know</h5><p>Use it for two weeks and notice the hours again. Stu will check in on ${esc(followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"}))}. A person stays responsible for every final decision.</p></div></div>
  ${quoteHTML()}
  <div class="plan-foot"><span><b>Be Outside LLC</b> · Stu Baggaley · stu@beoutside.life · beoutside.life · Smithfield, Utah</span><span>Estimates, not promises.</span></div>`;
  const st=$("#status");if(A.emailedAt){st.className="status ok";st.textContent=`Sent to the client ${new Date(A.emailedAt).toLocaleString()}. Sending again sends a fresh copy and updates the sheet.${FAC?" Done with this client? Press New client before the next one.":""}`}else if(A.sentAt){st.className="status ok";st.textContent=`Saved to the sheet ${new Date(A.sentAt).toLocaleString()}. Saving again updates the same entry.${FAC?" Done with this client? Press New client before the next one.":""}`}else{st.textContent="";st.className="status"}mailLabel();
@@ -888,13 +949,14 @@ function renderPrintDoc(){const el=$("#printDoc");if(!el)return;const s=totals()
  ${H("Where the time goes")}
  <div class="pd-stats"><div><b>${hrs(s.total)}</b><span>hours a week listed</span></div><div><b>${hrs(s.back)}</b><span>hours a week that could come back</span></div><div><b>${hrs(Math.round(s.back*s.weeks))}</b><span>hours over a ${esc(aud(A.audience).yearLabel)}</span></div></div>
  <table class="pd-tbl"><thead><tr><th>#</th><th>Task</th><th class="r">Hours/wk</th><th>Fit</th><th>Tool idea</th></tr></thead><tbody>${R.map((t,k)=>`<tr><td>${k+1}</td><td>${esc(t.name)}</td><td class="r">${hrs(num(t.hours))}</td><td>${esc(band(t).label)}</td><td>${wonBack(t)?esc(ideaFor(t.name,A.audience)):"—"}</td></tr>`).join("")}</tbody></table>
+ ${needRows().length?kv(needRows().map(r=>[r[0],esc(r[1])])):""}
  ${designs.map(({t,d})=>{const st=real(d),pk=st.find(x=>x.i===d.picked),g=guideFor(t,d),f=flowStats(d),ims=imagesOf({t,d});
   return `<section class="pd-sec">${H("Built together: "+t.name.trim())}
   <table class="pd-tbl"><thead><tr><th>#</th><th>How it runs today</th><th>Who</th><th>Waits</th></tr></thead><tbody>${st.map((x,k)=>`<tr${x.i===d.picked?' class="pick"':""}><td>${k+1}</td><td>${esc(x.t)}${x.i===d.picked?" <em>· start here</em>":""}</td><td>${esc(WHOL[d.who[x.i]]||"Me")}</td><td>${d.wait[x.i]&&d.wait[x.i]!=="none"?esc(d.wait[x.i][0].toUpperCase()+d.wait[x.i].slice(1)):"No"}</td></tr>`).join("")}</tbody></table>
-  ${kv([["Where the time hides",f.hand||f.wh||f.wd?`${f.hand} handoff${f.hand===1?"":"s"} · ${f.wh+f.wd} step${f.wh+f.wd===1?"":"s"} that wait${f.wd?` (${f.wd} for days)`:""}`:""],["Start here",o(pk&&pk.t)],["A person always checks",o((d.guard||"").trim()||g.human)],["The better workflow",hasFlow(d)&&(d.newFlow||"").trim()?esc(d.newFlow.trim()).replace(/\n/g,"<br>"):""],["Templates to make",hasFlow(d)&&(d.templates||"").trim()?esc(d.templates.trim()):""],["Tested together",hasAI(d)?`${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}`:""]])}
+  ${kv([["What you notice",esc((d.notice||"").trim())],["Strategies it carries",esc((d.strategies||"").trim())],["Where the time hides",f.hand||f.wh||f.wd?`${f.hand} handoff${f.hand===1?"":"s"} · ${f.wh+f.wd} step${f.wh+f.wd===1?"":"s"} that wait${f.wd?` (${f.wd} for days)`:""}`:""],["Start here",o(pk&&pk.t)],["A person always checks",o((d.guard||"").trim()||g.human)],["The better workflow",hasFlow(d)&&(d.newFlow||"").trim()?esc(d.newFlow.trim()).replace(/\n/g,"<br>"):""],["Templates to make",hasFlow(d)&&(d.templates||"").trim()?esc(d.templates.trim()):""],["Tested together",hasAI(d)?`${Object.values(d.checks||{}).filter(Boolean).length} of 3 checks done${d.testNotes?". "+esc(d.testNotes):""}`:""]])}
   ${ims.map((im,k)=>`<figure class="pd-fig"><img src="${im.src()}" alt="Workflow sketch"><figcaption>Sketch${ims.length>1?" "+(k+1):""} · ${esc(t.name.trim())}</figcaption></figure>`).join("")}
   ${hasAI(d)?`<div class="pd-prompt"><p class="pd-k">AI instructions · version 1</p><pre>${esc(d.prompt||"")}</pre></div>`:""}</section>`}).join("")}
- <section class="pd-sec">${H("Using the time")}${kv([["The time goes to",o(timePlan())],["More time for",(A.favorite||"").trim()?esc(A.favorite.trim()):""],["Starting point",designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")],["How we'll know",`Use it for two weeks and notice the hours again. Stu will check in by ${esc(dt(followUp()))}. A person stays responsible for every final decision.`]])}</section>
+ <section class="pd-sec">${H("Using the time")}${kv([["The time goes to",o(timePlan())],["More time for",(A.favorite||"").trim()?esc(A.favorite.trim()):""],["Starting point",designs.map(x=>`${esc(x.t.name.trim())}: about ${hrs(num(x.t.hours))} hours a week today`).join("<br>")],["Who uses it next",esc((A.whoNext||"").trim())],["Build next on your own",esc((A.buildNext||"").trim())],["How we'll know",`Use it for two weeks and notice the hours again. Stu will check in on ${esc(dt(followUp()))}. A person stays responsible for every final decision.`]])}</section>
  ${q.items.length?`<section class="pd-sec pd-est">${H("Estimate")}
   <table class="pd-tbl pd-lines"><thead><tr><th>Item</th><th>Description</th>${q.f?'<th class="r">Standard</th>':""}<th class="r">${q.f?"Your price":"Price"}</th></tr></thead><tbody>${q.items.map(x=>`<tr><td><b>${esc(x.it.name)}</b></td><td>${esc(x.it.desc||"")}</td>${q.f?`<td class="r muted">${esc(x.std)}</td>`:""}<td class="r"><b>${esc(x.fnd||x.std)}</b></td></tr>`).join("")}</tbody>
   <tfoot><tr><td colspan="${q.f?3:2}" class="r">Total${q.extra?" (fixed items)":""}</td><td class="r"><b>${q.total?PR.money(q.total):"—"}</b></td></tr>${q.extra?`<tr class="sub"><td colspan="${q.f?4:3}" class="r">${esc(q.extra.replace(/^ plus /,"Plus "))}</td></tr>`:""}</tfoot></table>
@@ -903,7 +965,7 @@ function renderPrintDoc(){const el=$("#printDoc");if(!el)return;const s=totals()
  <footer class="pd-foot"><span>Be Outside LLC · stu@beoutside.life · beoutside.life · Smithfield, Utah</span><span>Plan ${esc(no)} · Estimates, not promises.</span></footer>`}
 function planText(){const s=totals();const L=[`BE OUTSIDE · OUR PLAN · ${A.org.trim()||A.who.trim()}`,`${hrs(s.total)} hours a week listed · about ${hrs(s.back)} could come back (${hrs(Math.round(s.back*s.weeks))} a ${aud(A.audience).yearLabel})`,"","TASKS",...ranked().map(t=>`- ${t.name.trim()} · ${hrs(num(t.hours))} h/wk · ${band(t).label}${wonBack(t)?` · Tool idea: ${ideaFor(t.name,A.audience)}`:""}`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`BUILT TOGETHER: ${r.task}`,r.workflow_steps,`Start here: ${r.focus_step}`,`A person always checks: ${r.person_always_checks}`,...(r.new_workflow?["The better workflow:",r.new_workflow]:[]),...(r.templates_to_make?[`Templates to make: ${r.templates_to_make}`]:[]),...(r.tool_instructions?["AI instructions:",r.tool_instructions]:[]))});
- L.push(...quoteText());L.push("","USE THE TIME WELL",`Time goes to: ${timePlan()}`,...((A.favorite||"").trim()?[`More time for: ${A.favorite.trim()}`]:[]),`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
+ if(needRows().length)L.push("","WHAT WOULD LIGHTEN THE LOAD",...needRows().map(r=>`${r[0]}: ${r[1]}`));L.push(...quoteText());L.push("","USE THE TIME WELL",...((A.whoNext||"").trim()?[`Who uses it next: ${A.whoNext.trim()}`]:[]),...((A.buildNext||"").trim()?[`Build next on your own: ${A.buildNext.trim()}`]:[]),`Time goes to: ${timePlan()}`,...((A.favorite||"").trim()?[`More time for: ${A.favorite.trim()}`]:[]),`Check-in by: ${followUp().toLocaleDateString(undefined,{month:"long",day:"numeric"})}`);return L.join("\n")}
 function emailText(){const s=totals(),first=((A.who.trim().split(/\s+/)[0]||"").replace(/[^\p{L}\p{M}'’-]+$/u,"")||"there"),when=followUp().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
  const L=[`Hi ${first},`,"","Thanks for walking through the Time Audit with me. Here's the plan we made and what we built together.","","WHERE THE TIME GOES",`${hrs(s.total)} hours a week on the tasks we listed. About ${hrs(s.back)} hours a week could come back, roughly ${hrs(Math.round(s.back*s.weeks))} over a ${aud(A.audience).yearLabel}.`,...ranked().slice(0,6).map(t=>`- ${t.name.trim()}: ${hrs(num(t.hours))} h/week (${band(t).label})`)];
  builtDesigns().forEach(x=>{const r=designRow(x);L.push("",`WHAT WE BUILT: ${r.task}`,"How it runs today:",r.workflow_steps,"",`Start with: ${r.focus_step||"the first step"}`,`A person always checks: ${r.person_always_checks}`,...imagesOf(x).flatMap(im=>["",`[[sketch: ${im.key}]]`]));
@@ -913,8 +975,9 @@ function emailText(){const s=totals(),first=((A.who.trim().split(/\s+/)[0]||"").
  L.push("","TRY IT SAFELY","1. Start with made-up examples until your organization approves the tool for real information.","2. Read every result before you use it. You stay responsible for the final version.",`3. Use it for two weeks and notice the hours. Today ${builtDesigns().length?builtDesigns().map(x=>`${x.t.name.trim()} takes about ${hrs(num(x.t.hours))} hours a week`).join("; "):"we listed the hours above"}.`);
  if((A.favorite||"").trim())L.push("",`When the time comes back, give it to your favorite part of the work first: ${A.favorite.trim()}.`);
  if(timePlan())L.push("",`And remember where the time is going: ${timePlan()}.`);
+ if((A.whoNext||"").trim()||(A.buildNext||"").trim())L.push("","WHAT'S NEXT",...((A.whoNext||"").trim()?[`Who could use it next: ${A.whoNext.trim()}`]:[]),...((A.buildNext||"").trim()?[`What you'll build next on your own: ${A.buildNext.trim()}`]:[]));
  L.push(...quoteText());
- L.push("",`I'll check in by ${when} to see how it's going. Reply anytime with questions.`,"","Stu");return L.join("\n")}
+ L.push("",`Our check-in: ${when}. Try it on one real task before then, and reply anytime with questions.`,"","Stu");return L.join("\n")}
 $("#printBtn").addEventListener("click",()=>{try{print()}catch(e){}});
 const SEND=(CFG.sendTo&&/^https:\/\//.test(CFG.sendTo.url||""))?CFG.sendTo.url:"";
 const MAILKEY=typeof window.BO_MAIL_KEY==="string"?window.BO_MAIL_KEY:"";
@@ -971,11 +1034,12 @@ $("#openSession").addEventListener("change",e=>{const f=e.target.files[0];if(!f)
 
 /* ---------- navigation ---------- */
 const SCENES=[
- ["The Time Audit walkthrough","Find the hours. <em>Build the flow.</em>","List the work that eats your week, choose the task worth solving first, and build a first AI workflow for it together. The audit takes about 20 minutes, and the rest of our 90-minute session goes to building. No technical background needed."],
- ["Stop 2 · Choose","See the whole <em>landscape.</em>","From up here you can see which tasks are worth the climb, and which should stay human."],
- ["Stop 3 · Build","Build it <em>together.</em>","One task, one step, one workflow you can use this week."],
- ["Stop 4 · Use the time","Now, <em>get outside.</em>","Decide where the time goes before it fills up with more work."],
- ["Summit","Look how far <em>you came.</em>","Here's your plan. Email it, print it, or keep it for your team."]];
+ ["The Time Audit walkthrough","Find the hours. <em>Build the flow.</em>","Notice where the time goes, choose what's worth solving, then sketch, test and publish your first tool together. The audit takes about 20 minutes, and the rest of our 90-minute session goes to building. No technical background needed."],
+ ["Stop 2 · Wonder","See the whole <em>landscape.</em>","Choose what's worth solving, and bring what you know that no tool shows."],
+ ["Stop 3 · Sketch","Sketch it <em>together.</em>","Paper first. One task, one step, one workflow you can use this week."],
+ ["Stop 4 · Field test","Try it <em>for real.</em>","Test it together now, then in your real work, with a check-in after two weeks."],
+ ["Stop 5 · Publish","Now, <em>get outside.</em>","Decide where the time goes, and who uses the tool next."],
+ ["Stop 5 · Publish","Look how far <em>you came.</em>","Here's your plan. Email it, print it, or keep it for your team."]];
 function gate(){
  const n=named(),scored=n.filter(t=>num(t.hours)&&isScored(t)).length,pending=n.filter(t=>!isScored(t)||!num(t.hours)).length;
  $("#next0").disabled=!scored;$("#why0").textContent=!n.length?"Add at least one task.":!scored?"Add hours and rate at least one task.":pending?`${pending} task${pending>1?"s":""} not rated yet, which is OK.`:"";
@@ -984,23 +1048,25 @@ function gate(){
 function show(i){
  A.i=i;A.max=Math.max(A.max,i);save();
  $$(".screen").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
- $$(".scene img").forEach(im=>{const on=+im.dataset.for===i;if(on)im.loading="eager";im.classList.toggle("on",on)});
+ const stop=Math.min(i,4);
+ $$(".scene img").forEach(im=>{const on=+im.dataset.for===stop;if(on)im.loading="eager";im.classList.toggle("on",on)});
  $("#kicker").textContent=SCENES[i][0];$("#sceneTitle").innerHTML=SCENES[i][1];$("#sceneLead").textContent=SCENES[i][2];
- $$(".stop").forEach(b=>{const g=+b.dataset.go;b.classList.toggle("on",g===i);b.classList.toggle("done",g<i);b.disabled=g>A.max;if(g===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
- if(i===0){renderAudience();renderSize();renderStarters();renderTasks()}
+ $$(".stop").forEach(b=>{const g=+b.dataset.go;b.classList.toggle("on",g===stop);b.classList.toggle("done",g<stop);b.disabled=g>A.max;if(g===stop)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+ if(i===0){renderAudience();renderSize();renderStarters();renderTasks();renderNeeds()}
  if(i===1)renderChoose();
  if(i===2)renderBuild();
- if(i===3)renderTime();
- if(i===4){renderPlan();renderNext();if(!A.cheered){A.cheered=true;save();setTimeout(()=>confetti($("#h4")||null,{n:70}),350)}}
+ if(i===3)renderField();
+ if(i===4)renderTime();
+ if(i===5){renderPlan();renderNext();if(!A.cheered){A.cheered=true;save();setTimeout(()=>confetti($("#h5")||null,{n:70}),350)}}
  gate();
  const h=$(`#h${i}`);if(h)h.focus({preventScroll:true});
  if(scrollY>$(".scene").offsetHeight*.6)scrollTo({top:$(".scene").offsetTop,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 $$("[data-prev]").forEach(b=>b.addEventListener("click",()=>show(Math.max(A.i-1,0))));
-$("#next0").addEventListener("click",()=>show(1));$("#next1").addEventListener("click",()=>show(2));$("#next2").addEventListener("click",()=>show(3));$("#next3").addEventListener("click",()=>show(4));
+$("#next0").addEventListener("click",()=>show(1));$("#next1").addEventListener("click",()=>show(2));$("#next2").addEventListener("click",()=>show(3));$("#next3").addEventListener("click",()=>show(4));$("#next4").addEventListener("click",()=>show(5));
 $$(".stop").forEach(b=>b.addEventListener("click",()=>{const g=+b.dataset.go;if(g<=A.max)show(g)}));
 
-function boot(){bindTop();show(Math.min(A.i,A.i===2&&!focusTask()?1:A.i))}
+function boot(){bindTop();show((A.i===2||A.i===3)&&!focusTask()?1:A.i)}
 boot();
 checkLeftover();
 $("#leftoverOk").addEventListener("click",()=>{$("#leftover").hidden=true});
