@@ -1,41 +1,52 @@
 // Be Outside prices — one list, used by the homepage and the client session.
 // To change a price, edit it here and redeploy. Numbers only (no $ signs).
 // "range" items show as from–to. "from" items show "from $X".
+// Groups run as a ladder: Start → Build Workshop → Build & Coach → Grow, plus Done for You.
+// "lead" picks which items set the price shown in that strip.
+// A group with ways:false is left out of the summary strip at the top of the prices.
+// An item with "badge" shows a small label beside its name.
 window.BO_PRICING = {
   founding: {
     on: true,
-    percent: 30,
+    percent: 20,
     spots: 10,
     spotsLeft: 10,          // update by hand as founding clients sign on
     until: "2027-03-31",    // founding prices end on this date or when spots fill
     label: "Founding client",
-    terms: "30% off your first project for our first 10 clients, through March 31, 2027. In return: a 15-minute feedback call after two weeks, your before-and-after hours, and permission to share the results without your name.",
+    terms: "20% off your first project for our first 10 clients, through March 31, 2027. In return: a 15-minute feedback call after two weeks, your before-and-after hours, and permission to share the results without your name.",
   },
   groups: [
-    { key: "start",   label: "Start" },
-    { key: "build",   label: "Build" },
-    { key: "district", label: "Pilots" },
-    { key: "train",   label: "Train" },
-    { key: "support", label: "Support" },
+    { key: "start", label: "Start here" },
+    { key: "train", label: "Build Workshop", lead: ["half", "full"] },
+    { key: "coach", label: "Build & Coach" },
+    { key: "grow",  label: "Grow", lead: ["grow"] },
+    { key: "build", label: "Done for You" },
+    { key: "more",  label: "More options", ways: false },
   ],
   items: [
-    { id: "session",  group: "start", name: "Time Audit working session", desc: "90 minutes with your team: a 20-minute audit to find the hours, then we choose one task and build the first piece together. Credited toward a build booked within 30 days.", price: 350, founding: 250 },
-    { id: "starter",  group: "build", name: "Workflow build · starter", desc: "One workflow: AI instructions, a better workflow, or both, plus templates and a two-week check-in.", price: 1500, founding: 1050 },
-    { id: "team",     group: "build", name: "Workflow build · team", desc: "Up to three workflows, or one small custom tool, with a check-in for each.", range: [3500, 5000], foundingRange: [2450, 3500] },
-    { id: "app",      group: "build", name: "Custom app or tool", desc: "A tool built for one job your people do every week. Scoped together, then quoted.", from: 6000, foundingFrom: 4200 },
-    { id: "pilot",    group: "district", name: "District pilot", desc: "A full-day Build workshop for a pilot team, six weeks of guided field-test coaching, and a showcase where your district picks the tools worth scaling. Everything is built inside the systems your district already approves, and student data never leaves them.", price: 7500, founding: 5250 },
-    { id: "teampilot", group: "district", name: "Business team pilot", desc: "A Time Audit session, one workflow built for your team, and a half-day training so everyone can use it and build the next one.", price: 2750, founding: 1925 },
-    { id: "half",     group: "train", name: "Staff training · half day", desc: "Up to 30 people, hands-on, with breathing room built in.", price: 1200, founding: 850 },
-    { id: "full",     group: "train", name: "Staff training · full day", desc: "Up to 30 people. Everyone leaves with something they built.", price: 2200, founding: 1550 },
-    { id: "virtual",  group: "train", name: "Staff training · 90-min virtual", desc: "A live online session for any size team.", price: 600, founding: 425 },
-    { id: "family",   group: "train", name: "Homeschool family workshop", desc: "A group workshop for homeschool families: use AI to plan your weeks and make reading practice for each child. Priced per family, 6 families minimum.", price: 95, founding: 65, unit: "family" },
-    { id: "quickkit", group: "train", name: "Quick-start kit", desc: "A short guide and prompt cards for one workflow, ready to hand to your team.", price: 400, founding: 275 },
-    { id: "fullkit",  group: "train", name: "Full training kit", desc: "Slides, a facilitator guide, handouts and practice examples for a one-hour session your people can lead.", price: 1200, founding: 850 },
-    { id: "support",  group: "support", name: "Ongoing support", desc: "Monthly office hours and updates as your tools grow. Founding rate for the first six months.", price: 400, founding: 275, unit: "month" },
-    { id: "hourly",   group: "support", name: "Anything else", desc: "Small fixes, extra sessions and one-off help.", price: 150, unit: "hour" },
+    { id: "session", group: "start", name: "Time Audit working session", desc: "90 minutes with your team: a 20-minute audit to find the hours, then we choose one task and build the first piece together. Credited toward anything you book within 30 days.", price: 350, founding: 280 },
+
+    { id: "half",    group: "train", name: "Build Workshop · half day", desc: "Up to 30 people, hands-on, with breathing room built in. Your team builds a tool and learns to build the next one.", price: 1200, founding: 960 },
+    { id: "full",    group: "train", name: "Build Workshop · full day", desc: "Up to 30 people. Everyone leaves with a tool they built and the skill to build the next one.", price: 2200, founding: 1760 },
+    { id: "virtual", group: "train", name: "Build Workshop · 90-min virtual", desc: "A live online session for any size team.", price: 600, founding: 480 },
+
+    { id: "pilot",   group: "coach", name: "Build & Coach", badge: "Most time back per dollar", desc: "A full-day Build Workshop, then six weeks of coaching (a weekly 60-minute session plus feedback) while one team of up to 12 uses the tools in their real work, ending with a showcase where you decide what's worth growing. Schools: built inside your district's approved systems, and student data never leaves them. Businesses: built around your real workflows, and customer data stays private. Extra team members $150 each. Teams under 8: start with a Build Workshop or a Done for You · Single.", price: 7500, founding: 6000 },
+
+    { id: "grow",    group: "grow",  name: "Each added school or team", desc: "After Build & Coach: a half-day Build Workshop for the next school or team, plus three weeks of coaching with the tools your first team already proved.", price: 3000 },
+    { id: "support", group: "grow",  name: "Ongoing support", desc: "Monthly office hours and updates as your tools grow. Founding rate for the first six months.", price: 400, founding: 320, unit: "month" },
+
+    { id: "starter", group: "build", name: "Done for You · Single", desc: "One thing built for one job: a smart spreadsheet, a template set, a form, a report, an AI assistant with ready instructions, or a smoother process. Delivered with a how-to and a two-week check-in.", price: 1500, founding: 1200 },
+    { id: "team",    group: "build", name: "Done for You · Team", desc: "Up to three connected pieces, like a spreadsheet that feeds a report, a form that feeds a dashboard, or a set of AI assistants for different roles. A check-in for each.", range: [3500, 5000], foundingRange: [2800, 4000] },
+    { id: "app",     group: "build", name: "Done for You · Custom app", desc: "A full app built for one job your people do every week, like a tracker, a scheduling tool, a feedback tool or a dashboard. Scoped together, then quoted.", from: 6000, foundingFrom: 4800 },
+
+    { id: "family",   group: "more", name: "Homeschool family workshop", desc: "A group workshop for homeschool families: use AI to plan your weeks and make reading practice for each child. Priced per family, 6 families minimum.", price: 95, founding: 76, unit: "family" },
+    { id: "quickkit", group: "more", name: "Quick-start kit", desc: "A short guide and prompt cards for one workflow, ready to hand to your team.", price: 400, founding: 320 },
+    { id: "fullkit",  group: "more", name: "Full training kit", desc: "Slides, a facilitator guide, handouts and practice examples for a one-hour session your people can lead.", price: 1200, founding: 960 },
+    { id: "hourly",   group: "more", name: "Anything else", desc: "Small fixes, extra sessions and one-off help.", price: 150, unit: "hour" },
   ],
   notes: [
     "Travel outside Cache Valley is added at cost.",
+    "Projects over $2,000: half to book your dates, half when the work is delivered.",
     "Invoices come by email, and you can pay online by card. Schools: purchase orders welcome, and a W-9 is available.",
   ],
 };

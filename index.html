@@ -111,6 +111,7 @@
 /* services */
 /* pricing */
 .founding{display:grid;grid-template-columns:auto 1fr auto;gap:10px 28px;align-items:center;padding:22px 26px;margin:6px 0 30px;background:var(--band);border-left:4px solid var(--clay)}
+.pbadge{display:inline-block;vertical-align:middle;margin-left:8px;font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--clay);padding:4px 9px;border-radius:999px}
 .founding .badge{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--clay);padding:7px 11px;border-radius:999px;white-space:nowrap}
 .founding h3{font-size:clamp(22px,2vw,28px);margin:0 0 4px}
 .founding p{margin:0;color:var(--muted);font-size:15.5px;max-width:70ch}
@@ -633,7 +634,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <summary>See every price</summary>
       <div class="founding" id="founding" hidden>
         <p class="badge">Founding client</p>
-        <div><h3 id="foundingHead">30% off your first project</h3><p id="foundingTerms"></p></div>
+        <div><h3 id="foundingHead">20% off your first project</h3><p id="foundingTerms"></p></div>
         <p class="spots" id="foundingSpots"></p>
       </div>
       <div class="price-groups" id="priceGroups"></div>
@@ -800,11 +801,11 @@ video.hero-bg{animation:none;object-position:74% 50%}
   document.getElementById("foundingSpots").textContent=f.spotsLeft+" of "+f.spots+" spots open"}
  document.getElementById("priceGroups").innerHTML=P.groups.map(function(g){var its=P.items.filter(function(it){return it.group===g.key});
   return '<div class="price-group"><h3>'+esc(g.label)+'</h3><div>'+its.map(function(it){var fd=open?P.priceText(it,true):null;
-   return '<div class="price-row'+(fd?" has-f":"")+'"><div><h4>'+esc(it.name)+'</h4><p>'+esc(it.desc)+'</p></div><div class="amt"><span class="std">'+esc(P.priceText(it,false))+'</span>'+(fd?'<span class="fnd"><small>'+esc(f.label)+'</small>'+esc(fd)+'</span>':'')+'</div></div>'}).join("")+'</div></div>'}).join("");
+   return '<div class="price-row'+(fd?" has-f":"")+'"><div><h4>'+esc(it.name)+(it.badge?' <span class="pbadge">'+esc(it.badge)+'</span>':'')+'</h4><p>'+esc(it.desc)+'</p></div><div class="amt"><span class="std">'+esc(P.priceText(it,false))+'</span>'+(fd?'<span class="fnd"><small>'+esc(f.label)+'</small>'+esc(fd)+'</span>':'')+'</div></div>'}).join("")+'</div></div>'}).join("");
  document.getElementById("priceNotes").innerHTML=P.notes.map(function(n){return "<li>"+esc(n)+"</li>"}).join("");
- var WAYS={start:["Start here","A 90-minute session: find the hours, build the first piece."],build:["Build","Workflows and custom tools, built and handed over."],train:["Train","Staff training, homeschool workshops and ready-to-use kits."],support:["Support","Office hours and updates as your tools grow."],district:["Pilots","Start with one team, then grow. For school districts and business teams."]};
+ var WAYS={start:["Start here","A 90-minute session: find the hours, build the first piece."],train:["Build Workshop","Your team learns to build its own tools in a day."],coach:["Build & Coach","Most time back per dollar: a workshop plus six weeks of coaching."],grow:["Grow","Each added school or team, after Build & Coach."],build:["Done for You","Spreadsheets, templates, dashboards and apps, built and handed over."]};
  function low(its,fd){var best=null;its.forEach(function(it){if(it.unit==="hour"||it.unit==="family")return;var v=fd?(it.foundingRange?it.foundingRange[0]:it.foundingFrom!=null?it.foundingFrom:it.founding):(it.range?it.range[0]:it.from!=null?it.from:it.price);if(v==null)return;if(!best||v<best.v)best={v:v,it:it}});return best}
- document.getElementById("ways").innerHTML=P.groups.map(function(g){var its=P.items.filter(function(it){return it.group===g.key}),w=WAYS[g.key]||[g.label,""];
+ document.getElementById("ways").innerHTML=P.groups.filter(function(g){return g.ways!==false}).map(function(g){var its=P.items.filter(function(it){return it.group===g.key&&(!g.lead||g.lead.indexOf(it.id)>-1)}),w=WAYS[g.key]||[g.label,""];
   var sd=low(its,false),fd=open?low(its,true):null,many=its.filter(function(it){return it.unit!=="hour"}).length>1,per=function(b){return b&&b.it.unit==="month"?"/mo":""};
   var main=fd||sd,price=main?(many?"from ":"")+P.money(main.v)+per(main):"";
   return '<article class="way"><p class="k">'+esc(w[0])+'</p><p class="d">'+esc(w[1])+'</p><p class="p"><b>'+esc(price)+'</b>'+(fd&&sd?'<small>'+esc(f.label.toLowerCase())+' · standard '+(many?"from ":"")+esc(P.money(sd.v)+per(sd))+'</small>':'')+'</p></article>'}).join("");
