@@ -187,6 +187,7 @@ Remove the longer "Don't wait for summer vacation to feel like yourself again…
 **Seasonal photos:**
 - Group site photos into sets: winter (Dec–Feb), spring (Mar–May), summer (Jun–Aug), fall (Sep–Nov).
 - On page load, pick the set for the current month and swap the hero, the photo band and the trail stop photos. If a season has no photo for a spot, use the best year-round photo.
+- **The Field test stop must always show a trail photo**, in every season. Only use trail photos for that spot in `seasons.js`; if a season has no trail photo, use the best year-round trail photo.
 - Keep the share/social image and the search data image fixed all year.
 - Make it easy for Stu to add photos later: one list (e.g. `seasons.js`) with each spot and its photo per season.
 
