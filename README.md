@@ -5,7 +5,6 @@ The website for Be Outside LLC. Netlify publishes the `main` branch to beoutside
 ## Public pages
 
 - `index.html`: the homepage (text, styles and a little script). Shared styles are in `css/site.css`.
-- `css/walk.css`, `js/walk.js`: the optional nature walk on the homepage. "Take the walk" and the trail strip under the hero open it full-screen; it paints the watercolour scenery in the browser, and each signpost card is written in `index.html` (the `#walk` section). Without JavaScript it stays hidden and the strip links go to the regular How it works steps.
 - `pricing.js`: every price, used by the homepage Pricing section and the client session. Edit prices and the founding client offer here. Update `founding.spotsLeft` by hand as founding clients sign.
 - `404.html`: the page shown for a broken link.
 - `images/`: photos. Pages use the `.webp` copies. The `.jpg` copies are kept for share previews (`og:image`).

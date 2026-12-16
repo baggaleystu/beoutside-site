@@ -23,7 +23,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/walk.css">
 <style>
 /* hero: walk into the photo */
 .hero-walk{position:relative;min-height:clamp(640px,94vh,1000px);display:flex;align-items:center;overflow:hidden}
@@ -43,38 +42,33 @@
 @media (max-width:760px){.hero-walk{min-height:0;align-items:flex-end}.hero-walk::before{background:linear-gradient(rgba(16,24,19,.15),rgba(16,24,19,.82) 45%)}.hero-walk .wrap{padding-top:300px}.trailhead{display:none}}
 
 /* journey: photos change as you walk */
-.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
-.walk-photos{position:sticky;top:0;height:100vh;overflow:hidden;}
-.walk-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s ease}
-.walk-photos img.on{opacity:1;transform:scale(1)}
-.walk-steps{padding:clamp(80px,10vw,140px) clamp(20px,5vw,96px) clamp(60px,8vw,110px) clamp(20px,3vw,48px)}
-.wstep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;max-width:520px}
-.wstep .n{font:400 clamp(56px,6vw,84px)/1 var(--serif);color:var(--clay);margin-bottom:16px}
-.wstep h3{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
-.wstep p{color:var(--muted);font-size:19px;line-height:1.7}
-.wstep .cap{margin-top:18px;font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sage)}
-.wstep-img{display:none}
-@media (max-width:860px){.walk{grid-template-columns:1fr}.walk-photos{display:none}.walk-steps{padding:64px 0}.walk-steps>.sec-head,.walk-steps>.jlinks{padding:0 20px}.wstep{min-height:0;opacity:1;max-width:none;margin-bottom:56px}.wstep>*:not(img){padding:0 20px}
-.wstep-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent)}}
 
 
 /* trail strip: the five stops as trail markers */
-.trail-strip{background:var(--paper);border-bottom:1px solid var(--line)}
-.trail-strip .wrap{display:flex;align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(30px,3.4vw,44px) 0}
-.trail-strip .eyebrow{white-space:nowrap;margin:0}
-.trail-strip ol{list-style:none;flex:1;display:flex;justify-content:space-between;position:relative;margin:0;padding:0}
-.trail-strip ol::before{content:"";position:absolute;left:7px;right:7px;top:7px;border-top:2px dashed var(--clay);opacity:.55}
-.trail-strip li{position:relative}
-.trail-strip li a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--head,var(--forest))}
-.trail-strip li a::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--clay);margin-bottom:8px;transition:background .2s}
-.trail-strip li a:hover::before,.trail-strip li a:focus-visible::before{background:var(--clay)}
-.trail-strip i{font:600 12px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--clay)}
-.trail-strip b{font:400 clamp(17px,2vw,28px)/1.1 var(--serif);font-weight:400;letter-spacing:-.01em;white-space:nowrap}
-.trail-strip li:last-child a{align-items:flex-end;text-align:right}
-@media (max-width:760px){.trail-strip .wrap{flex-direction:column;align-items:stretch;gap:20px}.trail-strip b{white-space:normal}}
-.trail-strip .take{flex:none}
-@media (max-width:760px){.trail-strip .take{align-self:flex-start}}
 
+/* trail: the five stops, one at a time */
+.trail-map{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(40px,5vw,56px) 0 clamp(28px,4vw,44px)}
+.trail-map::before{content:"";position:absolute;left:10%;right:10%;top:11px;border-top:2px dashed var(--clay);opacity:.55}
+.trail-map button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0 4px 6px;cursor:pointer;color:var(--head,var(--forest));font:inherit}
+.trail-map button::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--clay);margin-bottom:6px;transition:background .3s}
+.trail-map button.done::before,.trail-map button[aria-selected=true]::before{background:var(--clay)}
+.trail-map i{font:600 12px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--clay)}
+.trail-map b{font:400 clamp(15px,2vw,26px)/1.15 var(--serif);text-decoration:underline 2px transparent;text-underline-offset:6px;transition:text-decoration-color .3s}
+.trail-map [aria-selected=true] b{text-decoration-color:var(--clay)}
+.hiker{position:absolute;top:-38px;left:10%;width:22px;height:30px;margin-left:-11px;transition:left .6s cubic-bezier(.5,0,.3,1);pointer-events:none}
+.tpanel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;animation:tin .5s ease}
+.tpanel+.tpanel{margin-top:40px}.tpanel[hidden]{display:none}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.tpanel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.tpanel .n{font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--sage);margin-bottom:10px}
+.tpanel h3{font-size:clamp(32px,3.4vw,48px);margin-bottom:14px}
+.tpanel p{color:var(--muted);font-size:19px;line-height:1.7}
+.tpanel .get{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:17px;color:var(--ink)}
+.tpanel .get b{display:block;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:4px}
+.trail-nav{display:none;gap:12px;margin-top:28px}.js .trail-nav{display:flex}
+.trail-nav .btn:disabled{opacity:.35;cursor:default}
+@media (max-width:760px){.tpanel{grid-template-columns:1fr}.trail-map i{font-size:10px;letter-spacing:.1em}.trail-nav .btn{flex:1;padding:16px 12px}}
+@media (prefers-reduced-motion:reduce){.hiker{transition:none}.tpanel{animation:none}}
 /* journey links */
 .jlinks{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:clamp(44px,5vw,68px);padding-top:28px;border-top:1px solid var(--line);align-items:center}
 .jlinks p{color:var(--muted);margin-right:auto}
@@ -412,146 +406,30 @@ video.hero-bg{animation:none;object-position:74% 50%}
       </div>
     </div>
   </div>
-  <a class="trailhead" href="#walk">Begin the walk <span>↓</span></a>
+  <a class="trailhead" href="#journey">Follow the trail <span>↓</span></a>
 </section>
 
 
 
 
-<nav class="trail-strip topo" aria-label="How it works, in five stops">
+<section class="sec topo trail-sec" id="journey">
   <div class="wrap">
-    <p class="eyebrow">The walk</p>
-    <ol>
-      <li><a href="#stop-1" data-walk="3"><i>01</i><b>Notice</b></a></li>
-      <li><a href="#stop-2" data-walk="4"><i>02</i><b>Wonder</b></a></li>
-      <li><a href="#stop-3" data-walk="5"><i>03</i><b>Sketch</b></a></li>
-      <li><a href="#stop-4" data-walk="6"><i>04</i><b>Field test</b></a></li>
-      <li><a href="#stop-5" data-walk="7"><i>05</i><b>Publish</b></a></li>
-    </ol>
-    <a class="btn line take" href="#walk" data-walk="0" data-walk-show hidden>Take the walk <span class="arr">→</span></a>
-  </div>
-</nav>
-
-<!-- The walk: an opt-in, full-screen illustrated walk through the sections below. Opens from "Take the walk" and the trail strip. Drawn by /js/walk.js, styled by /css/walk.css. Hidden without JavaScript. -->
-<section class="wk" id="walk" aria-label="The walk" hidden>
-  <div class="wk-track">
-  <div class="wk-stage">
-    <div class="wk-sky"></div>
-    <div class="wk-stars"></div>
-    <canvas class="wk-sun" width="160" height="160" aria-hidden="true"></canvas>
-    <div class="wk-layer wk-L-clouds" data-f=".05" aria-hidden="true"></div>
-    <div class="wk-layer wk-L-far" data-f=".13" aria-hidden="true"></div>
-    <div class="wk-layer wk-L-mid" data-f=".3" aria-hidden="true"></div>
-    <div class="wk-layer wk-L-hills" data-f=".58" aria-hidden="true"></div>
-    <div class="wk-layer wk-L-world" data-f="1" aria-hidden="true"></div>
-    <div class="wk-dusk"></div>
-    <div class="wk-signs">
-      <div class="wk-sign" data-x=".9" data-id="trailhead" aria-hidden="true">
-        <div class="wk-boards"><span class="wk-board wk-big">Trailhead</span><span class="wk-board wk-r">The walk · 1 mile</span></div>
-        <div class="wk-post"></div>
-      </div>
-      <article class="wk-sign" data-x="1.9" data-label="What I do">
-        <div class="wk-card">
-          <p class="eyebrow">What I do</p>
-          <h2>Teach. Build. <em>Empower.</em></h2>
-          <div class="wk-items">
-            <div><h3>Teach you to build.</h3><p>Hands-on workshops where you leave with a working tool, not a slideshow.</p></div>
-            <div><h3>Build it with you.</h3><p>Custom tools and workflows designed around how your team already works.</p></div>
-            <div><h3>Empower your team.</h3><p>Pilot, pick the best and roll it out with training and ongoing support, so everyone can build and use them.</p></div>
-          </div>
-        </div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-r">Teach</span><span class="wk-board wk-l">Build</span><span class="wk-board wk-r">Empower</span></div>
-        <div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="3.0" data-label="Who it's for">
-        <div class="wk-card">
-          <p class="eyebrow">Who it's for</p>
-          <h2>Two trails. <em>Same view.</em></h2>
-          <div class="wk-items">
-            <div><h3>Schools &amp; districts</h3><p>Teacher-built tools that fit your students and cut what you spend on software.</p></div>
-            <div><h3>Businesses</h3><p>Workflows that give your team hours back each week.</p></div>
-          </div>
-        </div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-l">Schools &amp; districts</span><span class="wk-board wk-r">Businesses</span></div>
-        <div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="4.1" data-label="Notice">
-        <div class="wk-card"><img class="wk-photo" src="images/san-juan-canyon.webp" alt="The San Juan River winding through a sandstone canyon" loading="lazy"><p class="eyebrow">How it works · Stop 1 of 5</p><h2>Notice.</h2><p>We start with a Time Audit to see where your time actually goes.</p></div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">01</span></div><div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="5.0" data-label="Wonder">
-        <div class="wk-card"><img class="wk-photo" src="images/mountain-lake-sunset.webp" alt="A still mountain lake at dusk" loading="lazy"><p class="eyebrow">How it works · Stop 2 of 5</p><h2>Wonder.</h2><p>We ask what would change if that work took half the time.</p></div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">02</span></div><div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="5.9" data-label="Sketch">
-        <div class="wk-card"><img class="wk-photo" src="images/trail-walk-journal.webp" alt="A nature-journal sketch of a juniper and a desert flower" loading="lazy"><p class="eyebrow">How it works · Stop 3 of 5</p><h2>Sketch.</h2><p>We design a tool or workflow together on paper first.</p></div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">03</span></div><div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="6.8" data-label="Field test">
-        <div class="wk-card"><img class="wk-photo" src="images/mt-naomi-hike.webp" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy"><p class="eyebrow">How it works · Stop 4 of 5</p><h2>Field test.</h2><p>You try it in your real work and see what holds up.</p></div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">04</span></div><div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="7.7" data-label="Publish">
-        <div class="wk-card"><img class="wk-photo" src="images/bears-ears-ridge.webp" alt="A red-rock ridge above a green river valley near Bears Ears" loading="lazy"><p class="eyebrow">How it works · Stop 5 of 5</p><h2>Publish.</h2><p>We polish it, share it and empower others to use it and build their own.</p></div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-blaze">05</span></div><div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="8.8" data-label="Why me">
-        <div class="wk-card">
-          <p class="eyebrow">Why me</p>
-          <h2>Hi, I'm Stu Baggaley.</h2>
-          <p><img class="wk-stu" src="images/stu-on-trail.webp" alt="Stu Baggaley smiling on a trail" loading="lazy">I'm a teacher with 15+ years in the classroom and an M.Ed. in Learning and Technology. I built my own AI tools for my students and colleagues, and now I teach others to do the same.</p>
-          <p style="margin-top:10px;clear:both">I'm not a tech company selling software. I'm a teacher who shows you how to build your own.</p>
-        </div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-big">Overlook</span></div>
-        <div class="wk-post"></div>
-      </article>
-      <article class="wk-sign" data-x="9.9" data-label="Camp">
-        <div class="wk-card">
-          <p class="eyebrow">End of the trail</p>
-          <h2>Don't wait for <em>summer vacation.</em></h2>
-          <p>The tools you build give you time back every week, to teach better, lead better and take care of yourself.</p>
-          <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
-        </div>
-        <div class="wk-boards" aria-hidden="true"><span class="wk-board wk-big">Camp</span></div>
-        <div class="wk-post"></div>
-      </article>
-      <div class="wk-fire" data-x="10.2" aria-hidden="true"><span class="wk-glow"></span></div>
-    </div>
-    <div class="wk-hiker" aria-hidden="true">
-      <svg viewBox="0 0 46 74">
-        <defs><filter id="wkwob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>
-        <g filter="url(#wkwob)">
-          <ellipse cx="23" cy="72" rx="14" ry="2.6" fill="#3C4A3A" opacity=".25"/>
-          <g class="lg lg2"><path d="M22 44 L19 58 L20 70" stroke="#3B4C55" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/><path d="M20 70 l5 0" stroke="#4A3526" stroke-width="4" stroke-linecap="round"/></g>
-          <g class="ar ar2"><path d="M22 27 L18 37 L19 44" stroke="#5E7A66" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/></g>
-          <g class="bod">
-            <rect x="11" y="22" width="11" height="17" rx="4" fill="#AE6E57" opacity=".92"/>
-            <rect x="12.5" y="19.5" width="8" height="4" rx="2" fill="#8E5442" opacity=".9"/>
-            <path d="M18 24 Q23 21 27 25 L28 44 Q22 47 17 44 Z" fill="#6F8D78"/>
-            <circle cx="24" cy="14" r="6.2" fill="#E8C4A2"/>
-            <path d="M16.5 12 Q24 4 31.5 12 Z" fill="#2C3A35"/><path d="M15 12.2 h18" stroke="#2C3A35" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <g class="lg lg1"><path d="M23 44 L26 57 L25 70" stroke="#2F3F48" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25 70 l5 0" stroke="#3A291D" stroke-width="4" stroke-linecap="round"/></g>
-          <g class="ar ar1"><path d="M24 27 L29 37 L31 44" stroke="#58735F" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M31 44 L34 70" stroke="#6B4D33" stroke-width="2" stroke-linecap="round"/></g>
-        </g>
-      </svg>
-    </div>
-    <div class="wk-layer wk-L-front" data-f="1.35" aria-hidden="true"></div>
-    <div class="wk-paper"></div>
-    <div class="wk-intro">
-      <p class="eyebrow">Take the walk</p>
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
       <h2>A nature walk <em>for your work.</em></h2>
+      <p class="lead">Five stops. We build it with your people, so the skill stays when I go.</p>
     </div>
-    <p class="wk-hint" aria-hidden="true">Scroll to start the walk <span>↓</span></p>
-    <div class="wk-bar">
-      <p class="eyebrow">The walk</p>
-      <nav class="wk-map" aria-label="Trail map"><span class="wk-line"></span><span class="wk-walked"></span><span class="wk-me"></span></nav>
-      <button class="wk-close" type="button">Close <span aria-hidden="true">×</span></button>
-    </div>
-    <div class="wk-loader" aria-hidden="true">Lacing up our boots…</div>
-  </div>
+    <div class="trail-map" role="tablist" aria-label="The five stops"><svg class="hiker" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 2 5.5 2 11c0 7.5 10 20 10 20s10-12.5 10-20C22 5.5 18 1 12 1z" fill="var(--forest)"/><circle cx="12" cy="11" r="4" fill="var(--paper)"/></svg><button type="button" role="tab" id="tt1" aria-controls="tp1"><i>01</i><b>Notice</b></button><button type="button" role="tab" id="tt2" aria-controls="tp2"><i>02</i><b>Wonder</b></button><button type="button" role="tab" id="tt3" aria-controls="tp3"><i>03</i><b>Sketch</b></button><button type="button" role="tab" id="tt4" aria-controls="tp4"><i>04</i><b>Field test</b></button><button type="button" role="tab" id="tt5" aria-controls="tp5"><i>05</i><b>Publish</b></button></div>
+    <article class="tpanel" id="tp1" role="tabpanel" aria-labelledby="tt1"><img src="images/san-juan-canyon.webp" alt=""><div><p class="n">Stop 1 of 5</p><h3>Notice.</h3><p>We start with a Time Audit to see where your time actually goes.</p><p class="get"><b>You leave with</b>A clear picture of where your week goes, and what's worth changing first.</p></div></article>
+    <article class="tpanel" id="tp2" role="tabpanel" aria-labelledby="tt2"><img src="images/mountain-lake-sunset.webp" alt="" loading="lazy"><div><p class="n">Stop 2 of 5</p><h3>Wonder.</h3><p>We ask what would change if that work took half the time.</p><p class="get"><b>You leave with</b>The one or two tasks where a tool would give the most time back.</p></div></article>
+    <article class="tpanel" id="tp3" role="tabpanel" aria-labelledby="tt3"><img src="images/trail-walk-journal.webp" alt="" loading="lazy"><div><p class="n">Stop 3 of 5</p><h3>Sketch.</h3><p>We design a tool or workflow together on paper first.</p><p class="get"><b>You leave with</b>A paper plan your team helped draw, before anything gets built.</p></div></article>
+    <article class="tpanel" id="tp4" role="tabpanel" aria-labelledby="tt4"><img src="images/mt-naomi-hike.webp" alt="" loading="lazy"><div><p class="n">Stop 4 of 5</p><h3>Field test.</h3><p>You try it in your real work and see what holds up.</p><p class="get"><b>You leave with</b>A working tool, tested by the people who will use it.</p></div></article>
+    <article class="tpanel" id="tp5" role="tabpanel" aria-labelledby="tt5"><img src="images/bears-ears-ridge.webp" alt="" loading="lazy"><div><p class="n">Stop 5 of 5</p><h3>Publish.</h3><p>We polish it, share it and empower others to use it and build their own.</p><p class="get"><b>You leave with</b>A finished tool, training, and the know-how to build the next one.</p></div></article>
+    <div class="trail-nav"><button class="btn line" type="button" data-step="-1">← Back</button><button class="btn line" type="button" data-step="1">Next stop →</button></div>
+    <div class="jlinks"><p>No tech background needed.</p><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></div>
   </div>
 </section>
+
 
 <section class="sec band" id="what">
   <div class="wrap">
@@ -644,40 +522,6 @@ video.hero-bg{animation:none;object-position:74% 50%}
   </div>
 </section>
 
-<section class="walk" id="journey">
-  <div class="walk-photos grain" aria-hidden="true"><img data-s="0" class="on" src="images/san-juan-canyon.webp" alt="" loading="eager"><img data-s="1" class="" src="images/mountain-lake-sunset.webp" alt="" loading="lazy"><img data-s="2" class="" src="images/trail-walk-journal.webp" alt="" loading="lazy"><img data-s="3" class="" src="images/mt-naomi-hike.webp" alt="" loading="lazy"><img data-s="4" class="" src="images/bears-ears-ridge.webp" alt="" loading="lazy"></div>
-  <div class="walk-steps">
-    <div class="sec-head">
-      <p class="eyebrow">How it works</p>
-      <h2>A nature walk <em>for your work.</em></h2>
-      <p class="lead">We build it with your people, so the skill stays when I go.</p>
-    </div>
-      <article class="wstep" id="stop-1" data-s="0">
-        <img class="wstep-img" src="images/san-juan-canyon.webp" alt="The San Juan River winding through a sandstone canyon" loading="lazy">
-        <p class="n">01</p><h3>Notice.</h3><p>We start with a Time Audit to see where your time actually goes.</p><p class="cap">Stop 1 of 5</p>
-      </article>
-      <article class="wstep" id="stop-2" data-s="1">
-        <img class="wstep-img" src="images/mountain-lake-sunset.webp" alt="A still mountain lake at dusk" loading="lazy">
-        <p class="n">02</p><h3>Wonder.</h3><p>We ask what would change if that work took half the time.</p><p class="cap">Stop 2 of 5</p>
-      </article>
-      <article class="wstep" id="stop-3" data-s="2">
-        <img class="wstep-img" src="images/trail-walk-journal.webp" alt="A nature-journal sketch of a juniper and a desert flower" loading="lazy">
-        <p class="n">03</p><h3>Sketch.</h3><p>We design a tool or workflow together on paper first.</p><p class="cap">Stop 3 of 5</p>
-      </article>
-      <article class="wstep" id="stop-4" data-s="3">
-        <img class="wstep-img" src="images/mt-naomi-hike.webp" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy">
-        <p class="n">04</p><h3>Field test.</h3><p>You try it in your real work and see what holds up.</p><p class="cap">Stop 4 of 5</p>
-      </article>
-      <article class="wstep" id="stop-5" data-s="4">
-        <img class="wstep-img" src="images/bears-ears-ridge.webp" alt="A red-rock ridge above a green river valley near Bears Ears" loading="lazy">
-        <p class="n">05</p><h3>Publish.</h3><p>We polish it, share it and empower others to use it and build their own.</p><p class="cap">Stop 5 of 5</p>
-      </article>
-    <div class="jlinks">
-      <p>No tech background needed.</p>
-      <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
-    </div>
-  </div>
-</section>
 
 
 <section class="proof-wrap">
@@ -916,11 +760,16 @@ const mock=document.getElementById("mock");
 if("IntersectionObserver" in window){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){mock.classList.add("on");o.disconnect()}})},{threshold:.4}).observe(mock)}else mock.classList.add("on");
 
 
-const W=[...document.querySelectorAll(".wstep")],WP=[...document.querySelectorAll(".walk-photos img")];
-if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.s;W.forEach(w=>w.classList.toggle("on",w===e.target));WP.forEach(p=>p.classList.toggle("on",p.dataset.s===k))}})},{rootMargin:"-45% 0px -45% 0px"});W.forEach(w=>io.observe(w))}else W.forEach(w=>w.classList.add("on"));
 const band=document.querySelector(".photo-band img");
 if(band&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)band.style.transform=`translateY(${(r.top-innerHeight/2)*-.08}px) scale(1.12)`;tk=false})},{passive:true})}
 }
+{const M=document.querySelector(".trail-map");if(M){document.documentElement.classList.add("js");
+ const B=[...M.querySelectorAll("[role=tab]")],P=[...document.querySelectorAll(".tpanel")],H=M.querySelector(".hiker"),N=[...document.querySelectorAll("[data-step]")];let k=0;
+ const go=i=>{k=Math.max(0,Math.min(B.length-1,i));B.forEach((b,j)=>{b.setAttribute("aria-selected",j===k);b.tabIndex=j===k?0:-1;b.classList.toggle("done",j<k)});
+  P.forEach((p,j)=>p.hidden=j!==k);H.style.left=(B[k].offsetLeft+B[k].offsetWidth/2)+"px";N[0].disabled=k===0;N[1].disabled=k===B.length-1};
+ B.forEach((b,j)=>b.onclick=()=>go(j));N.forEach(n=>n.onclick=()=>go(k+ +n.dataset.step));
+ M.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(k+d);B[k].focus()}};
+ addEventListener("resize",()=>go(k));go(0)}}
 /* breathe */
 {
 const P=[{"id": "dirgha", "k": "Dirgha pranayama", "mood": "calm", "name": "Three-part breath", "desc": "Fill the belly, the chest, then the collarbones. Empty from the top down.", "ben": "Relaxes the body, calms the mind and fills the lungs all the way.", "phases": [["Belly", 3, 0.74, "in", "Breathe in slowly and let your belly fill."], ["Chest", 2, 0.88, "in", "Keep breathing in, into your chest and ribs."], ["Collarbones", 2.5, 1, "in", "Sip in a little more, up to your collarbones."], ["Collarbones", 2, 0.86, "out", "Breathe out from the top. Let the collarbones settle."], ["Chest", 2, 0.7, "out", "Let your chest soften."], ["Belly", 2.5, 0.55, "out", "Gently empty the belly."]]}, {"id": "46", "k": "Long out-breath", "mood": "calm", "name": "4-6 breathing", "desc": "In for four, filling the front of the body. Out for six, down the back of the body.", "ben": "A longer out-breath slows the heart and tells your body it's safe to rest.", "phases": [["Breathe in", 4, 1, "in", "Fill up the front of your body."], ["Breathe out", 6, 0.55, "out", "Breathe down the back of your body. Let your shoulders drop."]]}, {"id": "nadi", "k": "Nadi shodhana pranayama", "mood": "calm", "name": "Alternate nostril breath", "desc": "Use your right thumb and ring finger to close one nostril at a time, switching sides as you go.", "ben": "Connects mind and body. Calms and energizes at the same time.", "phases": [["In · left", 4, 1, "in", "Close the right nostril with your thumb. Breathe in through the left."], ["Out · right", 5, 0.55, "out", "Close the left with your ring finger. Breathe out through the right."], ["In · right", 4, 1, "in", "Breathe in through the right."], ["Out · left", 5, 0.55, "out", "Close the right. Breathe out through the left."]]}, {"id": "bhramari", "k": "Bhramari pranayama", "mood": "calm", "name": "Bee breath", "desc": "Breathe in through the nose, then breathe out with a low hum, like a buzzing bee. You can gently cover your ears.", "ben": "Soothes the nervous system, quiets the mind and helps you find your voice.", "phases": [["Breathe in", 4, 1, "in", "A full breath in through your nose."], ["Hum", 7, 0.55, "out", "Breathe out with a low, steady hum."]]}, {"id": "joy", "k": "Breath of Joy", "mood": "go", "name": "Breath of Joy", "desc": "Stand tall. Sip the breath in three times as your arms rise higher, then breathe out as you fold and swing your arms back.", "ben": "Wakes up the body, sharpens your focus and brings some play into the moment.", "rounds": 5, "phases": [["Reach up", 1.4, 0.72, "in", "Sip in and lift your arms toward the sky."], ["Higher", 1.2, 0.86, "in", "Sip in a little more. Reach higher."], ["Highest", 1.2, 1, "in", "One last sip. Reach as high as you can."], ["Fold and swing", 2.6, 0.5, "out", "Breathe all the way out. Fold forward and swing your arms down behind your legs."]], "end": ["Notice", 10, 0.62, "out", "Stand up slowly. One hand on your heart, one on your belly. Notice how your energy has shifted."]}, {"id": "kapal", "k": "Kapalabhati pranayama", "mood": "go", "name": "Skull shining breath", "desc": "Breathe halfway in, then quick, strong pushes out through the nose. The in-breath takes care of itself.", "ben": "Clears your head, energizes the body and strengthens the diaphragm.", "rounds": 3, "note": "Stop if you feel lightheaded.", "phases": [["Breathe in", 3, 1, "in", "Breathe about halfway in."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Notice the buzz", 15, 0.65, "out", "Breathe normally. Feel the tingle and the energy before the next round."]]}, {"id": "lion", "k": "Simhasana pranayama", "mood": "go", "name": "Lion's breath", "desc": "Breathe in deep, then open your mouth wide, stick out your tongue and let out a big \"Haaah!\"", "ben": "Releases stress and tension and brings lightness and laughter.", "rounds": 5, "phases": [["Breathe in", 4, 1, "in", "A deep breath in through your nose."], ["Haaah!", 3, 0.55, "out", "Mouth wide, tongue out. Let it all out."]]}];
@@ -978,6 +827,5 @@ var lb=document.getElementById('leafBtn'),f=document.querySelector('#contact for
 document.querySelectorAll('video.loopvid').forEach(function(v){if(reduce||slow){v.removeAttribute('autoplay');v.pause();v.preload='none';return}
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.15}).observe(v)}else v.play()})})();
 </script>
-<script src="/js/walk.js" defer></script>
 </body>
 </html>
