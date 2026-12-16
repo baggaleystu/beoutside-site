@@ -5,6 +5,8 @@ The website for Be Outside LLC. Netlify publishes the `main` branch to beoutside
 ## Public pages
 
 - `index.html`: the homepage (text, styles and a little script). Shared styles are in `css/site.css`.
+- `meet/`: Before we meet, the short form clients fill in before the first session (needs assessment and their week). It sends to the Sheet and emails Stu a link that opens the session with their answers.
+- `js/send.js`: the Sheet address used by the Mini Time Audit, Before we meet and the session.
 - `pricing.js`: every price, used by the homepage Pricing section and the client session. Edit prices and the founding client offer here. Update `founding.spotsLeft` by hand as founding clients sign.
 - `404.html`: the page shown for a broken link.
 - `images/`: photos. Pages use the `.webp` copies. The `.jpg` copies are kept for share previews (`og:image`).

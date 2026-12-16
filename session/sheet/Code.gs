@@ -25,6 +25,11 @@
  * public code), and never more than MAX_EMAILS_PER_DAY times a day.
  * Run setupEmail() once to create the key and allow sending.
  *
+ * Before we meet: clients fill in /meet/ before the first session. Their
+ * answers land in Participants with source "before we meet", and Stu gets a
+ * short email with a session_link that opens the session with their answers
+ * already filled in (counts toward the same daily email limit).
+ *
  * Sketches: workflow sketches drawn in the session are saved as images in
  * a Drive folder called "Be Outside sketches", linked from the Designs tab,
  * and embedded in the client email.
@@ -45,6 +50,9 @@ var PEOPLE_COLS = [
   "three_hours_back", "who_uses_next", "build_next_alone",
   // added Dec 16 2026: setting-specific questions and share permission
   "tech_reviewer", "data_settings_checked", "reviewer_before_send", "ok_to_share",
+  // added Dec 16 2026: the needs assessment, Before we meet, and the recommended next step
+  "working_well", "three_months", "ai_feelings", "stays_human", "who_says_yes",
+  "next_path", "recommended_next", "session_link",
 ];
 var TASK_COLS = [
   "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
@@ -62,7 +70,7 @@ var DESIGN_COLS = [
   // added Dec 16 2026: the Wonder prompts
   "wonder_notice", "wonder_strategies", "told_about_ai",
 ];
-var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500, new_workflow: 3000 };
+var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500, new_workflow: 3000, session_link: 12000 };
 var MAX_DESIGNS = 12;
 var NUMBER_COLS = {
   tasks: 1, tests_done: 1, hours_per_week: 1, hours_won_back_per_week: 1, hours_won_back_per_year: 1,
@@ -101,7 +109,7 @@ function doPost(e) {
       organization: p.organization,
       audience: p.audience,
       time_plan: p.time_plan,
-      source: p.source === "mini audit" ? "mini audit" : "time audit",
+      source: p.source === "mini audit" || p.source === "before we meet" ? p.source : "time audit",
     };
 
     locked = lock.tryLock(20000);
@@ -119,6 +127,7 @@ function doPost(e) {
       emailed = sentAt;
     }
     shared.emailed_at = emailed;
+    if (shared.source === "before we meet") notifyStu(p);
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var people = ensureSheet(ss, "Participants", PEOPLE_COLS);
@@ -320,6 +329,32 @@ function sendClientEmail(data, sketches) {
   props.setProperty("MAIL_DAY", today);
   props.setProperty("MAIL_COUNT", String(count + 1));
   return { ok: true };
+}
+
+// A short note to Stu when a client fills in Before we meet, with the link
+// that opens the session with their answers. Never blocks the save.
+function notifyStu(p) {
+  try {
+    var link = String(p.session_link || "");
+    if (!/^https:\/\/beoutside\.life\/session\/#prep=[A-Za-z0-9_-]+$/.test(link) || link.length > 12000) return;
+    var props = PropertiesService.getScriptProperties();
+    var today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd");
+    var count = props.getProperty("MAIL_DAY") === today ? Number(props.getProperty("MAIL_COUNT") || 0) : 0;
+    if (count >= MAX_EMAILS_PER_DAY) return;
+    var who = String(p.name_or_role || "A client").replace(/[\u0000-\u001f]+/g, " ").slice(0, 80);
+    var org = String(p.organization || "").replace(/[\u0000-\u001f]+/g, " ").slice(0, 80);
+    var me = Session.getEffectiveUser().getEmail();
+    MailApp.sendEmail({
+      to: me,
+      name: "Be Outside",
+      subject: "Before we meet: " + who + (org ? " · " + org : ""),
+      body: who + (org ? " (" + org + ")" : "") + " filled in Before we meet.\n\n" +
+        "Open the session with their answers ready (log in as usual):\n" + link + "\n\n" +
+        "Their answers are also in the Participants tab.",
+    });
+    props.setProperty("MAIL_DAY", today);
+    props.setProperty("MAIL_COUNT", String(count + 1));
+  } catch (err) {}
 }
 
 // Plain text → a simple, readable email: CAPS lines become headings,

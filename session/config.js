@@ -133,7 +133,7 @@ window.TIME_AUDIT_CONFIG = {
   // (see session/sheet/SETUP.md). Leave it empty and the Send
   // button stays hidden; participants can still export files.
   sendTo: {
-    url: "https://script.google.com/macros/s/AKfycbwjgUEv7mT_EcN8xutxUiqZhVwWloudoFkXQv8Ux4r-L1ZhUuRznVTDnGbuSl6icA/exec",
+    url: window.BO_SEND_URL || "",   // set in /js/send.js
     buttonLabel: "Send to Stu",
     who: "Stu at Be Outside",
     // Days until Stu's check-in, shown on the plan and in the Sheet.

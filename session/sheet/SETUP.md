@@ -113,3 +113,29 @@ To turn the new columns on:
 Until you do this, mini audits still arrive, but without the `source`
 column and the extra answers. You can spot them by their `audit_id`, which
 starts with `mini-`.
+
+## Update for Before we meet and the needs assessment (Dec 16, 2026)
+
+Clients can now fill in **https://beoutside.life/meet/** before the first session:
+a short needs assessment and the tasks that fill their week. Send them that link
+when you book. When they press **Send to Stu**:
+
+- their answers land in **Participants** with `source` set to **before we meet**;
+- you get an email with a **session link**. Log in to the session first, then open
+  the link, and the session starts with their answers filled in. Saving the session
+  later updates the same row instead of adding a new one.
+
+New columns at the end of **Participants**: `working_well`, `three_months`,
+`ai_feelings`, `stays_human`, `who_says_yes`, `next_path`, `recommended_next`,
+`session_link`.
+
+To turn it on, update the script once:
+
+1. Copy the updated `session/sheet/Code.gs` into Apps Script, replacing what's there, and save.
+2. Run **setup** once (your responses are kept).
+3. **Deploy → Manage deployments**, click the pencil, set **Version** to **New version**, and **Deploy**.
+
+The send address now lives in `/js/send.js` (public on purpose: it only lets
+people send answers in). The homepage Mini Time Audit, Before we meet and the
+session all use it. If you ever make a new deployment with a new address, change
+it there.

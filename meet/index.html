@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2C3A35">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before we meet | Be Outside</title>
+<meta name="description" content="Ten minutes before your first Be Outside session: what you need, and where your week goes, so our time together goes to building.">
+<meta property="og:title" content="Before we meet | Be Outside">
+<meta property="og:description" content="You know your work best. Let's start there.">
+<meta property="og:image" content="https://beoutside.life/images/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.mt-hero{position:relative;isolation:isolate;color:#fff;overflow:hidden;min-height:clamp(340px,48vh,520px);display:flex;align-items:flex-end}
+.mt-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.mt-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,24,19,.72),rgba(16,24,19,.38) 55%,rgba(16,24,19,.08)),linear-gradient(transparent 50%,rgba(16,24,19,.6))}
+.mt-hero .wrap{padding:clamp(56px,8vw,110px) 0 clamp(28px,4vw,48px)}
+.mt-hero .kicker{font:600 13px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sand);margin-bottom:14px}
+.mt-hero h1{color:#fff;font-size:clamp(40px,5.4vw,76px);max-width:15ch;margin-bottom:16px}
+.mt-hero h1 em{color:#F2DDB4}
+.mt-hero p{color:#E7ECE6;max-width:58ch;font-size:clamp(17px,1.4vw,20px);margin:0}
+.mt{max-width:900px;margin:0 auto;padding:clamp(36px,5vw,64px) 0 clamp(56px,7vw,96px)}
+.mt-steps{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0 0 26px;padding:0;font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.mt-steps b{color:var(--clay);margin-right:6px}
+.panel{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,36px);margin-bottom:22px}
+.panel h2{font-size:clamp(26px,2.4vw,32px);margin:0 0 6px}
+.panel .hint{color:var(--muted);margin:0 0 6px;font-size:16px}
+.q{display:block;font-weight:600;font-size:16px;color:var(--forest);margin:22px 0 8px}
+.q small{font-weight:400;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2 .q{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.chips .choice{min-height:44px;padding:9px 15px;font-size:15px}
+.chips .choice:disabled{opacity:.4;cursor:default}
+.tasks{display:grid;gap:10px;margin-top:14px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:center}
+.task .field{padding:12px 14px;font-size:16px}
+.task button{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;color:var(--muted);font-size:22px}
+.task button:hover{color:var(--clay)}
+.task button:focus-visible{outline:3px solid var(--clay)}
+.addtask{all:unset;cursor:pointer;margin-top:12px;padding:10px 16px;border:1px dashed var(--line);font-size:15px}
+.addtask:focus-visible{outline:3px solid var(--clay)}
+.tally{margin-top:12px;color:var(--muted);font-size:15px}
+.mt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:10px}
+.mt-foot .note{color:var(--muted);font-size:14.5px;margin:0;max-width:52ch}
+.err{color:#A2412B;font-weight:600;margin:10px 0 0}
+.sch{display:none}body[data-aud=school] .sch{display:block}
+.done{text-align:left}
+.done h2{font-size:clamp(32px,3.4vw,46px)}
+.done ol{list-style:none;margin:22px 0;padding:0;display:grid;gap:14px}
+.done li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.done li b{font:400 30px/1 var(--serif);color:var(--clay)}
+.done li span strong{display:block;font:400 22px/1.25 var(--serif);color:var(--forest)}
+.done .bring{border-left:3px solid var(--sand);padding:12px 16px;background:var(--paper)}
+@media (max-width:640px){.row2{grid-template-columns:1fr}.task{grid-template-columns:minmax(0,1fr) 84px 40px}}
+@media (prefers-color-scheme:dark){html:not(.light-only) .done .bring{background:#1A1A1A}html:not(.light-only) .err{color:#F0A08A}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>AI takes the busywork. You take the walk.</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#journey">How it works</a>
+      <a href="/#what">What I do</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#about">Why me</a>
+      <a class="btn" href="/#contact">Book a free call <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="mt-hero">
+  <img src="/images/alpine-lake-blue.webp" alt="" fetchpriority="high">
+  <div class="wrap">
+    <p class="kicker">Before we meet</p>
+    <h1>You know your work best. <em>Let's start there.</em></h1>
+    <p>Ten minutes now means our session goes to building, not paperwork. Nothing here is a test, and there are no wrong answers. Skip anything you'd rather talk through.</p>
+  </div>
+</section>
+
+<div class="wrap">
+ <div class="mt">
+  <form id="meet" novalidate>
+   <ol class="mt-steps" aria-label="Three short parts"><li><b>1</b>About you</li><li><b>2</b>What you need</li><li><b>3</b>Where your week goes</li></ol>
+
+   <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">About you</h2>
+    <div class="row2">
+     <div><label class="q" for="who">Your name</label><input class="field" id="who" autocomplete="name" required></div>
+     <div><label class="q" for="email">Email</label><input class="field" id="email" type="email" autocomplete="email" required></div>
+    </div>
+    <label class="q" for="org">School, district or business</label><input class="field" id="org" autocomplete="organization">
+    <label class="q">This is for</label>
+    <div class="chips" id="aud" role="group" aria-label="This is for"></div>
+    <label class="q" id="sizeQ">How many people?</label>
+    <div class="chips" id="size" role="group" aria-labelledby="sizeQ"></div>
+   </section>
+
+   <section class="panel" aria-labelledby="p2">
+    <h2 id="p2">What you need</h2>
+    <p class="hint">Your answers shape everything we build together.</p>
+    <label class="q" for="working">What's working well that we should protect?</label>
+    <input class="field" id="working" data-n="working" placeholder="Our morning meeting · the way we greet families · our quoting template">
+    <label class="q" for="threeMonths">If our work together goes well, what's different three months from now?</label>
+    <input class="field" id="threeMonths" data-n="threeMonths" placeholder="Feedback goes back in two days, not two weeks · I leave by 4">
+    <label class="q" for="handOff">What one task would you hand off tomorrow if you could?</label>
+    <input class="field" id="handOff" data-n="handOff">
+    <label class="q">How does your team feel about AI right now? <small>Pick any</small></label>
+    <div class="chips" id="feel"></div>
+    <label class="q" for="human">What should always stay human in your work?</label>
+    <input class="field" id="human" data-n="human" placeholder="Grades and feedback conversations · pricing · anything sent to a family">
+    <label class="q">What do you already use and have approved? <small>Pick any</small></label>
+    <div class="chips" id="uses"></div>
+    <input class="field" id="usesOther" data-n="usesOther" placeholder="Which AI tool, or anything else" aria-label="Which AI tool, or anything else">
+    <label class="q" for="software">Do you pay for software that doesn't quite fit, or that people barely use? Which?</label>
+    <input class="field" id="software" data-n="software" placeholder="Yes: the reading app we renew every year · not sure · no">
+    <label class="q" for="whoYes">Who else needs to say yes before something new is used?</label>
+    <input class="field" id="whoYes" data-n="whoYes" placeholder="The principal and IT · the owner · no one">
+    <div class="sch"><label class="q" for="techReviewer">Who on your tech or data privacy team should see our plan?</label>
+    <input class="field" id="techReviewer" data-n="techReviewer" placeholder="Name, role, email"></div>
+   </section>
+
+   <section class="panel" aria-labelledby="p3">
+    <h2 id="p3">Where your week goes</h2>
+    <p class="hint">The recurring tasks that take the most time or energy, and about how many hours a week each one takes. Tap an example or add your own. We'll look at them together.</p>
+    <div class="chips" id="starters"></div>
+    <div class="tasks" id="tasks"></div>
+    <button class="addtask" type="button" id="addTask">+ Add a task</button>
+    <p class="tally" id="tally" aria-live="polite"></p>
+   </section>
+
+   <div class="mt-foot">
+    <button class="btn" type="submit" id="sendBtn">Send to Stu <span class="arr">→</span></button>
+    <p class="note">Your answers go to Stu at Be Outside and nowhere else. Please don't include student names or other private details.</p>
+   </div>
+   <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section class="panel done" id="done" hidden tabindex="-1" aria-labelledby="doneH">
+   <p class="eyebrow">Sent to Stu</p>
+   <h2 id="doneH">You're ready. <em>See you soon.</em></h2>
+   <p>Your answers will be waiting when we meet, so we can start where it matters. Here's how our 90 minutes go:</p>
+   <ol>
+    <li><b>1</b><span><strong>We look at your week together</strong>Where the time goes, and what's worth solving first. You choose.</span></li>
+    <li><b>2</b><span><strong>You build your first tool</strong>We sketch it on paper, then build it in the tools you already use, with me beside you.</span></li>
+    <li><b>3</b><span><strong>You try it for real</strong>We test it together, decide where the time goes, and you leave with a plan in your own words.</span></li>
+   </ol>
+   <p class="bring"><b>Bring one real example</b> of the task you'd hand off, with any names changed. That's what we'll build around.</p>
+   <p id="doneNote" class="hint"></p>
+  </section>
+ </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="fb">Be Outside</span>
+    <div class="mid">Learning design · Technology · AI consulting
+      <nav aria-label="Footer"><a href="/">Home</a><a href="/#contact">Contact</a></nav>
+    </div>
+    <span class="loc">Smithfield, Utah</span>
+    <p class="legal">© 2026 Be Outside LLC · Estimates, not promises: time saved is measured, never guaranteed.</p>
+  </div>
+</footer>
+
+<script src="/js/send.js"></script>
+<script>
+/* Before we meet: the client's needs and week, sent to the Time Audit Sheet (source "before we meet").
+   Stu gets an email with a session link that opens /session/ with these answers filled in.
+   Answers are kept on this device until sent, so a half-finished form isn't lost. */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="bo-meet";
+const AUD=[["school","School or district"],["business","Business or team"],["homeschool","Homeschool or co-op"]];
+const SIZES=["Just me","2–10","11–50","51–250","250+"];
+const FEEL=["Excited","Curious","Cautious","Worried","Mixed"],USES=["Google","Microsoft","Canvas","An AI tool","Other"];
+const EX={school:["Grading writing","Parent emails and newsletters","Lesson planning","Data reports","Making materials","IEP/504 paperwork"],
+ business:["Client follow-ups","Quotes and proposals","Weekly reports","Scheduling","Onboarding new staff","Social posts"],
+ homeschool:["Planning the week's lessons","Making reading practice","Portfolios and progress notes","Co-op schedules and sign-ups","Co-op family emails"]};
+const id=()=>"meet-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const blank=()=>({id:id(),who:"",email:"",org:"",audience:"",size:"",needs:{working:"",threeMonths:"",handOff:"",feel:[],human:"",uses:[],usesOther:"",software:"",whoYes:"",techReviewer:""},tasks:[]});
+let M;try{M=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){M=blank()}
+M.needs=Object.assign(blank().needs,M.needs||{});if(!Array.isArray(M.tasks))M.tasks=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+
+["who","email","org"].forEach(k=>{const el=$("#"+k);el.value=M[k]||"";el.addEventListener("input",()=>{M[k]=el.value;save();$("#err").textContent=""})});
+$$("[data-n]").forEach(el=>{el.value=M.needs[el.dataset.n]||"";el.addEventListener("input",()=>{M.needs[el.dataset.n]=el.value;save()})});
+
+function one(box,opts,get,set){$(box).innerHTML=opts.map(([v,l])=>`<button class="choice" type="button" data-v="${esc(v)}" aria-pressed="${get()===v}">${esc(l)}</button>`).join("");
+ $$(box+" .choice").forEach(b=>b.addEventListener("click",()=>{set(get()===b.dataset.v?"":b.dataset.v);save();render()}))}
+function many(box,opts,key){$(box).innerHTML=opts.map(v=>`<button class="choice" type="button" aria-pressed="${M.needs[key].includes(v)}">${esc(v)}</button>`).join("");
+ $$(box+" .choice").forEach(b=>b.addEventListener("click",()=>{const v=b.textContent,l=M.needs[key];M.needs[key]=l.includes(v)?l.filter(x=>x!==v):[...l,v];b.setAttribute("aria-pressed",M.needs[key].includes(v));save()}))}
+function render(){document.body.dataset.aud=M.audience;
+ one("#aud",AUD,()=>M.audience,v=>M.audience=v);
+ $("#sizeQ").textContent=M.audience==="homeschool"?"How many families?":M.audience==="school"?"How many staff?":"How many people?";
+ one("#size",SIZES.map(z=>[z,z]),()=>M.size,v=>M.size=v);
+ many("#feel",FEEL,"feel");many("#uses",USES,"uses");
+ renderStarters();renderTasks()}
+function renderStarters(){const have=new Set(M.tasks.map(t=>t.name.trim().toLowerCase()));
+ $("#starters").innerHTML=(EX[M.audience]||EX.school.slice(0,3).concat(EX.business.slice(0,3))).map(t=>`<button class="choice" type="button"${have.has(t.toLowerCase())?" disabled":""}>+ ${esc(t)}</button>`).join("");
+ $$("#starters .choice").forEach(b=>b.addEventListener("click",()=>{M.tasks.push({name:b.textContent.replace(/^\+ /,""),hours:""});save();renderStarters();renderTasks(true)}))}
+function renderTasks(focusLast){
+ $("#tasks").innerHTML=M.tasks.map((t,k)=>`<div class="task"><input class="field" data-k="${k}" data-f="name" value="${esc(t.name)}" aria-label="Task ${k+1}" placeholder="A task that repeats"><input class="field" data-k="${k}" data-f="hours" value="${esc(t.hours)}" inputmode="decimal" aria-label="Hours a week for task ${k+1}" placeholder="hrs/wk"><button type="button" data-del="${k}" aria-label="Remove task ${k+1}">×</button></div>`).join("");
+ $$("#tasks .field").forEach(el=>el.addEventListener("input",()=>{M.tasks[+el.dataset.k][el.dataset.f]=el.value;save();tally();if(el.dataset.f==="name")renderStarters()}));
+ $$("#tasks [data-del]").forEach(b=>b.addEventListener("click",()=>{M.tasks.splice(+b.dataset.del,1);save();renderStarters();renderTasks()}));
+ tally();
+ if(focusLast){const l=$$('#tasks [data-f="hours"]').pop();if(l)l.focus()}}
+function tally(){const n=M.tasks.filter(t=>t.name.trim()),h=n.reduce((a,t)=>a+num(t.hours),0);
+ $("#tally").textContent=n.length?`${n.length} task${n.length>1?"s":""}${h?` · about ${Math.round(h*10)/10} hours a week`:""}`:""}
+$("#addTask").addEventListener("click",()=>{M.tasks.push({name:"",hours:""});save();renderTasks();const l=$$('#tasks [data-f="name"]').pop();if(l)l.focus()});
+
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function link(){const tasks=M.tasks.filter(t=>t.name.trim()).slice(0,20).map(t=>({name:t.name.trim().slice(0,120),hours:num(t.hours)||""}));
+ return "https://beoutside.life/session/#prep="+b64(JSON.stringify({v:1,id:M.id,audience:M.audience||"business",who:M.who.trim(),org:M.org.trim(),email:M.email.trim(),size:M.size,needs:M.needs,tasks}))}
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+let sending=false;
+$("#meet").addEventListener("submit",e=>{e.preventDefault();if(sending)return;
+ const err=$("#err");err.textContent=!M.who.trim()?"Add your name at the top.":!okEmail(M.email)?"Add your email at the top, so Stu can reach you.":"";
+ if(err.textContent){(!M.who.trim()?$("#who"):$("#email")).focus();return}
+ const tasks=M.tasks.filter(t=>t.name.trim()),hours=tasks.reduce((a,t)=>a+num(t.hours),0),N=M.needs,sl=link();
+ const base={audit_id:M.id,name_or_role:M.who.trim(),organization:M.org.trim(),audience:M.audience};
+ const body={kind:"be-outside-time-audit-send",version:3,audit_id:M.id,
+  participant:Object.assign({},base,{source:"before we meet",email:M.email.trim(),tasks:tasks.length,hours_per_week:Math.round(hours*100)/100,team_size:M.size,
+   hand_off:N.handOff.trim(),unused_software:N.software.trim(),already_uses:[...N.uses,...(N.usesOther.trim()?[N.usesOther.trim()]:[])].join(", "),
+   working_well:N.working.trim(),three_months:N.threeMonths.trim(),ai_feelings:N.feel.join(", "),stays_human:N.human.trim(),who_says_yes:N.whoYes.trim(),
+   tech_reviewer:M.audience==="school"?N.techReviewer.trim():"",session_link:sl}),
+  tasks:tasks.map(t=>Object.assign({},base,{task:t.name.trim(),hours_per_week:num(t.hours),team_size:M.size})),designs:[]};
+ const done=note=>{$("#meet").hidden=true;$("#doneNote").innerHTML=note;$("#done").hidden=false;$("#done").focus();scrollTo({top:$(".mt").offsetTop-20,behavior:"smooth"})};
+ if(window.BO_PREVIEW){done("");return}
+ sending=true;$("#sendBtn").disabled=true;err.textContent="";
+ const ctrl=window.AbortController?new AbortController():null,timer=setTimeout(()=>ctrl&&ctrl.abort(),30000);
+ (window.BO_SEND_URL?fetch(window.BO_SEND_URL,{method:"POST",body:JSON.stringify(body),redirect:"follow",signal:ctrl?ctrl.signal:undefined}):Promise.reject(0))
+  .then(r=>r.json()).then(r=>{if(!r||!r.ok)throw 0;try{localStorage.removeItem(KEY)}catch(x){}done("")})
+  .catch(()=>{const mail="mailto:stu@beoutside.life?subject="+encodeURIComponent("Before we meet: "+M.who.trim())+"&body="+encodeURIComponent("Here are my answers for our session:\n"+sl);
+   err.innerHTML=`That didn't go through. Your answers are still saved here. Try again, or <a href="${esc(mail)}">email them to Stu</a> instead.`})
+  .finally(()=>{clearTimeout(timer);sending=false;$("#sendBtn").disabled=false})});
+render();
+}
+</script>
+</body>
+</html>
