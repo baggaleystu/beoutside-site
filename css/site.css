@@ -145,7 +145,7 @@ figure.grain>.photo,figure.arch>.photo{position:absolute;inset:0}
 .ti-pane[hidden]{display:none}
 .ti-pane h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);margin:4px 0 10px}
 .ti-pane .k{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin:0}
-.ti-pane p{color:var(--muted);max-width:52ch}
+.ti-pane p:not(.fg-demo p){color:var(--muted);max-width:52ch}
 .ti-shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .ti-shot img{display:block;width:100%;height:auto}
 .ti-write{display:grid;gap:10px}

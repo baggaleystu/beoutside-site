@@ -75,22 +75,6 @@
 .jlinks p{color:var(--muted);margin-right:auto}
 
 /* proof */
-.shot{position:relative;padding-left:clamp(0px,5vw,70px)}
-.shot-img{width:100%;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);opacity:.92}
-.shot .mock{position:relative;margin:-80px 0 0 calc(-1 * clamp(0px,5vw,70px));width:min(80%,520px)}
-.mock{background:var(--card);color:var(--ink);padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.mock .dots{display:flex;gap:9px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.mock .dots i{width:11px;height:11px;border-radius:50%;background:#CFCFC8}
-.mock .eyebrow{color:#6E776F;font-size:12px;margin-bottom:14px}
-.mock .serif{font-size:clamp(24px,2.4vw,34px);color:var(--forest);margin-bottom:22px;line-height:1.15}
-.mock .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mock .two div{background:var(--sagelt);padding:18px 20px;font-size:15px;color:var(--muted);line-height:1.6}
-.mock .two b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:6px}
-.mock .meter{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
-.mock .meter span{flex:1;height:6px;background:var(--sagelt);border-radius:3px;overflow:hidden}
-.mock .meter span i{display:block;height:100%;width:0;background:var(--sage);transition:width 1.6s ease}
-.mock.on .meter span i{width:72%}
-@media (max-width:560px){.shot{padding:0}.shot .mock{width:auto;margin:-40px 12px 0}.mock .two{grid-template-columns:1fr}}
 
 
 /* photo band */
@@ -303,9 +287,6 @@
   .hero-walk .btn{background:var(--sand);border-color:var(--sand);color:#141414}.hero-walk .btn:hover{background:#E8D4AE;border-color:#E8D4AE}
   .hero-walk .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
   .who article,.bfy-proof article{border-color:transparent}
-  .mock{background:#262626;border:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
-  .mock .serif,.who.two .who-line,.bfy-steps b,.svc-extra b,.creds b,.thanks{color:var(--head)}
-  .mock .eyebrow{color:var(--muted)}.mock .dots i{background:#444}
   .bfy-steps li{border-top-color:rgba(255,255,255,.22)}
   .leaf-btn{background:#272727;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 30px -12px rgba(0,0,0,.9)}
   .leaf-btn::after{background:#272727;color:var(--head);border-color:transparent}
@@ -342,14 +323,15 @@
 video.hero-bg{animation:none;object-position:74% 50%}
 /* Things I've built: proof card inside the writing tab */
 .ti-lead{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
-.ti-proof{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(18px,3vw,32px);padding:clamp(28px,4vw,56px);background:var(--deep);border-radius:14px}
-.ti-proof .k{color:var(--sand)}
+.ti-proof{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,48px);align-items:start;margin-top:clamp(18px,3vw,32px);padding:clamp(28px,4vw,56px);background:var(--deep);border-radius:14px}
+.ti-proof>div:first-child .k{color:var(--sand)}
 .ti-proof h3{color:#fff}
-.ti-proof p{font-size:17px;line-height:1.75;color:#D9E1DA}
-.ti-proof p+p{margin-top:12px}
-.ti-proof .shot .mock{width:min(88%,500px)}
-.ti-climb{grid-column:1/-1;margin-top:clamp(18px,3vw,32px);padding-top:clamp(18px,3vw,32px);border-top:1px solid var(--line)}
-.ti-climb .fg-demo{margin-top:22px}
+.ti-proof>div:first-child p{font-size:17px;line-height:1.75;color:#D9E1DA}
+.ti-proof>div:first-child p+p{margin-top:12px}
+.ti-real{margin:22px 0 0}
+.ti-real img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12);border-radius:4px}
+.ti-real figcaption{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#A9B8AC;margin-top:8px}
+.ti-proof .fg-demo{margin-top:14px}
 /* the live demo replaces the screenshot once it runs */
 .fg-demo:not([hidden])+.ti-shot{display:none}
 .built-more{margin-top:clamp(28px,4vw,48px)}
@@ -552,9 +534,9 @@ video.hero-bg{animation:none;object-position:74% 50%}
   <div class="ti-pane" data-pane="write" role="tabpanel" hidden>
     <div><p class="k">Tool · Classroom</p><h3>One clear next step</h3><p>Type a few sentences from a story. The tool names what's working and gives one thing to try in the next draft. This is a small demo of the full writing feedback tool.</p></div>
     <div class="ti-write"><label for="tiText">A few sentences</label><textarea id="tiText" rows="5">we walked down to the river. it was cold. we got in the raft and it was fun. then we saw a big bird.</textarea><button class="btn" id="tiGo" type="button">Get feedback <span class="arr">→</span></button><div class="ti-out" id="tiOut" aria-live="polite"></div></div>
-    <div class="ti-climb">
-      <p class="k">Tool · Classroom</p><h3>Watch a draft climb</h3>
-      <p>The full tool scores a draft out of 24 across six skills. Pick the best revision for each next step and watch the score go up.</p>
+    <div class="ti-proof">
+      <div><p class="k">Proof it works</p><h3>Built with the people who do the work.</h3><p>It started with my sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
+      <p>Same approach for your team. A person stays in charge of every decision.</p><figure class="ti-real"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy"><figcaption>The real tool</figcaption></figure></div>
       <div class="fg-demo" data-demo="write" hidden>
         <p class="fg-k">Grade 6 · Informational · Draft 1</p>
         <div class="fw-grid">
@@ -572,21 +554,6 @@ video.hero-bg{animation:none;object-position:74% 50%}
         </div>
         <p class="fg-note">A short demo with the tool's own sample paragraph. The scoring here is scripted; the real tool scores any draft.</p>
       </div>
-    </div>
-    <div class="ti-proof">
-      <div><p class="k">Proof it works</p><h3>Built with the people who do the work.</h3><p>It started with my sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
-      <p>Same approach for your team. A person stays in charge of every decision.</p></div>
-      <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
-    <div class="mock" id="mock" aria-hidden="true">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <p class="eyebrow">Student writing feedback · Revision guide</p>
-      <p class="serif">Your next draft can go further.</p>
-      <div class="two">
-        <div><b>What's working</b>Your opening gives the reader a clear place and moment.</div>
-        <div><b>Try this next</b>Add one detail that helps us picture the scene.</div>
-      </div>
-      <div class="meter">Draft 2<span><i></i></span>Draft 3</div>
-    </div></div>
     </div>
   </div>
 </div>
@@ -848,8 +815,6 @@ f.addEventListener("submit",async e=>{e.preventDefault();
   try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.style.display="none";document.getElementById("thanks").style.display="block"}
   catch(err){document.getElementById("thanks").textContent="That didn't send. Please email stu@beoutside.life.";document.getElementById("thanks").style.display="block"}});
 
-const mock=document.getElementById("mock");
-if("IntersectionObserver" in window){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){mock.classList.add("on");o.disconnect()}})},{threshold:.4}).observe(mock)}else mock.classList.add("on");
 
 
 }
