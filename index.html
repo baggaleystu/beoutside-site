@@ -172,7 +172,7 @@
 .price-notes{list-style:none;margin:22px 0 0;padding:0;color:var(--muted);font-size:15px}
 .price-notes li{margin:4px 0}
 .fstrip{margin:0 0 22px;padding:12px 16px;border-left:3px solid var(--clay);background:var(--card);font-size:15.5px;max-width:760px}
-.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .way{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
 .way .k{font:400 clamp(24px,2.2vw,30px)/1.1 var(--serif);color:var(--head,var(--forest));margin:0}
 .way .d{color:var(--muted);font-size:15.5px;margin:0;flex:1}
@@ -740,7 +740,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
   return '<div class="price-group"><h3>'+esc(g.label)+'</h3><div>'+its.map(function(it){var fd=open?P.priceText(it,true):null;
    return '<div class="price-row'+(fd?" has-f":"")+'"><div><h4>'+esc(it.name)+'</h4><p>'+esc(it.desc)+'</p></div><div class="amt"><span class="std">'+esc(P.priceText(it,false))+'</span>'+(fd?'<span class="fnd"><small>'+esc(f.label)+'</small>'+esc(fd)+'</span>':'')+'</div></div>'}).join("")+'</div></div>'}).join("");
  document.getElementById("priceNotes").innerHTML=P.notes.map(function(n){return "<li>"+esc(n)+"</li>"}).join("");
- var WAYS={start:["Start here","A 90-minute session: find the hours, build the first piece."],build:["Build","Workflows and custom tools, built and handed over."],train:["Train","Staff training, homeschool workshops and ready-to-use kits."],support:["Support","Office hours and updates as your tools grow."]};
+ var WAYS={start:["Start here","A 90-minute session: find the hours, build the first piece."],build:["Build","Workflows and custom tools, built and handed over."],train:["Train","Staff training, homeschool workshops and ready-to-use kits."],support:["Support","Office hours and updates as your tools grow."],district:["Districts","Pilot with one team, then scale the best tools. Built inside your district\u2019s systems."]};
  function low(its,fd){var best=null;its.forEach(function(it){if(it.unit==="hour"||it.unit==="family")return;var v=fd?(it.foundingRange?it.foundingRange[0]:it.foundingFrom!=null?it.foundingFrom:it.founding):(it.range?it.range[0]:it.from!=null?it.from:it.price);if(v==null)return;if(!best||v<best.v)best={v:v,it:it}});return best}
  document.getElementById("ways").innerHTML=P.groups.map(function(g){var its=P.items.filter(function(it){return it.group===g.key}),w=WAYS[g.key]||[g.label,""];
   var sd=low(its,false),fd=open?low(its,true):null,many=its.filter(function(it){return it.unit!=="hour"}).length>1,per=function(b){return b&&b.it.unit==="month"?"/mo":""};
