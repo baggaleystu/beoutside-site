@@ -178,7 +178,7 @@ Cut "I'm interested in…" to five options:
 - School or district
 - Business team
 - Build a tool for us
-- Retreat or keynote
+- Speaking or a conference session
 
 Keep the existing values that `session/` or the Sheet rely on where possible. If a removed option is referenced in code, map it to the closest new one.
 
@@ -218,3 +218,11 @@ Already applied in `index.html`; keep it if you touch this section.
 - Schools list: new first item, "Favorite teaching strategies turned into tools students actually use".
 - Businesses line: "Workflows built around how your team already works, so the busywork goes and the know-how stays."
 - Businesses note (matches the schools note): "Your team learns to build them inside the tools you already pay for, then builds the next one without me."
+
+
+## 12. Retreats removed; "Where you'll find me" (done in index.html, Dec 16)
+
+Already applied in `index.html`; keep it.
+- The "Also: retreats... keynote" line under the prices is replaced with: "Where you'll find me: the Utah Early Childhood Conference this spring, plus other Utah education and business events. Come say hi, or ask me to speak at yours." ("ask me to speak" links to #contact.)
+- Contact form option "Retreat or keynote" is now "Speaking or a conference session".
+- Don't mention retreats anywhere else on the site.
