@@ -75,7 +75,7 @@ Keep "Where should the time go?" and the next steps, prices and send screens. Ad
 
 Facilitator note: *The goal is that they can build the next one without me.*
 
-The prices list already reads from `pricing.js`, so the new **Pilots** group (District pilot and Business team pilot) should appear on its own. Just confirm it does.
+The prices list already reads from `pricing.js`, so the ladder in **PRICING-UPDATE.md** (Build Workshop, Build & Coach, Grow, Done for You) appears on its own. Just confirm it does.
 
 ---
 
@@ -102,8 +102,8 @@ The session already asks for a Setting (School / District, Business / Team, Home
 | 01 Notice | Time Audit and needs check | Time and cost audit, needs check |
 | 02 Wonder | Your expertise and your students | Your know-how and your customers |
 | 03 Sketch | Plan the tool together | Map the workflow |
-| 04 Field test | Try it in class, with support | Pilot it with the team, check accuracy |
-| 05 Publish | Share it; your district scales the best | Roll it out, document it, keep building |
+| 04 Field test | Try it in class, with support | Try it with the team, check accuracy |
+| 05 Publish | Share it; the best ones grow to the next school | Share it with the next team, document it, keep building |
 
 Homeschool / Co-op uses the School subtitles.
 
@@ -143,7 +143,7 @@ Save it to the Sheet so Stu knows which projects he can use as examples.
 - [ ] Needs check saves to the session file, the plan and the Sheet
 - [ ] Wonder prompts and Publish prompts show on the plan
 - [ ] Field test has a check-in date that shows in the plan and email
-- [ ] Pilots appear in next steps and prices
+- [ ] Build & Coach, Grow and Done for You appear in next steps and prices
 - [ ] Stop subtitles change with the Setting (school vs business)
 - [ ] Tech reviewer field (schools) and Plain answers card (business) save to the plan and Sheet
 - [ ] "OK to share without your name" checkbox saves to the Sheet

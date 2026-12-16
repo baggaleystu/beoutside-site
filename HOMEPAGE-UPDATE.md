@@ -150,7 +150,7 @@ Under "Who it's for → Businesses", replace the list with these (based on what 
 - Social media posts drafted from work you already do
 
 Under "Who it's for → Schools & districts", replace the USBE guidance line with:
-*Your teachers build the tools. Your district scales the best ones, all inside the systems you already approve.*
+*Your teachers build the tools. The best ones grow to the next school, all inside the systems you already approve.*
 
 ---
 
@@ -188,11 +188,7 @@ Keep the existing values that `session/` or the Sheet rely on where possible. If
 
 These are already committed on `homepage-trail`:
 
-- A new **Pilots** card on the prices row ("Start with one team, then grow. For school districts and business teams."). The row is now 5 cards (`.ways` grid set to 5 columns).
-- **District pilot:** $7,500, founding $5,250. A full-day Build workshop for a pilot team, six weeks of guided field-test coaching, and a showcase where the district picks the tools worth scaling. Built inside the district's approved systems; student data never leaves them.
-- **Business team pilot:** $2,750, founding $1,925. A Time Audit session, one workflow built for the team, and a half-day training.
-
-Just confirm both show correctly on the homepage and in `session/`.
+Prices and offer names now follow **PRICING-UPDATE.md** (Start here → Build Workshop → Build & Coach → Grow, plus Done for You; 20% founding). `pricing.js` is the only place prices live. The old Pilots group, District pilot and Business team pilot are retired.
 
 ---
 

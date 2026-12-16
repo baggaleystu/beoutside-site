@@ -707,7 +707,7 @@ function checkLeftover(){const box=$("#leftover");if(!box)return;const has=A.who
 /* ---------- 0 notice ---------- */
 function bindTop(){$$("[data-k]").forEach(el=>{el.value=A[el.dataset.k]||""})}
 $$("[data-k]").forEach(el=>el.addEventListener("input",()=>{A[el.dataset.k]=el.value;save();gate()}));
-const SUBS={school:["Time Audit and needs check","Your expertise and your students","Plan the tool together","Try it in class, with support","Share it; your district scales the best"],business:["Time and cost audit, needs check","Your know-how and your customers","Map the workflow","Pilot it with the team, check accuracy","Roll it out, document it, keep building"]};
+const SUBS={school:["Time Audit and needs check","Your expertise and your students","Plan the tool together","Try it in class, with support","Share it; the best ones grow to the next school"],business:["Time and cost audit, needs check","Your know-how and your customers","Map the workflow","Try it with the team, check accuracy","Share it with the next team, document it, keep building"]};
 function renderAudience(){document.body.dataset.aud=A.audience;$$(".stop .ss").forEach((e,k)=>e.textContent=SUBS[A.audience==="business"?"business":"school"][k]);$("#plainChecked").checked=!!A.plainChecked;$("#shareOk").checked=!!A.shareOk;$("#audience").innerHTML=AUD_ORDER.map(k=>`<button type="button" data-a="${k}" aria-pressed="${A.audience===k}">${esc(aud(k).label)}</button>`).join("");
  $$("#audience button").forEach(b=>b.addEventListener("click",()=>{A.audience=b.dataset.a;save();renderAudience();renderStarters()}));
  $("#sizeLabel").textContent=aud(A.audience).sizeLabel||"Team size";$("#who").placeholder=aud(A.audience).rolePlaceholder;$("#org").placeholder=aud(A.audience).orgPlaceholder}
