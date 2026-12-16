@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample team planner · Be Outside</title>
+<meta name="claude:search" content="A shared scope and sequence planner for a grade-level teaching team. Teachers tick off lessons as they teach them, and the standards on each lesson fill in automatically, so every unit shows what has been taught and what is left. Includes a river-style year progress map, a standards coverage grid, a team progress view and a printable lesson plan maker; calm river and canyon colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f3,#12191c);--card:light-dark(#ffffff,#1b2428);--ink:light-dark(#1f2d33,#e8eef0);--soft:light-dark(#5b6b72,#a9b8be);--line:light-dark(#dbe3e6,#2c3a40);--blue:light-dark(#2f4c88,#93acec);--river:light-dark(#4f7d86,#7fb4bc);--sage:light-dark(#6f8461,#a3b894);--raft:#d0613c;--pale:light-dark(#e3ebee,#243036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--raft);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:700}
+.btn.pri{background:var(--blue);color:light-dark(#fff,#12191c)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px;border-radius:9px}
+.note{font-size:14px;color:var(--soft)}
+input,select,textarea{font:16px Archivo,system-ui,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;color:#fff;background:#2c3e44 url(rafts.jpg) center 62%/cover}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,32,38,.25),rgba(18,32,38,.82))}
+.top .wrap{position:relative;padding-top:clamp(40px,7vw,88px);padding-bottom:18px}
+.top h1{font-size:clamp(30px,4.6vw,46px);font-weight:800}
+.top p{margin:6px 0 0;color:#dbe7ea;max-width:62ch}
+.who{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:#dbe7ea}
+.dot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:800;color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 14px;color:var(--soft);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--blue);border-color:var(--blue)}
+#status{padding:10px 0;font-size:14px;color:var(--soft)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1 id="teamName">Team planner</h1>
+  <p>One scope and sequence for the whole team. Tick a lesson when you teach it, and its standards fill in.</p>
+  <div class="who" id="who"></div>
+ </div>
+</header>
+<nav aria-label="Planner sections"><div class="wrap">
+ <a href="#map">Year map</a><a href="#standards">Standards</a><a href="#team">Team</a><a href="#plans">Lesson plans</a><a href="#data">Import and export</a>
+</div></nav>
+
+<style>
+main{padding:22px 0 60px}
+.river{background:var(--card);border-radius:18px;padding:18px 18px 8px;margin-bottom:18px}
+.river svg{display:block;width:100%;height:auto}
+.rhead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+.big{font-size:44px;font-weight:800;line-height:1}
+.kpis{display:flex;gap:24px;flex-wrap:wrap}
+.kpis b{display:block;font-size:24px;line-height:1.1}
+.kpis span{font-size:13px;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--pale);border-radius:14px;padding:12px 16px;margin:6px 0 10px}
+.next b{font-size:17px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.unit{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:70px}
+.uh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.uh h2{font-size:19px}
+.uh small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.pct{font-size:22px;font-weight:800;color:var(--river)}
+.bar{height:8px;border-radius:4px;background:var(--pale);overflow:hidden}.bar i{display:block;height:100%;background:var(--raft);transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;overflow:hidden;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;border:1.5px solid var(--line);color:var(--soft);background:var(--card)}
+.chip i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--river) 28%,transparent);transition:width .5s}
+.chip span{position:relative}
+.chip.full{background:var(--river);border-color:var(--river);color:#fff}.chip.full i{display:none}
+.chip.pulse{animation:pulse .9s ease-out}
+@keyframes pulse{0%{transform:scale(1)}30%{transform:scale(1.15);box-shadow:0 0 0 6px color-mix(in srgb,var(--raft) 35%,transparent)}100%{transform:scale(1)}}
+.left{font-size:14px;color:var(--soft)}.left b{color:var(--ink)}
+.mo{font-size:12.5px;font-weight:700;color:var(--sage);margin:6px 0 0}
+.ls{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.ls label{flex:1;display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;min-height:44px}
+.ls input{width:22px;height:22px;min-height:0;accent-color:var(--raft);flex:none;margin-top:2px;padding:0}
+.ls .t{font-weight:600}
+.ls input:checked+div .t{text-decoration:line-through;color:var(--soft)}
+.ls small{display:block;color:var(--soft);font-size:12.5px}
+.ls .tm{display:flex;gap:2px}
+.ls .tm .dot{width:20px;height:20px;font-size:10px}
+.ib{min-height:36px;padding:4px 10px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:var(--blue);font-size:13px;font-weight:600}
+details.mod{border-top:1px solid var(--line)}
+details.mod summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;cursor:pointer;padding:10px 0;min-height:44px;font-weight:700;color:var(--sage)}
+details.mod summary small{color:var(--soft);font-weight:600;font-size:13px;white-space:nowrap}
+.tyd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cv{background:var(--pale);border-radius:14px;padding:16px 18px;margin-top:14px;white-space:pre-wrap;font:14.5px/1.55 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}
+.empty{background:var(--card);border-radius:18px;padding:28px;text-align:center}
+</style>
+<main><div class="wrap">
+ <p id="status" role="status">Loading your team's plan…</p>
+ <div id="view"></div>
+</div></main>
+
+<style>
+.sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 40px rgba(0,0,0,.18);padding:18px max(4vw,16px) 22px;max-height:85vh;overflow:auto}
+.sheet[hidden]{display:none}
+.sheet .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;max-width:1240px;margin:0 auto}
+.sheet label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--soft)}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;grid-column:1/-1}
+</style>
+<div class="sheet" id="ed" hidden role="dialog" aria-label="Edit lesson">
+ <div class="grid">
+  <h2 id="edTitle" style="grid-column:1/-1;font-size:20px">Edit lesson</h2>
+  <label>Lesson<input id="eT"></label>
+  <label>Unit number<input id="eU" inputmode="numeric"></label>
+  <label>Month<input id="eM" placeholder="e.g. October"></label>
+  <label>SS standards<input id="eS" placeholder="SS.6.2.1, SS.6.2.2"></label>
+  <label>ELA standards<input id="eE" placeholder="RI.6.1, W.6.3"></label>
+  <div class="row"><button class="btn pri" id="eSave">Save</button><button class="btn" id="eCancel">Cancel</button><button class="btn" id="eDel" style="margin-left:auto;border-color:var(--raft);color:var(--raft)">Delete lesson</button></div>
+  <p class="note" id="eMsg" style="grid-column:1/-1"></p>
+ </div>
+</div>
+
+<style>
+.std table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+.std th,.std td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+.std th{font-size:12.5px;color:var(--soft);font-weight:600}
+.std td:first-child,.std th:first-child{text-align:left;white-space:nowrap}
+.std td.d{text-align:left;color:var(--soft);font-size:13px}
+.cell{display:inline-grid;place-items:center;min-width:30px;height:28px;padding:0 6px;border-radius:8px;font-weight:800;font-size:13px}
+.cell.p{border:1.5px dashed var(--river);color:var(--river)}
+.cell.h{background:color-mix(in srgb,var(--river) 35%,transparent);color:var(--ink)}
+.cell.y{background:var(--river);color:#fff}
+.box{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px}
+.scroll{overflow-x:auto}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin:8px 0 12px;align-items:center}
+.tm-row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.tm-row{grid-template-columns:minmax(0,1fr) auto}.tm-row .bar{grid-column:1/-1}}
+</style>
+
+<style>
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.ctl label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--soft)}
+.ctl .wide{grid-column:1/-1}
+.seg{display:flex;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#12191c)}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.paper{background:#fff;color:#22303a;max-width:840px;margin:8px auto 0;border-radius:6px;box-shadow:0 1px 2px rgba(20,40,50,.08),0 12px 40px rgba(20,40,50,.14);padding:clamp(22px,5vw,56px);font:15.5px/1.55 Archivo,system-ui,sans-serif}
+.paper [contenteditable]:focus{outline:2px dashed #9fb5c0;outline-offset:3px}
+.paper .kick{font-size:13px;font-weight:600;color:#6f8461}
+.paper h1{font-size:30px;margin:4px 0 14px;color:#22303a}
+.paper .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;font-size:14px;padding:12px 0;border-top:1px solid #dfe6e9;border-bottom:1px solid #dfe6e9}
+.paper .meta b{display:block;font-size:12.5px;color:#6b7b83;font-weight:600}
+.paper .ty{display:inline-flex;align-items:center;gap:6px}.paper .ty i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.paper h2{font-size:17px;margin:22px 0 6px;color:#2f4c88}
+.paper ul{margin:4px 0;padding-left:20px}.paper li{margin:3px 0}
+.paper .sd{font-size:14px;color:#46565f}
+.paper .wave{display:block;width:100%;height:18px;margin:18px 0 4px}
+.paper .step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid #e7ecee;break-inside:avoid}
+.paper .min{font-weight:800;color:#4f7d86}.paper .min small{display:block;font-weight:600;color:#8a9aa1;font-size:12px}
+.paper .step h3{font-size:15.5px;margin:0}.paper .step em{color:#6f8461;font-size:14px}
+.paper .bx{background:#eef3f4;border-radius:10px;padding:12px 16px;margin-top:14px;break-inside:avoid}
+.paper .blank{display:inline-block;min-width:200px;border-bottom:1px solid #9aaab1}
+.paper .foot{margin-top:22px;font-size:12.5px;color:#8a9aa1}
+@media print{body *{visibility:hidden}#sheetP,#sheetP *{visibility:visible}#sheetP{position:absolute;left:0;top:0;margin:0;box-shadow:none;max-width:none;width:100%}}
+</style>
+
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const $=id=>document.getElementById(id);
+const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+const SD={"SS.6.1.1":"Geographic tools & maps","SS.6.1.2":"Physical geography & settlement","SS.6.1.3":"Human-environment interaction","SS.6.1.4":"Cultural geography & change","SS.6.2.1":"Ancient civilizations","SS.6.2.2":"Spread of religious ideas","SS.6.2.3":"Medieval inventions & innovations","SS.6.2.4":"Geography & trade networks","SS.6.2.5":"Governance → self-rule","SS.6.2.6":"Cultural exchange (China/India/ME)","SS.6.3.1":"Exploration, colonization & imperialism","SS.6.3.2":"Lasting impacts of colonialism","SS.6.3.3":"Economic impacts of expansion & conflict","SS.6.3.4":"Revolutions (18th–20th c.)","SS.6.3.5":"WWI, Great Depression, WWII","SS.6.4.1":"Major 20th–21st century global events","SS.6.4.2":"Economic systems comparison","SS.6.4.3":"Human rights & civic engagement","RI.6.1":"Cite textual evidence","RI.6.2":"Central idea & summary","RI.6.3":"Connections between events/ideas","RI.6.4":"Word choice & connotation","RI.6.5":"Text structure & features","RI.6.6":"Author's purpose & perspective","RI.6.7":"Visual & map information","RI.6.8":"Evaluate arguments & evidence","RI.6.9":"Compare multiple sources","RL.6.3":"Character & plot","RL.6.4":"Figurative language","W.6.1":"Argument writing","W.6.2":"Explanatory writing","W.6.3":"Narrative writing","SL.6.1":"Discussion & collaboration","SL.6.4":"Presenting findings","L.6.2":"Conventions","L.6.4":"Vocabulary & context clues"};
+const MOM={};
+const PROJ={};
+const COL=["#2f4c88","#d0613c","#4f7d86","#6f8461","#8a5a9e","#b08a2e","#3a7f5c","#a04a6a"];
+const S={openMod:new Set(),units:[],lessons:[],prog:{},me:null,names:{},canWrite:true,canAdmin:false,live:false,loaded:{},view:"map",flash:new Set(),planId:null,mode:"teacher"};
+let db=null,user=null,sample=null,dl=null,plan=null;
+
+/* ---------- derived ---------- */
+const units=()=>{const m=new Map();S.units.forEach(u=>m.set(String(u.n),{...u,n:String(u.n)}));S.lessons.forEach(l=>{if(!m.has(String(l.u)))m.set(String(l.u),{n:String(l.u),name:""})});return [...m.values()].sort((a,b)=>(parseFloat(a.n)||99)-(parseFloat(b.n)||99)||a.n.localeCompare(b.n))};
+const uIdx=u=>{const us=units();return us.findIndex(x=>x.n===String(u))};
+const L=()=>[...S.lessons].sort((a,b)=>uIdx(a.u)-uIdx(b.u)||(a.order||0)-(b.order||0));
+const mine=()=>S.prog[S.me]?.done||{};
+const codes=l=>[...(l.ss||[]),...(l.ela||[])];
+const uname=u=>{const x=units().find(y=>y.n===String(u));return `Unit ${esc(u)}${x&&x.name?" · "+esc(x.name):""}`};
+const people=()=>{const ids=new Set(Object.keys(S.prog));if(S.me)ids.add(S.me);return [...ids].sort((a,b)=>a===S.me?-1:b===S.me?1:a.localeCompare(b))};
+const initials=id=>{const n=S.names[id]||"";return (n.split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2)||"·").toUpperCase()};
+const colorOf=id=>COL[Math.max(0,people().indexOf(id))%COL.length];
+const stdState=(ls,done)=>{const m=new Map();ls.forEach(l=>codes(l).forEach(c=>{const s=m.get(c)||{c,n:0,t:0};s.n++;if(done[l.id])s.t++;m.set(c,s)}));return [...m.values()].sort((a,b)=>sortCode(a.c,b.c))};
+const sortCode=(a,b)=>{const g=c=>c.startsWith("SS")?0:1;return g(a)-g(b)||a.localeCompare(b,undefined,{numeric:true})};
+
+/* ---------- render ---------- */
+const route=()=>{const h=(location.hash||"#map").slice(1);S.view=["map","standards","team","plans","data"].includes(h)?h:"map";document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+S.view?"page":"false"));render()};
+let pending=false;
+const render=()=>{const a=document.activeElement;if(a&&$("view").contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=="checkbox"){pending=true;return}pending=false;
+ ({map:vMap,standards:vStd,team:vTeam,plans:vPlans,data:vData})[S.view]();drawWho()};
+$("view").addEventListener("focusout",()=>setTimeout(()=>{if(pending)render()},0));
+const drawWho=()=>{const ps=people();$("who").innerHTML=ps.length?ps.map(id=>`<span class="dot" style="background:${colorOf(id)}" title="${esc(S.names[id]||"Teammate")}">${esc(initials(id))}</span>`).join("")+`<span>${ps.length} teacher${ps.length===1?"":"s"} on this plan</span>`:""};
+
+const riverSvg=(us,ls,done)=>{const W=1000,H=130,n=us.length||1,xs=us.map((_,i)=>60+i*(W-120)/Math.max(1,n-1));
+ const y=x=>64+Math.sin(x/95)*14;let d=`M20 ${y(20).toFixed(1)}`;for(let x=40;x<=W-20;x+=20)d+=` L${x} ${y(x).toFixed(1)}`;
+ const tot=ls.length,t=ls.filter(l=>done[l.id]).length,p=tot?t/tot:0;
+ const fr=us.map(u=>{const ul=ls.filter(l=>String(l.u)===u.n);return ul.length?ul.filter(l=>done[l.id]).length/ul.length:0});
+ let k=fr.findIndex(f=>f<1);if(k<0)k=n-1;const xEnd=t===0?20:k>=n-1||fr[k]===1?(fr.every(f=>f===1)?W-20:xs[k]):xs[k]+fr[k]*((xs[k+1]??xs[k])-xs[k]);const pl=Math.max(0,(xEnd-20)/(W-40));
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Year progress along the river: ${Math.round(p*100)} percent taught"><path id="rv0" d="${d}" fill="none" stroke="var(--pale)" stroke-width="16" stroke-linecap="round"/><path id="rv1" d="${d}" fill="none" stroke="var(--river)" stroke-width="16" stroke-linecap="round" pathLength="1000" stroke-dasharray="${(pl*1000).toFixed(0)} 1000"/>
+ ${us.map((u,i)=>{const ul=ls.filter(l=>String(l.u)===u.n),ut=ul.filter(l=>done[l.id]).length,f=ul.length?ut/ul.length:0,x=xs[i]??W/2,yy=y(x),r=17,C=2*Math.PI*r;
+  return `<a href="#u-${esc(u.n)}" data-jump="${esc(u.n)}"><circle cx="${x}" cy="${yy}" r="${r}" fill="${f===1?"var(--raft)":"var(--card)"}" stroke="var(--line)" stroke-width="3"/><circle cx="${x}" cy="${yy}" r="${r}" fill="none" stroke="var(--raft)" stroke-width="4" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${x} ${yy})"/><text x="${x}" y="${yy+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${f===1?"#fff":"var(--ink)"}">${esc(u.n)}</text><text x="${x}" y="${yy+40}" text-anchor="middle" font-size="13" fill="var(--soft)">${Math.round(f*100)}%</text></a>`}).join("")}</svg>`};
+
+const vMap=()=>{firstDone=false;const ls=L(),done=mine(),us=units();
+ if(!ls.length){$("view").innerHTML=`<div class="empty"><h2>No lessons yet</h2><p class="note">Add your scope and sequence from Google Sheets or Excel in Import and export, and it will appear here for your whole team.</p><a class="btn pri" href="#data" style="display:inline-grid;place-items:center;text-decoration:none">Import lessons</a></div>`;return}
+ const t=ls.filter(l=>done[l.id]).length,st=stdState(ls,done),sT=st.filter(s=>s.t>0).length,nx=ls.find(l=>!done[l.id]);
+ $("view").innerHTML=`<section class="river"><div class="rhead"><div><div class="big">${Math.round(t/ls.length*100)}%</div><span class="note">of the year taught${S.me?"":", in this browser"}</span></div>
+ <div class="kpis"><div><b>${t} / ${ls.length}</b><span>lessons taught</span></div><div><b>${sT} / ${st.length}</b><span>standards started</span></div><div><b>${st.filter(s=>s.t===s.n).length}</b><span>standards complete</span></div></div></div>
+ ${riverSvg(us,ls,done)}
+ ${nx?`<div class="next"><div><span class="note">Next up</span><br><b>${esc(nx.t)}</b> <span class="note">· ${uname(nx.u)} · ${esc(nx.m||"")}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" data-tick="${esc(nx.id)}">Mark taught</button><button class="btn sm" data-plan="${esc(nx.id)}">Make a plan</button></div></div>`:`<div class="next"><b>Every lesson is taught. What a year.</b></div>`}
+ </section><div class="units">${us.map(u=>unitCard(u,ls.filter(l=>String(l.u)===u.n),done)).join("")}</div>`;
+ S.flash.clear()};
+
+const TY={must:['Must do','#2f6fd6'],whole:['Whole class','#e0a800'],mastery:['Mastery check','#c9452e'],aspire:['Aspire to do','#7a4fc0'],should:['Should do','#2e9e5b']};
+let firstDone=false;const firstOpen=()=>{if(firstDone)return false;firstDone=true;return true};
+const groups=ul=>{const o=[];ul.forEach(l=>{const k=l.mod||l.m||'Lessons';let g=o.find(x=>x.k===k);if(!g)o.push(g={k,wk:l.wk||l.m||'',ls:[]});g.ls.push(l)});return o};
+const row=(l,done,ps)=>{const ty=TY[l.type];return `<div class="ls"><label><input type="checkbox" data-tick="${esc(l.id)}" ${done[l.id]?"checked":""} ${S.me||!S.live?"":"disabled"}><div><span class="t">${ty?`<i class="tyd" style="background:${ty[1]}" title="${ty[0]}"></i><span class="vh">${ty[0]}: </span>`:""}${esc(l.t)}</span><small>${esc(codes(l).join(", "))}${done[l.id]?" · taught "+esc(fmtShort(done[l.id])):""}</small></div></label><span class="tm">${ps.filter(id=>S.prog[id]?.done?.[l.id]).map(id=>`<span class="dot" style="background:${colorOf(id)}" title="${esc(S.names[id]||"Teammate")} taught this">${esc(initials(id))}</span>`).join("")}</span><button class="ib" data-plan="${esc(l.id)}">Plan</button>${S.canWrite?`<button class="ib" data-edit="${esc(l.id)}" aria-label="Edit ${esc(l.t)}">Edit</button>`:""}</div>`};
+const unitCard=(u,ul,done)=>{const t=ul.filter(l=>done[l.id]).length,st=stdState(ul,done),left=st.filter(s=>s.t===0);const ms=[];ul.forEach(l=>{if(!ms.includes(l.m||""))ms.push(l.m||"")});
+ const ps=people().filter(id=>id!==S.me);
+ return `<section class="unit" id="u-${esc(u.n)}"><div class="uh"><div><h2>${uname(u.n)}</h2><small>${esc([ms.filter(Boolean)[0],ms.filter(Boolean).at(-1)].filter((v,i,a)=>v&&a.indexOf(v)===i).join(" – "))}${u.question?" · "+esc(u.question):""}</small></div><div class="pct">${ul.length?Math.round(t/ul.length*100):0}%</div></div>
+ <div class="bar"><i style="width:${ul.length?t/ul.length*100:0}%"></i></div>
+ <div class="chips">${st.map(s=>`<span class="chip ${s.t===s.n?"full":""} ${S.flash.has(s.c)?"pulse":""}" title="${esc(SD[s.c]||s.c)}: ${s.t} of ${s.n} lessons taught"><i style="width:${s.t/s.n*100}%"></i><span>${esc(s.c)}</span></span>`).join("")}</div>
+ <p class="left">${t===ul.length?"<b>Unit complete.</b> Every standard taught.":`<b>Left to teach:</b> ${ul.length-t} lesson${ul.length-t===1?"":"s"}${left.length?`, and ${left.length} standard${left.length===1?"":"s"} not started (${left.map(s=>esc(s.c)).join(", ")})`:", all standards started"}.`}</p>
+ <div>${groups(ul).map(g=>{const gt=g.ls.filter(l=>done[l.id]).length,open=S.openMod.has(u.n+"|"+g.k)||(!S.openMod.size&&g.ls.some(l=>!done[l.id])&&g===groups(ul).find(x=>x.ls.some(l=>!done[l.id]))&&firstOpen(u.n,g.k));return `<details class="mod" data-mod="${esc(u.n+"|"+g.k)}" ${open?"open":""}><summary><span>${esc(g.k)}</span><small>${esc(g.wk)}${g.wk?" · ":""}${gt}/${g.ls.length}</small></summary>${g.ls.map(l=>row(l,done,ps)).join("")}</details>`}).join("")}</div>
+ ${S.canWrite?`<button class="btn sm" data-add="${esc(u.n)}">Add a lesson</button>`:""}</section>`};
+const fmtShort=d=>{const [y,m,dd]=String(d).split("-").map(Number);return y?new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric"}):""};
+
+const vStd=()=>{const ls=L(),done=mine(),us=units(),all=stdState(ls,done);
+ if(!ls.length){$("view").innerHTML=`<div class="empty"><h2>No standards yet</h2><p class="note">Standards come from your lessons. Import lessons first.</p></div>`;return}
+ $("view").innerHTML=`<section class="box std"><h2 style="font-size:22px">${all.filter(s=>s.t>0).length} of ${all.length} standards taught at least once</h2><p class="note">Each cell counts the lessons in that unit that carry the standard. It fills as you tick lessons off.</p>
+ <div class="key"><span><span class="cell p">2</span> planned, not taught</span><span><span class="cell h">1/2</span> partly taught</span><span><span class="cell y">2</span> all taught</span></div>
+ <div class="scroll"><table><thead><tr><th>Standard</th><th>What it covers</th>${us.map(u=>`<th>U${esc(u.n)}</th>`).join("")}<th>Overall</th></tr></thead><tbody>${all.map(s=>`<tr><td><b>${esc(s.c)}</b></td><td class="d">${esc(SD[s.c]||"")}</td>${us.map(u=>{const ul=ls.filter(l=>String(l.u)===u.n&&codes(l).includes(s.c));if(!ul.length)return "<td></td>";const t=ul.filter(l=>done[l.id]).length;return `<td><span class="cell ${t===0?"p":t===ul.length?"y":"h"}">${t===0||t===ul.length?ul.length:t+"/"+ul.length}</span></td>`}).join("")}<td><b>${Math.round(s.t/s.n*100)}%</b></td></tr>`).join("")}</tbody></table></div></section>`};
+
+const vTeam=()=>{const ls=L(),ps=people();
+ $("view").innerHTML=`<section class="box"><h2 style="font-size:22px">Team progress</h2><p class="note">Everyone shares one scope and sequence. Each teacher's checkmarks are their own, so you can see where every class is.</p>
+ ${ps.length?ps.map(id=>{const d=S.prog[id]?.done||{},t=ls.filter(l=>d[l.id]).length,last=Object.entries(d).sort((a,b)=>String(b[1]).localeCompare(String(a[1])))[0],ll=last&&ls.find(l=>l.id===last[0]);
+  return `<div class="tm-row"><div style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:${colorOf(id)}">${esc(initials(id))}</span><b>${esc(S.names[id]||"Teammate")}${id===S.me?" (you)":""}</b></div><div class="bar"><i style="width:${ls.length?t/ls.length*100:0}%"></i></div><span class="note">${t}/${ls.length}${ll?` · last: ${esc(ll.t)}, ${esc(fmtShort(last[1]))}`:""}</span></div>`}).join(""):`<p class="note">No one has ticked a lesson yet.</p>`}</section>
+ <section class="box"><h2 style="font-size:19px">Add your grade-level team</h2><p>Use Share at the top of this page and invite each teacher as a <b>Contributor</b>. Contributors tick their own lessons, edit the shared lessons and make lesson plans. Viewers can look but not tick.</p><p class="note">Teammates need to be signed in to Claude for their checkmarks to save.</p></section>`};
+
+/* ---------- lesson plans ---------- */
+const STEPS=[["Pre-instructional activities","Get the students into the content!",.12],["Content presentation","Teach and model.",.25],["Learner participation","Learning is not a spectator sport.",.38],["Assessment","Feedback feeds back.",.15],["Follow-up activities","Avoid the void, for they will fill it.",.10]];
+const TYPES={must:["Must do","#2f6fd6"],whole:["Whole class","#e0a800"],mastery:["Mastery check","#c9452e"],aspire:["Aspire / optional","#7a4fc0"],should:["Should do","#2e9e5b"]};
+const lower=s=>s&&!/^[A-Z]{2}/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;
+const vPlans=()=>{const ls=L();if(!ls.length){$("view").innerHTML=`<div class="empty"><h2>No lessons to plan yet</h2><p class="note">Import lessons first.</p></div>`;return}
+ if(!S.planId||!ls.find(l=>l.id===S.planId))S.planId=(ls.find(l=>!mine()[l.id])||ls[0]).id;
+ $("view").innerHTML=`<section class="box"><h2 style="font-size:22px">Turn any lesson into a printable plan, for you or a sub</h2><p class="note">Uses the Works Every Time template: outcomes, engagement, and five steps from getting students into the content to avoiding the void. Click any line on the plan to edit it before printing.</p>
+ <div class="ctl" style="margin-top:12px"><label>Lesson<select id="pL">${ls.map(l=>`<option value="${esc(l.id)}" ${l.id===S.planId?"selected":""}>${esc(l.t)} (U${esc(l.u)}, ${esc(l.m||"")})</option>`).join("")}</select></label>
+ <label>Who it's for<div class="seg" id="pMode"><button type="button" data-m="teacher" aria-pressed="${S.mode==="teacher"}">Teacher</button><button type="button" data-m="sub" aria-pressed="${S.mode==="sub"}">Substitute</button></div></label>
+ <label>Date<input type="date" id="pD" value="${today()}"></label><label>Length<select id="pMin"><option>45</option><option selected>60</option><option>75</option><option>90</option></select></label>
+ <label>Lesson type<select id="pT">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${(ls.find(l=>l.id===S.planId)||{}).type===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
+ <label class="wide">Notes to include (optional)<textarea id="pN" rows="2"></textarea></label></div>
+ <div class="go"><button class="btn pri" id="pMake">Make the plan</button><button class="btn" id="pAI" ${sample?"":"hidden"}>Write it out with Claude</button><button class="btn" id="pPrint">Print or save as PDF</button><span class="note" id="pMsg" role="status"></span></div></section>
+ <article class="paper" id="sheetP"></article>
+ <section class="box" style="margin-top:18px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="font-size:20px">Student-facing Canvas page</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="cvAI" ${sample?"":"hidden"}>Write it with Claude</button><button class="btn sm" id="cvCopy">Copy for Canvas</button></div></div><p class="note" id="cvMsg" role="status"></p><div class="cv" id="cvBox"></div></section>`;
+ makePlan()};
+const mins=()=>{const t=+$("pMin").value;let used=0;return STEPS.map(([,,f],k)=>{const m=k<4?Math.round(t*f/5)*5||5:t-used;used+=m;return m})};
+const buildPlan=()=>{const ls=L(),i=ls.findIndex(l=>l.id===$("pL").value),l=ls[i];if(!l)return null;
+ const next=ls[i+1],sub=S.mode==="sub",m=(l.m||"").replace(/\s.*$/,""),moment=MOM[m],proj=PROJ[m];
+ const std=codes(l).map(c=>({c,d:SD[c]||""}));const d0=(std.find(s=>s.c.startsWith("SS"))||std[0])?.d||l.t;
+ const steps=[
+  [moment?`Read the moment aloud: "${moment}"`:`Show one striking image or object about "${l.t}" and ask: what do you notice, and what do you wonder?`,`${sub?"Say":"Ask"}: "What do you already know about ${lower(d0)}?" Pair share for one minute, then take two or three answers.`,`Post today's outcome and read it together.`],
+  sub?[`Project the slides or reading for "${l.t}". They are in <span class="blank"></span>.`,`Say: "Today we're learning about ${lower(d0)}. Watch how I do the first one, then you'll try."`,`Work through the first example aloud with the class.`]
+     :[`Model "${l.t}": think aloud through one example from start to finish.`,`Name the key vocabulary for ${lower(d0)} and add it to the word wall.`,`Check for understanding: thumbs up, sideways or down before releasing students.`],
+  [`In pairs, students apply today's learning to a new example or source.`,...(proj?[`Project time: continue the ${proj}.`]:[]),sub?`Walk the room. Students who finish early may help a partner.`:`Confer with three or four students and note who needs a reteach tomorrow.`],
+  [`Exit ticket: in two or three sentences, explain how ${lower(d0)} shows up in today's lesson. Cite one piece of evidence.`,sub?`Collect exit tickets and leave them in <span class="blank"></span>.`:`Sort tickets into got it, almost and not yet to form tomorrow's groups.`],
+  [`Early finishers: add one new fact or question to their notebook or project.`,`Preview what's next: ${next?`"${next.t}"`:"the next unit"}.`,...($("pN").value.trim()?[$("pN").value.trim()]:[])]].map(a=>a.map(x=>x.includes("<span")?x.split(/(<span class="blank"><\/span>)/).map(p=>p.startsWith("<span")?p:esc(p)).join(""):esc(x)));
+ const c=l.canvas;if(c){steps[0]=[esc(`${sub?"Say":"Ask"}: "${c.think}"`),esc(c.intro),...steps[0].slice(2)];steps[2]=[...(c.show||[]).map(esc),...steps[2].slice(-1)];steps[3]=[...(c.turnin||[]).map(x=>esc("Collect: "+x)),steps[3][1]];steps[4]=[esc(`Reflect: ${c.reflect}`),...steps[4].slice(1)]}
+ return {l,u:uname(l.u),sub,date:$("pD").value,type:$("pT").value,mins:mins(),std,
+  outcomes:c?[`Students will ${lower(c.goal.replace(/^You'll /,""))}`,...std.filter(s=>s.d).slice(0,2).map(s=>`Students will explain ${lower(s.d)} (${s.c}).`)]:[...std.filter(s=>s.d).slice(0,3).map(s=>`Students will explain ${lower(s.d)} using what they learn in "${l.t}" (${s.c}).`),"Students will cite evidence to support their thinking."],
+  engagement:moment?`Open with the month's moment, then connect it to the unit's big question.`:`Open with a question students can't answer yet, and return to it at the end.`,
+  steps,materials:["Slides or anchor chart with today's outcome","Exit ticket slips",...(proj?[proj]:[])],before:sub?["Attendance is taken in","Seating chart is in","Materials are in","Students who can help","If you need help, call or text"]:[]}};
+const wave=`<svg class="wave" viewBox="0 0 800 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 C100 1 150 17 250 9 S400 1 500 9 S700 17 800 9" fill="none" stroke="#7fa3a8" stroke-width="2"/></svg>`;
+const fmtLong=d=>{if(!d)return "";const [y,mo,da]=d.split("-").map(Number);return new Date(y,mo-1,da).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})};
+const drawPlan=()=>{const p=plan;if(!p){$("sheetP").innerHTML="";return}const [tn,tc]=TYPES[p.type];
+ $("sheetP").innerHTML=`<div class="kick">${p.sub?"Substitute plan":"Lesson plan"} · Works Every Time</div><h1 contenteditable="true">${esc(p.l.t)}</h1>
+ <div class="meta"><div><b>Unit</b>${p.u}</div><div><b>Date</b><span contenteditable="true">${esc(fmtLong(p.date))}</span></div><div><b>Length</b>${p.mins.reduce((a,b)=>a+b,0)} minutes</div><div><b>Lesson type</b><span class="ty"><i style="background:${tc}"></i>${tn}</span></div></div>
+ ${p.std.length?`<p class="sd"><b>Standards:</b> ${p.std.map(s=>esc(s.c+(s.d?" "+s.d:""))).join(" · ")}</p>`:""}
+ ${p.sub?`<div class="bx"><h2 style="margin-top:0">Before students arrive</h2><ul>${p.before.map(b=>`<li contenteditable="true">${esc(b)}: <span class="blank"></span></li>`).join("")}</ul></div>`:""}
+ ${wave}<h2>Lesson outcomes</h2><ul>${p.outcomes.map(o=>`<li contenteditable="true">${esc(o)}</li>`).join("")}</ul>
+ <h2>Engagement strategies</h2><p contenteditable="true">${esc(p.engagement)}</p><h2>Steps</h2>
+ ${STEPS.map(([t,tag],k)=>`<div class="step"><div class="min">${p.mins[k]} min<small>Step ${k+1}</small></div><div><h3>${t}</h3><em>${tag}</em><ul>${(p.steps[k]||[]).map(x=>`<li contenteditable="true">${x}</li>`).join("")}</ul></div></div>`).join("")}
+ <h2>Materials</h2><ul>${p.materials.map(o=>`<li contenteditable="true">${esc(o)}</li>`).join("")}</ul><p class="foot">From the team's scope and sequence.</p>`};
+const EM={must:"🔵 MUST DO:",whole:"🟡 WHOLE CLASS:",mastery:"🔴 MASTERY CHECK:",aspire:"🟣 ASPIRE TO DO:",should:"🟢 SHOULD DO:"};
+const cvText=c=>c?`${c.title}\n\n🤔 THINK: ${c.think}\n\n${c.intro}\n\n[OVERVIEW VIDEO] - [Teacher note: Insert video link]\n\n---\n\n👀 WATCH + 📖 READ\n\nWhile you watch/read:\n${(c.read||[]).map(x=>"- "+x).join("\n")}\n\n---\n\n🫵 YOUR GOAL:\n\n${c.goal}\n\n---\n\n✅ SHOW YOU CAN:\n\n${(c.show||[]).map(x=>"_____ "+x).join("\n")}\n\n---\n\n✅ SUBMIT + REFLECT:\n\nTurn in:\n${(c.turnin||[]).map((x,i)=>(i+1)+". "+x).join("\n")}\n\nIn the comments, answer:\n${c.reflect}`:"";
+let cvCur=null;
+const drawCv=()=>{const l=S.lessons.find(x=>x.id===S.planId);cvCur=l&&l.canvas?l.canvas:null;$("cvBox").textContent=cvCur?cvText(cvCur):"This lesson doesn't have a student-facing page yet."+(sample?" Use Write it with Claude to draft one in your MUST DO template.":"")};
+const makePlan=()=>{S.planId=$("pL").value;plan=buildPlan();drawPlan();drawCv()};
+$("view").addEventListener("change",e=>{if(e.target.id==="pL"){const l=S.lessons.find(x=>x.id===e.target.value);if(l&&l.type&&TYPES[l.type])$("pT").value=l.type}if(["pL","pMin","pT","pD"].includes(e.target.id))makePlan()});
+$("view").addEventListener("click",async e=>{const t=e.target;
+ const m=t.closest("#pMode [data-m]");if(m){S.mode=m.dataset.m;document.querySelectorAll("#pMode button").forEach(x=>x.setAttribute("aria-pressed",x===m));makePlan();return}
+ if(t.closest("#pMake")){makePlan();$("pMsg").textContent="Plan ready. Click any line to change it.";return}
+ if(t.closest("#pAI")){await aiPlan();return}
+ if(t.closest("#pPrint")){await printPlan();return}
+ if(t.closest("#cvCopy")){const tx=$("cvBox").textContent;try{await navigator.clipboard.writeText(tx);$("cvMsg").textContent="Copied. Paste it into a Canvas page or assignment."}catch(err){const r=document.createRange();r.selectNodeContents($("cvBox"));getSelection().removeAllRanges();getSelection().addRange(r);$("cvMsg").textContent="Press Ctrl+C (Cmd+C on a Mac) to copy."}return}
+ if(t.closest("#cvAI")){await aiCanvas();return}});
+const aiCanvas=async()=>{const l=S.lessons.find(x=>x.id===S.planId);if(!l||!sample)return;const b=$("cvAI");b.disabled=true;$("cvMsg").textContent="Claude is writing the Canvas page…";
+ const ty=$("pT").value;
+ try{const r=await sample.json(`Write a student-facing Canvas lesson page for a K–12 class, in the teacher's MUST DO template. Speak directly to students, warm and conversational, short sentences.
+Lesson: ${l.t}
+Unit ${l.u}, ${l.m||""}${l.mod?", module "+l.mod:""}
+Standards: ${codes(l).map(c=>c+(SD[c]?" "+SD[c]:"")).join("; ")||"none listed"}
+Return JSON only: {"think":"one hook question","intro":"2-3 sentences: what they'll learn and why it matters","read":[3 things to notice while they watch or read],"goal":"one sentence starting You'll","show":[3-5 tasks],"turnin":[1-3 items],"reflect":"one reflection question that connects to their life"}. Plain text, no markdown.`,{modelTier:"default"});
+  const c={title:`${EM[ty]||"🔵 MUST DO:"} ${l.t}`,think:String(r.think||""),intro:String(r.intro||""),read:(r.read||[]).map(String),goal:String(r.goal||""),show:(r.show||[]).map(String),turnin:(r.turnin||[]).map(String),reflect:String(r.reflect||"")};
+  $("cvBox").textContent=cvText(c);
+  if(S.live&&S.canWrite){try{await db.doc("lessons/"+l.id).update({canvas:c});$("cvMsg").textContent="Saved to this lesson for your whole team. Read it over, then copy it into Canvas."}catch(err){$("cvMsg").textContent="Here's the draft. It couldn't be saved to the lesson."}}
+  else $("cvMsg").textContent="Here's the draft. Read it over, then copy it into Canvas."}
+ catch(e){$("cvMsg").textContent="Claude couldn't write this one right now. Try again in a minute."}
+ b.disabled=false};
+const aiPlan=async()=>{const base=buildPlan();if(!base||!sample)return;const b=$("pAI");b.disabled=true;$("pMsg").textContent="Claude is writing the plan…";
+ const m=(base.l.m||"").replace(/\s.*$/,"");
+ const ask=`You write lesson plans for a K–12 teacher, using the "Works Every Time" template. Write a ${base.sub?"substitute plan: short, clear \"Say:\" lines a guest teacher can read aloud; write ____ for anything only the regular teacher would know":"plan for the classroom teacher"}.
+Lesson: ${base.l.t}
+Unit ${base.l.u}, ${base.l.m||""}
+Standards: ${base.std.map(s=>s.c+" "+s.d).join("; ")||"none listed"}
+Month's moment (hook): ${MOM[m]||"none"}
+Project this month: ${PROJ[m]||"none"}
+Minutes per step: ${base.mins.join(", ")}
+Teacher notes: ${$("pN").value.trim()||"none"}
+Steps: 1 Pre-instructional activities (get the students into the content), 2 Content presentation (teach and model), 3 Learner participation (learning is not a spectator sport), 4 Assessment (feedback feeds back), 5 Follow-up activities (avoid the void, for they will fill it).
+Return JSON only: {"outcomes":[2-3 "Students will…" strings],"engagement":"one or two sentences","steps":[[3-4 short action lines] x5 in order],"materials":[strings]${base.sub?',"before":[4-5 short labels for what the sub needs to know]':""}}. Plain text, no markdown, each line under 30 words and specific to this lesson.`;
+ try{const r=await sample.json(ask,{modelTier:"default"});const arr=(x,f)=>Array.isArray(x)?x.map(String):f;
+  plan=Object.assign(base,{outcomes:arr(r.outcomes,base.outcomes),engagement:String(r.engagement||base.engagement),steps:Array.isArray(r.steps)&&r.steps.length===5?r.steps.map(a=>(Array.isArray(a)?a:[a]).map(x=>esc(String(x)))):base.steps,materials:arr(r.materials,base.materials),before:base.sub?arr(r.before,base.before):[]});
+  drawPlan();$("pMsg").textContent="Claude wrote this plan. Read it over and edit any line before printing."}
+ catch(e){$("pMsg").textContent=e&&e.code==="rate_limited"?"Claude is busy right now. Try again in a minute.":"Claude couldn't write this one. The plan from the scope is still here."}
+ b.disabled=false};
+const printPlan=async()=>{if(!plan)makePlan();
+ if(dl){const css=[...document.styleSheets].flatMap(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).filter(t=>t.startsWith(".paper"))}catch(e){return []}}).join("\n");
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(plan.l.t)}</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet"><style>body{margin:0;background:#fff}${css}.paper{box-shadow:none;margin:0 auto}@page{margin:14mm}</style></head><body><article class="paper">${$("sheetP").innerHTML.replace(/ contenteditable="true"/g,"")}</article><scr`+`ipt>addEventListener("load",()=>setTimeout(()=>print(),400))</scr`+`ipt></body></html>`;
+  const fn=("Lesson plan "+plan.l.t).replace(/[^\p{L}\p{N} ._-]+/gu,"").replace(/\s+/g," ").trim().slice(0,80)+".html";
+  try{await dl.save({filename:fn,data:new Blob([html],{type:"text/html"})});$("pMsg").textContent="Saved. Open the file to print it or save it as a PDF."}catch(e){$("pMsg").textContent="The download was cancelled."}}
+ else{try{window.print()}catch(e){}}};
+
+/* ---------- import / export ---------- */
+const vData=()=>{$("view").innerHTML=`${S.canAdmin&&S.live?`<section class="box"><h2 style="font-size:22px">Name this planner</h2><p class="note">Shown at the top for everyone on your team.</p><div class="go"><input id="nm" style="max-width:420px" value="${esc($("teamName").textContent)}" aria-label="Planner name"><button class="btn" id="nmSave">Save name</button><span class="note" id="nmMsg" role="status"></span></div></section>`:""}<section class="box"><h2 style="font-size:22px">Bring in your scope and sequence</h2>
+ <p>In Google Sheets or Excel, select your lessons with the header row, copy, and paste below. Columns named <b>Unit</b>, <b>Month</b>, <b>Lesson</b>, <b>SS Standards</b> and <b>ELA Standards</b> are read; anything else is ignored. Write standard codes out with commas (SS.6.1.1, SS.6.1.2).</p>
+ <textarea id="iT" rows="8" aria-label="Paste lessons here" style="font-family:ui-monospace,Menlo,monospace;font-size:14px"></textarea>
+ <div class="go"><button class="btn pri" id="iAdd" ${S.canWrite&&S.live?"":"disabled"}>Add these lessons</button>${S.canAdmin?`<button class="btn" id="iRep" style="border-color:var(--raft);color:var(--raft)">Replace all lessons</button>`:""}<span class="note" id="iMsg" role="status">${S.live?"":"Sign in to Claude to save lessons for your team."}</span></div></section>
+ <section class="box"><h2 style="font-size:22px">Take it back to your spreadsheet</h2><p>Copies every lesson with your own Taught column (TRUE or FALSE) and date, ready to paste into a new sheet tab.</p><div class="go"><button class="btn" id="xCopy">Copy for Google Sheets or Excel</button><span class="note" id="xMsg" role="status"></span></div><textarea id="xT" rows="4" hidden aria-label="Copied lessons"></textarea></section>`;
+};
+const parse=txt=>{const rows=txt.trim().split(/\r?\n/).map(r=>r.split("\t"));const h=rows.shift().map(x=>x.trim().toLowerCase());
+ const f=(...n)=>h.findIndex(x=>n.some(k=>x.includes(k)));const iu=f("unit"),im=f("month"),il=f("lesson"),is=f("ss standard","social"),ie=f("ela");const ity=h.findIndex(x=>x==="type"),imd=h.findIndex(x=>x.includes("module")),iwk=h.findIndex(x=>x.includes("week"));const TYK={"must do":"must","whole class":"whole","mastery check":"mastery","aspire to do":"aspire","should do":"should"};
+ if(il<0)throw new Error("I couldn't find a column named Lesson in the first row.");
+ const sp=v=>(v||"").split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+ return rows.filter(r=>(r[il]||"").trim()).map(r=>({u:((r[iu]||"").trim().match(/\d+/)||[(r[iu]||"").trim()||"1"])[0],m:(r[im]||"").trim(),t:r[il].trim().slice(0,200),ss:sp(r[is]),ela:sp(r[ie]),...(ity>=0&&r[ity]?{type:TYK[r[ity].trim().toLowerCase()]||r[ity].trim().toLowerCase()}:{}),...(imd>=0&&r[imd]?{mod:r[imd].trim().slice(0,120)}:{}),...(iwk>=0&&r[iwk]?{wk:r[iwk].trim().slice(0,40)}:{})}))};
+let repArm=false;
+$("view").addEventListener("click",async e=>{if(!e.target.closest("#nmSave"))return;const v=$("nm").value.trim().slice(0,80);if(!v)return;try{await db.doc("meta/team").set({name:v});$("nmMsg").textContent="Saved."}catch(err){$("nmMsg").textContent="Only the planner's owner or editors can rename it."}});
+$("view").addEventListener("click",async e=>{const t=e.target;
+ if(t.closest("#iAdd")||t.closest("#iRep")){const rep=!!t.closest("#iRep");let ls;try{ls=parse($("iT").value)}catch(err){$("iMsg").textContent=err.message;return}
+  if(!ls.length){$("iMsg").textContent="No lessons found under the header row.";return}
+  if(rep&&!repArm){repArm=true;$("iMsg").textContent=`This deletes all ${S.lessons.length} current lessons and adds ${ls.length}. Teachers' old checkmarks won't match the new lessons. Click Replace all lessons again to go ahead.`;return}
+  repArm=false;$("iMsg").textContent="Saving…";
+  try{if(rep){for(const l of S.lessons)await db.doc("lessons/"+l.id).delete()}
+   const base={};(rep?[]:S.lessons).forEach(l=>{base[l.u]=Math.max(base[l.u]||0,l.order||0)});
+   const have=new Set(S.units.map(u=>String(u.n)));let k=0;
+   for(const l of ls){base[l.u]=(base[l.u]||0)+1;await db.collection("lessons").doc().set({...l,order:base[l.u]});
+    if(!have.has(l.u)){have.add(l.u);await db.doc("units/u"+l.u.replace(/[^\w-]/g,"")).set({n:l.u,name:""})}
+    if(++k%5===0)$("iMsg").textContent=`Saving… ${k} of ${ls.length}`}
+   $("iMsg").textContent=`Added ${ls.length} lessons. Open the Year map to see them.`;$("iT").value=""}
+  catch(err){$("iMsg").textContent=err&&err.code==="quota_exceeded"?"The planner is full. Remove some lessons and try again.":"Some lessons couldn't be saved. Check your access and try again."}
+  return}
+ if(t.closest("#xCopy")){const d=mine(),tsv=["Unit\tMonth\tModule\tWeek\tType\tLesson\tSS Standards\tELA Standards\tTaught\tDate Taught",...L().map(l=>[l.u,l.m,l.mod||"",l.wk||"",(TYPES[l.type]||[""])[0],l.t,(l.ss||[]).join(", "),(l.ela||[]).join(", "),d[l.id]?"TRUE":"FALSE",d[l.id]||""].join("\t"))].join("\n");
+  const show=()=>{$("xT").hidden=false;$("xT").value=tsv;$("xT").select();$("xMsg").textContent="Press Ctrl+C (Cmd+C on a Mac) to copy."};
+  try{await navigator.clipboard.writeText(tsv);$("xMsg").textContent="Copied. Paste it into cell A1 of a new tab."}catch(err){show()}}});
+
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("mod")){if(d.open)S.openMod.add(d.dataset.mod);else S.openMod.delete(d.dataset.mod)}},true);
+/* ---------- ticking + editing ---------- */
+let wq=Promise.resolve();
+const tick=(id,on)=>{if(!S.me&&S.live)return;const d={...mine()};if(on)d[id]=today();else delete d[id];
+ const l=S.lessons.find(x=>x.id===id);if(on&&l)codes(l).forEach(c=>S.flash.add(c));
+ S.prog={...S.prog,[S.me||"local"]:{done:d}};if(!S.me)S.me="local";
+ if(S.live){wq=wq.then(()=>db.doc("progress/"+S.me).set({done:d})).catch(()=>{$("status").textContent="That checkmark didn't save. Check your connection, or ask the plan's owner for Contributor access."})}
+ else{try{localStorage.setItem("tp-demo",JSON.stringify(d))}catch(e){}}
+ render();const f=document.querySelector(`input[data-tick="${CSS.escape(id)}"]`);if(f)f.focus({preventScroll:true})};
+document.addEventListener("change",e=>{const c=e.target.closest("[data-tick]");if(c&&c.type==="checkbox")tick(c.dataset.tick,c.checked)});
+let edId=null,edArm=false;
+const openEd=(id,u)=>{const l=S.lessons.find(x=>x.id===id);edId=id;edArm=false;$("edTitle").textContent=l?"Edit lesson":"Add a lesson";$("eDel").hidden=!l;$("eMsg").textContent="";
+ $("eT").value=l?.t||"";$("eU").value=l?.u||u||"";$("eM").value=l?.m||"";$("eS").value=(l?.ss||[]).join(", ");$("eE").value=(l?.ela||[]).join(", ");$("ed").hidden=false;$("eT").focus()};
+const closeEd=()=>{$("ed").hidden=true;edId=null;if(pending)render()};
+$("eCancel").addEventListener("click",closeEd);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden)closeEd()});
+$("eSave").addEventListener("click",async()=>{const sp=v=>v.split(/[,;]+/).map(x=>x.trim()).filter(Boolean);const t=$("eT").value.trim();if(!t){$("eMsg").textContent="Give the lesson a name.";return}
+ const u=$("eU").value.trim()||"1",old=S.lessons.find(x=>x.id===edId);
+ const body={u,m:$("eM").value.trim(),t:t.slice(0,200),ss:sp($("eS").value),ela:sp($("eE").value),order:old?.order??(Math.max(0,...S.lessons.filter(l=>String(l.u)===u).map(l=>l.order||0))+1)};
+ try{if(old)await db.doc("lessons/"+old.id).set(body);else await db.collection("lessons").doc().set(body);
+  if(!S.units.some(x=>String(x.n)===u))await db.doc("units/u"+u.replace(/[^\w-]/g,"")).set({n:u,name:""});closeEd()}
+ catch(e){$("eMsg").textContent="That didn't save. You may need Contributor access to edit lessons."}});
+$("eDel").addEventListener("click",async()=>{if(!edArm){edArm=true;$("eMsg").textContent="Click Delete lesson again to remove it for the whole team.";return}
+ try{await db.doc("lessons/"+edId).delete();closeEd()}catch(e){$("eMsg").textContent="That didn't delete. You may need Contributor access."}});
+document.addEventListener("click",e=>{const t=e.target;
+ const p=t.closest("[data-plan]");if(p){S.planId=p.dataset.plan;location.hash="plans";return}
+ const ed=t.closest("[data-edit]");if(ed){openEd(ed.dataset.edit);return}
+ const ad=t.closest("[data-add]");if(ad){openEd(null,ad.dataset.add);return}
+ const tk=t.closest("button[data-tick]");if(tk){tick(tk.dataset.tick,true);return}
+ const j=t.closest("[data-jump]");if(j){e.preventDefault();document.getElementById("u-"+j.dataset.jump)?.scrollIntoView({behavior:"smooth"})}});
+
+/* ---------- data ---------- */
+const DEMO=[["1","August","Map tools and cardinal directions","SS.6.1.1"],["1","August","Utah landforms and settlement","SS.6.1.2"],["1","September","San Juan River: landscape as evidence","SS.6.1.3"],["1","September","Reading petroglyphs as primary sources","SS.6.1.4, SS.6.2.1"],["2","October","Rise of ancient civilizations","SS.6.2.1"],["2","November","Ancient Life Podcast: record","SS.6.2.2"],["2","December","Renaissance figures and Galileo","SS.6.2.2, SS.6.2.3"],["3","January","The Age of Exploration","SS.6.3.1"],["4","February","Revolutions, 18th to 20th century","SS.6.3.4"],["5","April","WWII and witness accounts","SS.6.3.5, SS.6.4.3"],["6","May","Human rights and civic engagement","SS.6.4.3"]];
+const demo=()=>{S.live=false;S.canWrite=false;S.lessons=DEMO.map(([u,m,t,ss],i)=>({id:"d"+i,u,m,t,ss:ss.split(", "),ela:[],order:i,type:["must","whole","mastery","aspire","should"][i%5]}));S.units=[];
+ let d={};try{d=JSON.parse(localStorage.getItem("tp-demo"))||{}}catch(e){}S.me="local";S.prog={local:{done:d}};S.names={local:"You"};
+ $("status").textContent="Sample planner: your checkmarks save in this browser only. To plan with your team, get the Google Sheets version from the kit.";route()};
+const names=async()=>{if(!user)return;const ids=people().filter(id=>!(id in S.names));if(!ids.length)return;try{const ps=await user.profiles(ids);ids.forEach(id=>S.names[id]=ps?.[id]?.name||"Teammate");render()}catch(e){}};
+const boot=async()=>{const use=window.claude&&window.claude.use;if(!use){demo();return}
+ use("sample").then(s=>{sample=s;if(s&&S.view==="plans")render()}).catch(()=>{});use("downloads").then(d=>{dl=d}).catch(()=>{});
+ try{db=await use("db");user=await use("user")}catch(e){}
+ if(!db){demo();return}
+ S.live=true;
+ if(user){try{S.me=await user.id()}catch(e){}try{const c=await user.can("data.write");S.canWrite=c!==false}catch(e){}try{S.canAdmin=!!(await user.canEdit())}catch(e){}}
+ const timer=setTimeout(()=>{$("status").textContent="Your team's plan can't be reached yet. It will appear when the connection returns."},10000);
+ const ok=k=>q=>{if(!q.metadata.fromCache){S.loaded[k]=1;if(S.loaded.l&&S.loaded.u&&S.loaded.p){clearTimeout(timer);$("status").textContent=S.me?"":"You're viewing. Sign in to Claude to tick off lessons."}}};
+ const bad=e=>{clearTimeout(timer);$("status").textContent="The planner lost its connection. Reload to try again."};
+ db.collection("units").onSnapshot(q=>{S.units=q.docs.map(d=>({id:d.id,...d.data()}));ok("u")(q);render()},bad);
+ db.collection("lessons").onSnapshot(q=>{S.lessons=q.docs.map(d=>({id:d.id,...d.data()}));ok("l")(q);render()},bad);
+ db.collection("progress").onSnapshot(q=>{const p={};q.docs.forEach(d=>p[d.id]=d.data());S.prog=p;ok("p")(q);render();names()},bad);
+ db.doc("meta/team").onSnapshot(s=>{if(s.exists&&s.data().name)$("teamName").textContent=String(s.data().name)},()=>{});
+ names()};
+addEventListener("hashchange",route);
+route();boot();
+}
+</script>
+</body>
+</html>

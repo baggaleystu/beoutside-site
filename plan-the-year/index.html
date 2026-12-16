@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan the Year with AI</title>
+<meta name="claude:search" content="A Be Outside field kit that helps teaching teams plan a year-long, standards-aligned scope and sequence with AI. The page walks through five stops, Notice, Wonder, Sketch, Field test and Publish, and links a slide deck, a field guide, a copy-ready prompt pack and a shared team planner. Calm river and canyon photography with a teacher workshop feel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Domine:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f3,#12191c);--card:light-dark(#ffffff,#1b2428);--ink:light-dark(#1f2d33,#e8eef0);--soft:light-dark(#53636a,#a9b8be);--line:light-dark(#dbe3e6,#2c3a40);--blue:light-dark(#2f4c88,#93acec);--river:light-dark(#3f6f78,#7fb4bc);--sage:light-dark(#5c7350,#a3b894);--raft:#c4532f;--pale:light-dark(#e3ebee,#243036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Domine,Georgia,serif;line-height:1.1;margin:0}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--raft);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff;background:#2c3e44 url(rafts.jpg) center 60%/cover;min-height:min(78vh,620px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,32,38,.15) 0%,rgba(18,32,38,.85) 80%)}
+.hero .wrap{position:relative;width:100%;padding-block:clamp(36px,6vw,72px)}
+.kick{font-weight:600;color:#cfe0e3;font-size:15px;margin-bottom:12px}
+.hero h1{font-size:clamp(36px,6vw,64px);max-width:15ch}
+.hero p.lead{margin-top:16px;font-size:clamp(17px,2vw,20px);color:#e3edef;max-width:58ch}
+.sig{margin-top:22px;font-family:Domine,Georgia,serif;font-size:20px;color:#f6d8c9}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <p class="kick">A Be Outside field kit for teaching teams</p>
+  <h1>Plan the year with AI</h1>
+  <p class="lead">Build a standards-aligned scope and sequence with AI, then share a planner where every lesson your team teaches fills in its standards. You make every call. AI does the sorting and drafting.</p>
+  <p class="sig">AI takes the busywork. You take the walk.</p>
+ </div>
+</header>
+
+<style>
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.item{background:var(--card);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--river)}
+.item h3{font-size:20px}
+.item p{color:var(--soft);font-size:16px;flex:1}
+.item a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:var(--blue)}
+.item.hot{border-top-color:var(--raft)}
+.h2{font-size:clamp(26px,3.4vw,36px)}
+.sub{color:var(--soft);margin-top:8px;max-width:62ch}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2 class="h2">Everything in the kit</h2>
+  <p class="sub">Four pieces that work together. Start with the field guide or the slides, then build your own.</p>
+  <div class="kit">
+   <div class="item"><h3>Field guide</h3><p>The research, the five-stop walk, the prompt recipe and a worked example. Download it as a PDF.</p><a class="go" href="files/field-guide.pdf">Read the field guide</a></div>
+   <div class="item"><h3>Workshop slides</h3><p>Eighteen slides to teach this to your staff, built as one of our lessons.</p><a class="go" href="files/workshop-slides.pdf">Open the slides</a></div>
+   <div class="item"><h3>Prompt pack</h3><p>Six prompts that build the plan one tab at a time. Fill in the brackets and copy.</p><a class="go" href="#prompts">Jump to the prompts</a></div>
+   <div class="item hot"><h3>Team planner</h3><p>Tick a lesson when you teach it, and its standards fill in for your whole team.</p><a class="go" href="planner/">Try the sample planner</a></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.walk{background:var(--card)}
+.stops{display:grid;gap:0;margin-top:26px;counter-reset:s}
+.stop{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 20px;padding:22px 0;border-top:1px solid var(--line)}
+.stop .dot{width:44px;height:44px;border-radius:50%;background:var(--river);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;grid-row:span 3}
+.stop h3{font-size:22px}
+.stop p{color:var(--soft)}
+.stop p b{color:var(--ink)}
+.stop a{font-weight:600}
+</style>
+<section class="band walk">
+ <div class="wrap">
+  <h2 class="h2">The walk: five stops from idea to shared plan</h2>
+  <p class="sub">Take them in order. Each stop has one thing to do.</p>
+  <div class="stops">
+   <div class="stop"><span class="dot">1</span><h3>Notice</h3><p><b>Choose the slow part of planning.</b> Re-typing standards, finding which unit covers a code, rebuilding sub plans. Gather your calendar, standards, Canvas modules and field trip dates.</p><p><a href="files/field-guide.pdf">Field guide, Stop 1</a></p></div>
+   <div class="stop"><span class="dot">2</span><h3>Wonder</h3><p><b>Decide what AI prepares and what stays yours.</b> AI drafts units, grids and lesson lists. You decide what’s taught, when and how.</p><p><a href="files/field-guide.pdf">Field guide, Stop 2</a></p></div>
+   <div class="stop"><span class="dot">3</span><h3>Sketch</h3><p><b>Set up a Project and run the prompts in order.</b> Upload your sources once, then one prompt per tab.</p><p><a href="#prompts">Prompt pack</a></p></div>
+   <div class="stop"><span class="dot">4</span><h3>Field test</h3><p><b>Try it on one unit first.</b> Check every code and date, then audit the plan in a fresh chat against your rubric.</p><p><a href="files/workshop-slides.pdf">Workshop slides 9–14</a></p></div>
+   <div class="stop"><span class="dot">5</span><h3>Publish</h3><p><b>Bring your lessons into your own team planner.</b> Invite your team, tick lessons as you teach, and watch each unit fill in.</p><p><a href="#own">Get your own planner</a></p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.pp{display:grid;gap:16px;margin-top:22px}
+.pbox{border-radius:14px;background:#1d2b30;color:#e6eef0;overflow:hidden}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 18px;background:#2a3d44;font-weight:600;font-size:15px}
+.pbar button{min-height:44px;padding:6px 16px;border-radius:10px;border:0;background:#f2c14e;color:#1f2d33;font:700 15px Archivo,sans-serif;cursor:pointer}
+.pbox pre{margin:0;padding:18px;white-space:pre-wrap;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.pbox mark{background:#f2c14e33;color:#ffd666;border-radius:3px;padding:0 2px}
+</style>
+<section class="band" id="prompts">
+ <div class="wrap">
+  <h2 class="h2">The prompt pack</h2>
+  <p class="sub">Prompt 1 goes in your Project’s instructions. Run the rest in order, one tab at a time, and check each result before moving on. Highlighted brackets are yours to fill in.</p>
+  <div class="pp" id="pp"></div>
+ </div>
+</section>
+
+<style>
+.own{background:var(--pale)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.own ol{margin:0;padding-left:22px}.own li{margin:0 0 10px;overflow-wrap:anywhere}
+.note{font-size:15px;color:var(--soft)}
+.safe{list-style:none;padding:0;margin:0}.safe li{padding:10px 0;border-top:1px solid var(--line)}
+</style>
+<section class="band own" id="own">
+ <div class="wrap">
+  <h2 class="h2">Get your own team planner</h2>
+  <div class="two">
+   <div>
+    <p class="sub" style="margin:0 0 14px">The sample is for looking around. For your own team, use the Google Sheets version. It runs in your school's Google account, with no AI account needed.</p>
+    <ol>
+     <li><a href="files/team-planner-google-sheets.xlsx">Download the team planner</a> and open it in Google Sheets with File &gt; Save as Google Sheets.</li>
+     <li>Follow the <a href="files/setup-guide.pdf">ten-minute setup guide</a>: turn on checkboxes, add your lessons and name each teacher's column.</li>
+     <li>Share the sheet with your team as Editors. Each teacher ticks only their own column.</li>
+    </ol>
+    <p class="note" style="margin-top:12px">The download comes with a full sample year of lessons. Replace them with your own.</p>
+   </div>
+   <div>
+    <h3 style="font-size:20px;margin-bottom:6px">Before you start</h3>
+    <ul class="safe">
+     <li>Keep student names, grades, IEPs and photos out of every chat.</li>
+     <li>Check your district’s rules and your tool’s settings first.</li>
+     <li>Check every standard code against the official list.</li>
+     <li>Never keep the first draft. Revise it, then make the final pass yourself.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:#1f2d33;color:#cfe0e3;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:baseline;padding:0}
+footer b{font-family:Domine,Georgia,serif;font-size:22px;color:#f6d8c9;font-weight:700}
+</style>
+<footer><div class="wrap"><b>The point isn’t the tool. It’s the time.</b><span>A Be Outside field kit</span></div></footer>
+
+<script>
+{
+const P=[
+["Prompt 1 · Project instructions","You're my planning partner for [grade] [subjects] at [school], [year].\nUse only the files in this Project: calendar, standards, resources, Canvas modules, field trips.\nIf something is missing or you're unsure, say so and mark it TBD. Never invent a standard code.\nAsk me up to three questions before any big task. Give tables as tab-separated text for Google Sheets."],
+["Prompt 2 · Units and master tab","Propose six units with dates, a compelling question and their standards. Why: units follow the [subject] standards in order and fit around [field trips]. Wait for my OK.\nThen build the master tab, one row per month. Here's one finished row to copy: [paste a row]\nTag notes MUST DO, WHOLE CLASS, MASTERY CHECK or ASPIRE."],
+["Prompt 3 · Projects and standards coverage","List every project: Unit, Month, Project, Description, Tool, SS Standards, ELA Standards, Assessment Type.\nThen build a Standards Coverage grid: standards as rows, U1–U6 as columns. ★ where it's taught in depth, ✓ where it comes back.\nCheck each code against the standards file first. List any you can't find, and every standard with no ★."],
+["Prompt 4 · Monthly spotlight and moments","For each month, pick the reading or article type that fills a gap on the coverage grid.\nThen write one moment per month, under 45 words: a specific scene that opens a big question. Here's one in my voice: [paste your best moment]"],
+["Prompt 5 · Lessons","Break each month into the lessons I'll teach, about [number] per week. If I teach from Canvas, use my module list: [paste or export]\nColumns: Unit, Month, Week Of, Lesson, SS Standards, ELA Standards. Write every code out with commas, never as a range."],
+["Prompt 6 · Audit, in a new chat","Review these tabs as an instructional coach, using this rubric: [paste rubric]. List problems only, each with the tab and cell:\n· Every standard has a ★, and every code is on the official list\n· Unit dates match on every tab\n· Every MUST DO and MASTERY CHECK names its standard\n· Each project's standards are taught in its unit"]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const pp=document.getElementById("pp");
+pp.innerHTML=P.map(([t,b],i)=>`<div class="pbox"><div class="pbar"><span>${esc(t)}</span><button data-i="${i}">Copy prompt</button></div><pre id="pr${i}">${esc(b).replace(/\[([^\]]+)\]/g,"<mark>[$1]</mark>")}</pre></div>`).join("");
+pp.addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;
+ try{await navigator.clipboard.writeText(P[i][1]);b.textContent="Copied";setTimeout(()=>b.textContent="Copy prompt",1600)}
+ catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById("pr"+i));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Press Ctrl+C"}});
+}
+</script>
+</body>
+</html>

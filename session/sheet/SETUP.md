@@ -88,3 +88,28 @@ Paste the new code, save, run **setup** again (your responses are kept),
 then **Deploy → Manage deployments**, click the
 pencil, set **Version: New version**, and **Deploy**. The address stays the
 same, so the session doesn't need changing.
+
+## Update for the homepage Mini Time Audit (Dec 2026)
+
+The homepage now has a short Mini Time Audit that sends to this same Sheet.
+Each one lands in **Participants** with `source` set to **mini audit** and
+its answers in the new columns at the end (`top_areas`, `hours_range`,
+`hand_off`, `unused_software`, `already_uses`). Full sessions show
+**time audit** in that column.
+
+Full sessions also fill `hand_off`, `unused_software` and `already_uses` from
+the new needs check, plus `three_hours_back`, `who_uses_next` and
+`build_next_alone`. The **Designs** tab gains `wonder_notice` and
+`wonder_strategies`, and `follow_up_by` is now the check-in date picked on
+the Field test step.
+
+To turn the new columns on:
+
+1. Copy the updated `session/sheet/Code.gs` into Apps Script, replacing what's there, and save.
+2. Choose **Deploy → Manage deployments**, click the pencil on the current
+   deployment, set **Version** to **New version**, and click **Deploy**.
+   The web app address stays the same, so nothing else changes.
+
+Until you do this, mini audits still arrive, but without the `source`
+column and the extra answers. You can spot them by their `audit_id`, which
+starts with `mini-`.

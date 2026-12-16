@@ -39,6 +39,12 @@ var PEOPLE_COLS = [
   // added Dec 2026 (kept at the end so older rows stay lined up)
   "team_size", "follow_up_by", "emailed_at", "favorite_work",
   "next_steps", "founding_client", "quote_total",
+  // added Dec 16 2026: the homepage Mini Time Audit (source = "mini audit")
+  "source", "top_areas", "hours_range", "hand_off", "unused_software", "already_uses",
+  // added Dec 16 2026: the session's needs check and Publish prompts
+  "three_hours_back", "who_uses_next", "build_next_alone",
+  // added Dec 16 2026: setting-specific questions and share permission
+  "tech_reviewer", "data_settings_checked", "reviewer_before_send", "ok_to_share",
 ];
 var TASK_COLS = [
   "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
@@ -53,6 +59,8 @@ var DESIGN_COLS = [
   "pilot", "time_goes_to", "protect_the_time",
   "category", "steps", "handoffs", "steps_waiting_hours", "steps_waiting_days", "baseline_minutes", "follow_up_by",
   "sketch_url", "build_kind", "new_workflow", "templates_to_make",
+  // added Dec 16 2026: the Wonder prompts
+  "wonder_notice", "wonder_strategies", "told_about_ai",
 ];
 var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500, new_workflow: 3000 };
 var MAX_DESIGNS = 12;
@@ -93,6 +101,7 @@ function doPost(e) {
       organization: p.organization,
       audience: p.audience,
       time_plan: p.time_plan,
+      source: p.source === "mini audit" ? "mini audit" : "time audit",
     };
 
     locked = lock.tryLock(20000);
@@ -342,7 +351,10 @@ function emailHtml(text, cids) {
     out.push('<p style="margin:0 0 4px;font:15px/1.6 Georgia,serif;color:#1E2820">' + esc(line) + "</p>");
   });
   if (box !== null) out.push("<pre>" + esc(box.join("\n")) + "</pre>");
-  return '<div style="max-width:640px">' + out.join("") + "</div>";
+  // Letterhead: logo and contour lines on top, contact line at the bottom.
+  var head = '<img src="https://beoutside.life/brand/letterhead.png" width="640" alt="Be Outside · AI takes the busywork. You take the walk." style="display:block;width:100%;max-width:640px;height:auto;border:0;margin:0 0 22px">';
+  var foot = '<p style="margin:30px 0 0;padding-top:12px;border-top:2px solid #2C3A35;font:13px/1.5 Arial,sans-serif;color:#58625B"><b style="color:#2C3A35">Be Outside LLC</b> · Stu Baggaley · <a href="mailto:stu@beoutside.life" style="color:#58625B">stu@beoutside.life</a> · <a href="https://beoutside.life" style="color:#58625B">beoutside.life</a> · Smithfield, Utah</p>';
+  return '<div style="max-width:640px">' + head + out.join("") + foot + "</div>";
 }
 
 // ── insights across every client ─────────────────────────────
