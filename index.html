@@ -24,6 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/walk.css">
+<link rel="stylesheet" href="/css/fieldguide.css">
 <style>
 /* hero: walk into the photo */
 .hero-walk{position:relative;min-height:clamp(640px,94vh,1000px);display:flex;align-items:center;overflow:hidden}
@@ -80,28 +81,6 @@
 .jlinks p{color:var(--muted);margin-right:auto}
 
 /* proof */
-.proof-wrap{background:var(--deep);color:#E5EBE5}
-.proof-wrap .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(60px,8vw,120px) 0}
-.proof-wrap h2{color:#fff;margin:22px 0 26px}
-.proof-wrap p{font-size:18px;line-height:1.8;color:#D9E1DA;max-width:46ch}
-.proof-wrap p+p{margin-top:16px}
-.shot{position:relative;padding-left:clamp(0px,5vw,70px)}
-.shot-img{width:100%;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);opacity:.92}
-.shot .mock{position:relative;margin:-80px 0 0 calc(-1 * clamp(0px,5vw,70px));width:min(80%,520px)}
-.mock{background:var(--card);color:var(--ink);padding:clamp(24px,3vw,40px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.mock .dots{display:flex;gap:9px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.mock .dots i{width:11px;height:11px;border-radius:50%;background:#CFCFC8}
-.mock .eyebrow{color:#6E776F;font-size:12px;margin-bottom:14px}
-.mock .serif{font-size:clamp(24px,2.4vw,34px);color:var(--forest);margin-bottom:22px;line-height:1.15}
-.mock .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mock .two div{background:var(--sagelt);padding:18px 20px;font-size:15px;color:var(--muted);line-height:1.6}
-.mock .two b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:6px}
-.mock .meter{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
-.mock .meter span{flex:1;height:6px;background:var(--sagelt);border-radius:3px;overflow:hidden}
-.mock .meter span i{display:block;height:100%;width:0;background:var(--sage);transition:width 1.6s ease}
-.mock.on .meter span i{width:72%}
-@media (max-width:900px){.proof-wrap .wrap{grid-template-columns:1fr}}
-@media (max-width:560px){.shot{padding:0}.shot .mock{width:auto;margin:-40px 12px 0}.mock .two{grid-template-columns:1fr}}
 
 
 /* photo band */
@@ -330,11 +309,8 @@
   .hero-walk .btn{background:var(--sand);border-color:var(--sand);color:#141414}.hero-walk .btn:hover{background:#E8D4AE;border-color:#E8D4AE}
   .hero-walk .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
   .who article,.bfy-proof article{border-color:transparent}
-  .mock{background:#262626;border:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
-  .mock .serif,.story-copy .quote,.who.two .who-line,.bfy-steps b,.svc-extra b,.creds b,.thanks{color:var(--head)}
-  .mock .eyebrow{color:var(--muted)}.mock .dots i{background:#444}
+  .story-copy .quote,.who.two .who-line,.bfy-steps b,.svc-extra b,.creds b,.thanks{color:var(--head)}
   .bfy-steps li{border-top-color:rgba(255,255,255,.22)}
-  .proof-wrap{background:#161616}
   .leaf-btn{background:#272727;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 30px -12px rgba(0,0,0,.9)}
   .leaf-btn::after{background:#272727;color:var(--head);border-color:transparent}
 }
@@ -564,13 +540,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <article><p class="k">02</p><h3>Build it with you.</h3><p>Custom tools and workflows designed around how your team already works.</p></article>
       <article><p class="k">03</p><h3>Empower your team.</h3><p>Pilot, pick the best and roll it out with training and ongoing support, so everyone can build and use them.</p></article>
     </div>
-    <p class="eyebrow" style="margin:clamp(48px,6vw,80px) 0 20px">Things I've built</p>
-    <div class="bfy-proof">
-      <article><p class="k">Tool · Classroom</p><h3>Writing feedback tool</h3><p>Students get a clear next step while they can still revise.</p></article>
-      <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
-      <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community app for Utah teachers. Built with AI, live today.</p><a class="tlink" href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
-    </div>
-    <div class="jlinks" style="border-color:rgba(0,0,0,.1)"><p>Have a workflow that should run itself?</p><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></div>
+    <div class="jlinks" style="border-color:rgba(0,0,0,.1)"><p>Want to see what this looks like? <a href="#built" style="color:inherit">Try two of my tools ↓</a></p><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></div>
   </div>
 </section>
 <section class="sec" id="who">
@@ -643,25 +613,89 @@ video.hero-bg{animation:none;object-position:74% 50%}
 </section>
 
 
-<section class="proof-wrap">
+<!-- Field guide: things I've built, as playable specimens. Styled by /css/fieldguide.css, played by /js/fieldguide.js. Without JavaScript the demos stay hidden and the screenshots carry the plates. -->
+<section class="fg" id="built" aria-labelledby="fg-h">
+  <svg class="fg-defs" aria-hidden="true" focusable="false">
+    <filter id="fgw1" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="fgw2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="G" yChannelSelector="R"/></filter>
+    <filter id="fgw3" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
   <div class="wrap">
-    <div>
-      <p class="eyebrow sand">Proof it works</p>
-      <h2>Built with the people who do the work.</h2>
+    <div class="fg-head">
+      <p class="eyebrow">Proof it works</p>
+      <h2 id="fg-h">Built with the people who <em>do the work.</em></h2>
       <p>It started with my sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
-      <p>Same approach for your team. A person stays in charge of every decision.</p>
+      <p>Same approach for your team. A person stays in charge of every decision. <b>Try two of my tools right here.</b></p>
     </div>
-    <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
-    <div class="mock" id="mock" aria-hidden="true">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <p class="eyebrow">Student writing feedback · Revision guide</p>
-      <p class="serif">Your next draft can go further.</p>
-      <div class="two">
-        <div><b>What's working</b>Your opening gives the reader a clear place and moment.</div>
-        <div><b>Try this next</b>Add one detail that helps us picture the scene.</div>
+
+    <article class="fg-plate" aria-labelledby="fg-write-h">
+      <div class="fg-meta">
+        <p class="fg-no">Specimen 01</p>
+        <h3 id="fg-write-h">Writing revision tool</h3>
+        <dl class="fg-tags"><dt>Habitat</dt><dd>Grades 3–8 writing</dd><dt>Built with</dt><dd>My sixth graders</dd></dl>
+        <p>Students paste a draft and get a score out of 24 across six skills, plus one clear next step. Short revision lessons use the student's own sentences as the practice. Nothing is saved or sent, and no names are used.</p>
+        <p><b>How it grew:</b> I scored student pieces alongside the tool, line by line, and tuned it until it closely matched how trained state test scorers grade.</p>
+        <figure class="fg-real"><img src="images/writing-tool-dashboard.webp" alt="The real writing revision tool: a draft about the San Juan River scored 16 out of 24 across six writing skills" width="1600" height="809" loading="lazy"><figcaption>The real tool</figcaption></figure>
       </div>
-      <div class="meter">Draft 2<span><i></i></span>Draft 3</div>
-    </div></div>
+      <div class="fg-demo" data-demo="write" hidden>
+        <p class="fg-k">Grade 6 · Informational · Draft 1</p>
+        <div class="fw-grid">
+          <p class="fw-para" aria-live="polite"></p>
+          <div class="fw-score">
+            <div class="fw-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#ECE5D5" stroke-width="10"/><circle class="fw-ring" cx="60" cy="60" r="48" fill="none" stroke="url(#fwg)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" filter="url(#fgw3)"/><defs><linearGradient id="fwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D49B33"/><stop offset="1" stop-color="#4A988A"/></linearGradient></defs></svg><div><span class="fw-num" aria-live="polite">16</span><span class="fw-of">of 24</span></div></div>
+            <div class="fw-rows"></div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <p class="fw-skill"></p>
+          <p class="fw-q"></p>
+          <div class="fw-opts"></div>
+          <p class="fw-fb" aria-live="polite"></p>
+        </div>
+        <p class="fg-note">A short demo with the tool's own sample paragraph. The scoring here is scripted; the real tool scores any draft.</p>
+      </div>
+    </article>
+
+    <article class="fg-plate fg-flip" aria-labelledby="fg-birds-h">
+      <div class="fg-meta">
+        <p class="fg-no">Specimen 02</p>
+        <h3 id="fg-birds-h">Number Birds</h3>
+        <dl class="fg-tags"><dt>Habitat</dt><dd>K–4 math, Utah Core</dd><dt>Field notes</dt><dd>Progress saves on each device</dd></dl>
+        <p>A field journal for taking numbers apart and putting them back together. Kids solve bird problems with seeds, nests, twigs, ten-frames and number lines, then try them with numbers only.</p>
+        <p><b>The twist:</b> there's never just one answer. Every new way a kid finds hatches a bird for the class field guide, so flexible thinking is what wins.</p>
+        <figure class="fg-real"><img src="images/number-birds-nest.webp" alt="The real Number Birds game: how many ways can you split 6 seeds between the nests?" width="1200" height="906" loading="lazy"><figcaption>The real game</figcaption></figure>
+        <a class="fg-link" href="/number-birds/" target="_blank" rel="noopener">Play the full game <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="fg-demo" data-demo="birds" hidden>
+        <p class="fg-k">Kindergarten · Utah Core K.OA.3</p>
+        <p class="nb-q">How many ways can you split <em>6 seeds</em> between the nests?</p>
+        <p class="nb-hint">Tap a seed to move it to the other nest. Then log your way.</p>
+        <svg class="nb-branch" viewBox="0 0 600 120" aria-hidden="true"></svg>
+        <div class="nb-yard">
+          <div class="nb-nest"><span>Left nest</span></div>
+          <p class="nb-eq" aria-live="polite"></p>
+          <div class="nb-nest"><span>Right nest</span></div>
+        </div>
+        <div class="nb-row">
+          <button class="fg-btn nb-log" type="button">Log my way</button>
+          <span class="nb-count"></span>
+        </div>
+        <p class="nb-fb" aria-live="polite"></p>
+        <div class="nb-more" hidden>
+          <a class="fg-btn" href="/number-birds/" target="_blank" rel="noopener">Play the full game <span aria-hidden="true">↗</span></a>
+          <button class="fg-btn ghost nb-again" type="button">Play again</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="fg-more">
+      <p class="eyebrow">More from the field</p>
+      <div class="fg-more-grid">
+        <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>Utah teachers share what's working in their classrooms, organized around learning teams. Built with AI, live today.</p><a href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
+        <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment</h3><p>Checks every course against the Utah Core and finds the weaker spots. A colleague now uses it too.</p></article>
+        <article><p class="k">Reading · Classroom</p><h3>Reading passages</h3><p>Written to students' data, including grade-level texts that practice the phonics skills being taught.</p></article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -875,8 +909,6 @@ f.addEventListener("submit",async e=>{e.preventDefault();
   try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.style.display="none";document.getElementById("thanks").style.display="block"}
   catch(err){document.getElementById("thanks").textContent="That didn't send. Please email stu@beoutside.life.";document.getElementById("thanks").style.display="block"}});
 
-const mock=document.getElementById("mock");
-if("IntersectionObserver" in window){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){mock.classList.add("on");o.disconnect()}})},{threshold:.4}).observe(mock)}else mock.classList.add("on");
 
 
 const W=[...document.querySelectorAll(".wstep")],WP=[...document.querySelectorAll(".walk-photos img")];
@@ -942,5 +974,6 @@ document.querySelectorAll('video.loopvid').forEach(function(v){if(reduce||slow){
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.15}).observe(v)}else v.play()})})();
 </script>
 <script src="/js/walk.js" defer></script>
+<script src="/js/fieldguide.js" defer></script>
 </body>
 </html>
