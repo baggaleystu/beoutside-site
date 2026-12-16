@@ -69,6 +69,7 @@ function build(){
  paintWood();paintCards();paintFire();fitCards();paintIntro();
  hiker.style.left=(HX*W-(mobile?23:28))+"px";hiker.style.top=(trailY-(mobile?70:86))+"px";
  buildMap();built=true;update(true);
+ if(pending!=null){var g=pending;pending=null;goTo(g,true)}
 }
 function addLayer(id,f,top,h){var L=Q(id),w=(camMax*f+1.25)*W,c=mkCanvas(w,h,dpr);c[0].style.top=top+"px";L.appendChild(c[0]);L.style.width=w+"px";return{ctx:c[1],w:w,h:h,top:top}}
 
@@ -132,7 +133,7 @@ function paintFire(){[].forEach.call(fire.querySelectorAll("canvas"),function(c)
  fire.appendChild(logs[0])}
 function fitCards(){var head=bar.offsetHeight;signEls.forEach(function(sg){var c=sg.querySelector(".wk-card");if(!c)return;c.style.removeProperty("--fit");
  var below=sg.offsetHeight-c.offsetHeight-14,room=H-signY-below-head-24-14;if(c.offsetHeight>room)c.style.setProperty("--fit",Math.max(.6,room/c.offsetHeight).toFixed(3))})}
-function paintIntro(){var ow=intro.querySelector(".wk-iwash");if(ow)ow.remove();var w=intro.offsetWidth,h=intro.offsetHeight,m=90,c=mkCanvas(w+m*2,h+m*2,1),x=c[1],r=R,big=Math.max(w,h)/2;R=rng(21);
+function paintIntro(){if(!intro.offsetWidth)return;var ow=intro.querySelector(".wk-iwash");if(ow)ow.remove();var w=intro.offsetWidth,h=intro.offsetHeight,m=90,c=mkCanvas(w+m*2,h+m*2,1),x=c[1],r=R,big=Math.max(w,h)/2;R=rng(21);
  blob(x,m+w/2,m+h/2,big,"#FBF7EC",{layers:26,alpha:.055,v:.3,sx:(w/2+50)/big,sy:(h/2+40)/big,edge:false});
  blob(x,m+w*.45,m+h*.5,big,"#FFFDF6",{layers:12,alpha:.05,v:.25,sx:(w/2+10)/big,sy:(h/2)/big,edge:false});R=r;
  c[0].className="wk-iwash";c[0].style.cssText+=";position:absolute;left:"+(-m)+"px;top:"+(-m)+"px;z-index:-1;pointer-events:none";intro.insertBefore(c[0],intro.firstChild)}
@@ -170,9 +171,14 @@ function update(force){ticking=false;if(!built)return;
  stations.forEach(function(st,i){var b=map.querySelector('[data-go="'+i+'"]');b.classList.toggle("passed",cam>=st.cam-.02);b.classList.toggle("here",i===here)});
 }
 addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){update()})}},{passive:true});
-root.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(!t||!built)return;e.preventDefault();var p=plateaus[Math.min(+t.dataset.go,plateaus.length-1)],top=root.getBoundingClientRect().top+scrollY;
- scrollTo({top:top+p.a+(p.b-p.a)*.35,behavior:reduce?"auto":"smooth"})});
-var rt;addEventListener("resize",function(){if(!built||(document.documentElement.clientWidth===lastW&&Math.abs(innerHeight-lastH)<140))return;clearTimeout(rt);rt=setTimeout(build,250)});
+/* walking to a signpost: the trail map, and links anywhere on the page such as the menu's #walk-how */
+var STOPS={"walk-what":1,"walk-who":2,"walk-how":3,"walk-why":8,"walk-camp":9},pending=null;
+function goTo(i,instant){if(!built){pending=i;start();return}var p=plateaus[Math.min(i,plateaus.length-1)],top=root.getBoundingClientRect().top+scrollY;
+ scrollTo({top:top+p.a+(p.b-p.a)*.35,behavior:reduce||instant?"auto":"smooth"})}
+root.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(!t)return;e.preventDefault();goTo(+t.dataset.go)});
+document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#walk-"]');if(!a)return;var k=STOPS[a.getAttribute("href").slice(1)];if(k==null)return;e.preventDefault();goTo(k)});
+if(STOPS[location.hash.slice(1)]!=null)pending=STOPS[location.hash.slice(1)];
+var rt;addEventListener("resize",function(){if(!built||!root.offsetWidth||(document.documentElement.clientWidth===lastW&&Math.abs(innerHeight-lastH)<140))return;clearTimeout(rt);rt=setTimeout(function(){if(root.offsetWidth)build()},250)});
 
 /* paint once the page has settled, or sooner if the visitor is heading for the walk */
 var started=false;
@@ -180,6 +186,7 @@ function start(){if(started)return;started=true;var go=function(){build();setTim
  if(document.fonts&&document.fonts.ready)Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,2000)})]).then(go);else go()}
 /* size the section straight away so the page below doesn't jump when the painting finishes */
 (function(){var h=innerHeight;stage.style.height=h+"px";root.style.height=(h*17)+"px"})();
+if(pending!=null)start();
 if("IntersectionObserver" in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){start();o.disconnect()}},{rootMargin:"100% 0px"}).observe(root);
 addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(start,{timeout:1500})});
 })();
