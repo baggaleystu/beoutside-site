@@ -12,8 +12,8 @@ window.SPOTS = {
   notice:   { year: "moose-pond" },
   wonder:   { year: "lake-stars", spring: "lake-below-cliff" },
   sketch:   { year: "rabbitbrush-tetons", spring: "sunlit-cottonwood" },
-  // trail photos only
-  fieldTest:{ year: "mt-naomi-hike", winter: "ski-trail", spring: "alpine-lake-blue", summer: "mt-naomi-hike", fall: "snowy-canyon-trail" },
+  // Field test: trail photos only, where the trail is clearly the subject
+  fieldTest:{ year: "mt-naomi-hike", winter: "ski-trail" },  // a photo where the trail is the subject, in every season
   publish:  { year: "teton-alpenglow" }
 };
 (function () {
