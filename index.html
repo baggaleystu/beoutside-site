@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/demos.css">
+<link rel="stylesheet" href="/css/fieldguide.css">
 <style>
 /* hero: walk into the photo */
 .hero-walk{position:relative;min-height:clamp(640px,94vh,1000px);display:flex;align-items:center;overflow:hidden}
@@ -322,23 +322,15 @@
 /* Video loops: still image first, play when on screen, never for reduced motion */
 video.hero-bg{animation:none;object-position:74% 50%}
 /* Things I've built: proof card inside the writing tab */
-.ti-lead{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
-.ti-proof{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,48px);align-items:start;margin-top:clamp(18px,3vw,32px);padding:clamp(28px,4vw,56px);background:var(--deep);border-radius:14px}
-.ti-proof>div:first-child .k{color:var(--sand)}
-.ti-proof h3{color:#fff}
-.ti-proof>div:first-child p{font-size:17px;line-height:1.75;color:#D9E1DA}
-.ti-proof>div:first-child p+p{margin-top:12px}
-.ti-real{margin:22px 0 0}
-.ti-real img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12);border-radius:4px}
-.ti-real figcaption{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#A9B8AC;margin-top:8px}
-.ti-proof .fg-demo{margin-top:14px}
 /* the live demo replaces the screenshot once it runs */
-.fg-demo:not([hidden])+.ti-shot{display:none}
-.built-more{margin-top:clamp(28px,4vw,48px)}
-@media (max-width:900px){.ti-proof{grid-template-columns:1fr}}
 /* Pro-human: five promises */
-.prom5{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:1200px){.prom5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pband{margin:0;height:clamp(200px,34vw,420px);overflow:hidden}
+.pband img{display:block;width:100%;height:100%;object-fit:cover}
+.plain{margin-top:clamp(32px,4vw,48px);border:1px solid rgba(255,255,255,.18);padding:clamp(20px,2.6vw,30px);max-width:880px}
+.plain h3{color:#fff;font-size:clamp(21px,2vw,26px);margin-bottom:12px}
+.plain p{color:#D3DCD5;font-size:16px;line-height:1.65}
+.plain p+p{margin-top:8px}
+.plain b{color:var(--sand);font-weight:600}
 /* Mini Time Audit */
 .mini{max-width:900px}
 .mini-form{display:grid;gap:26px;background:var(--card);border:1px solid var(--line);padding:clamp(22px,3.4vw,44px)}
@@ -365,7 +357,6 @@ video.hero-bg{animation:none;object-position:74% 50%}
 .mini-snap b{color:var(--ink)}
 @media (max-width:620px){.mini-form .row{grid-template-columns:1fr}}
 @media (prefers-color-scheme:dark){
-  html:not(.light-only) .ti-proof{background:#161616}
   html:not(.light-only) .chips span{background:#1c1c1c;border-color:rgba(255,255,255,.25)}
   html:not(.light-only) .chips input:checked+span{background:var(--sand);border-color:var(--sand);color:#141414}
   html:not(.light-only) .mini-form legend,html:not(.light-only) .mini-form .q span,html:not(.light-only) .mini-snap .big{color:var(--head)}
@@ -476,11 +467,12 @@ video.hero-bg{animation:none;object-position:74% 50%}
         <p class="eyebrow">Businesses</p>
         <p class="who-line">Workflows that give your team hours back each week.</p>
         <ul>
-          <li>Client follow-ups, quotes and proposals</li>
-          <li>Messy notes and spreadsheets turned into weekly reports</li>
-          <li>Onboarding guides and how-tos for new staff</li>
-          <li>Sales, scheduling or inventory summaries</li>
-          <li>Social media posts drafted, scheduled and repurposed from work you already do</li>
+          <li>Reports pulled from several systems into one weekly summary</li>
+          <li>Call notes turned into proposals and quotes</li>
+          <li>Payroll and scheduling prep</li>
+          <li>Month-end numbers and reconciliation checks</li>
+          <li>Client follow-ups and onboarding guides for new staff</li>
+          <li>Social media posts drafted from work you already do</li>
         </ul>
       </article>
     </div>
@@ -493,22 +485,59 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 
-<section class="sec" id="built">
+<figure class="pband" aria-hidden="true"><img src="images/teton-barn-snow.webp" alt="" loading="lazy" width="1600" height="1200"></figure>
+
+<section class="fg" id="built" aria-labelledby="fg-h">
   <svg class="fg-defs" aria-hidden="true" focusable="false">
     <filter id="fgw1" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="fgw2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="G" yChannelSelector="R"/></filter>
     <filter id="fgw3" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
   </svg>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="fg-head">
       <p class="eyebrow">Things I've built</p>
-      <h2>Tools built with <em>the people who use them.</em></h2>
+      <h2 id="fg-h">Tools built with <em>the people who use them.</em></h2>
+      <p>Try two of them right here.</p>
     </div>
-<div class="tryit" id="tryit">
-  <p class="ti-lead">Try two of them</p>
-  <div class="ti-tabs" role="tablist" aria-label="Demos"><button type="button" role="tab" aria-selected="true" data-ti="birds">Number Birds</button><button type="button" role="tab" aria-selected="false" data-ti="write">Writing feedback</button></div>
-  <div class="ti-pane" data-pane="birds" role="tabpanel">
-    <div class="fg-demo" data-demo="birds" hidden>
+
+    <article class="fg-plate" aria-labelledby="fg-write-h">
+      <div class="fg-meta">
+        <p class="fg-no">Specimen 01</p>
+        <h3 id="fg-write-h">Writing revision tool</h3>
+        <dl class="fg-tags"><dt>Habitat</dt><dd>Grades 3–8 writing</dd><dt>Built with</dt><dd>My sixth graders</dd></dl>
+        <p>Students paste a draft and get a score out of 24 across six skills, plus one clear next step. Short revision lessons use the student's own sentences as the practice. Nothing is saved or sent, and no names are used.</p>
+        <p><b>How it grew:</b> I scored student pieces alongside the tool, line by line, and tuned it until it closely matched how trained state test scorers grade.</p>
+        <figure class="fg-real"><img src="images/writing-tool-dashboard.webp" alt="The real writing revision tool: a draft about the San Juan River scored 16 out of 24 across six writing skills" width="1600" height="809" loading="lazy"><figcaption>The real tool</figcaption></figure>
+      </div>
+      <div class="fg-demo" data-demo="write" hidden>
+        <p class="fg-k">Grade 6 · Informational · Draft 1</p>
+        <div class="fw-grid">
+          <p class="fw-para" aria-live="polite"></p>
+          <div class="fw-score">
+            <div class="fw-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#ECE5D5" stroke-width="10"/><circle class="fw-ring" cx="60" cy="60" r="48" fill="none" stroke="url(#fwg)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" filter="url(#fgw3)"/><defs><linearGradient id="fwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D49B33"/><stop offset="1" stop-color="#4A988A"/></linearGradient></defs></svg><div><span class="fw-num" aria-live="polite">16</span><span class="fw-of">of 24</span></div></div>
+            <div class="fw-rows"></div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <p class="fw-skill"></p>
+          <p class="fw-q"></p>
+          <div class="fw-opts"></div>
+          <p class="fw-fb" aria-live="polite"></p>
+        </div>
+        <p class="fg-note">A short demo with the tool's own sample paragraph. The scoring here is scripted; the real tool scores any draft.</p>
+      </div>
+    </article>
+
+    <article class="fg-plate fg-flip" aria-labelledby="fg-birds-h">
+      <div class="fg-meta">
+        <p class="fg-no">Specimen 02</p>
+        <h3 id="fg-birds-h">Number Birds</h3>
+        <dl class="fg-tags"><dt>Habitat</dt><dd>K–4 math, Utah Core</dd><dt>Field notes</dt><dd>Progress saves on each device</dd></dl>
+        <p>A nature-journal math game. Kids take numbers apart with twigs, sketches and number paths while local birds coach them. Help unlocks only after they try, and new strategies kids invent hatch a bird named after them. Aligned to the Utah Core.</p>
+        <figure class="fg-real"><img src="images/number-birds-nest.webp" alt="The real Number Birds game: how many ways can you split 6 seeds between the nests?" width="1200" height="906" loading="lazy"><figcaption>The real game</figcaption></figure>
+        <a class="fg-link" href="/number-birds/" target="_blank" rel="noopener">Play the full game <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="fg-demo" data-demo="birds" hidden>
         <p class="fg-k">Kindergarten · Utah Core K.OA.3</p>
         <p class="nb-q">How many ways can you split <em>6 seeds</em> between the nests?</p>
         <p class="nb-hint">Tap a seed to move it to the other nest. Then log your way.</p>
@@ -528,64 +557,15 @@ video.hero-bg{animation:none;object-position:74% 50%}
           <button class="fg-btn ghost nb-again" type="button">Play again</button>
         </div>
       </div>
-    <a class="ti-shot" href="/number-birds/"><img src="images/number-birds.webp" alt="Number Birds: a watercolor math game with a whiteboard, a bird story problem and painted birds" loading="lazy" width="960" height="608"></a>
-    <div><p class="k">Game · K–4 math</p><h3>Number Birds</h3><p>A nature-journal math game. Kids take numbers apart with twigs, sketches and number paths while local birds coach them. Help unlocks only after they try, and new strategies kids invent hatch a bird named after them. Aligned to the Utah Core.</p><a class="btn" href="/number-birds/">Play Number Birds <span class="arr">→</span></a></div>
-  </div>
-  <div class="ti-pane" data-pane="write" role="tabpanel" hidden>
-    <div><p class="k">Tool · Classroom</p><h3>One clear next step</h3><p>Type a few sentences from a story. The tool names what's working and gives one thing to try in the next draft. This is a small demo of the full writing feedback tool.</p></div>
-    <div class="ti-write"><label for="tiText">A few sentences</label><textarea id="tiText" rows="5">we walked down to the river. it was cold. we got in the raft and it was fun. then we saw a big bird.</textarea><button class="btn" id="tiGo" type="button">Get feedback <span class="arr">→</span></button><div class="ti-out" id="tiOut" aria-live="polite"></div></div>
-    <div class="ti-proof">
-      <div><p class="k">Proof it works</p><h3>Built with the people who do the work.</h3><p>It started with my sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
-      <p>Same approach for your team. A person stays in charge of every decision.</p><figure class="ti-real"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy"><figcaption>The real tool</figcaption></figure></div>
-      <div class="fg-demo" data-demo="write" hidden>
-        <p class="fg-k">Grade 6 · Informational · Draft 1</p>
-        <div class="fw-grid">
-          <p class="fw-para" aria-live="polite"></p>
-          <div class="fw-score">
-            <div class="fw-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#ECE5D5" stroke-width="10"/><circle class="fw-ring" cx="60" cy="60" r="48" fill="none" stroke="url(#fwg)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" filter="url(#fgw3)"/><defs><linearGradient id="fwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D49B33"/><stop offset="1" stop-color="#4A988A"/></linearGradient></defs></svg><div><span class="fw-num" aria-live="polite">16</span><span class="fw-of">of 24</span></div></div>
-            <div class="fw-rows"></div>
-          </div>
-        </div>
-        <div class="fw-step">
-          <p class="fw-skill"></p>
-          <p class="fw-q"></p>
-          <div class="fw-opts"></div>
-          <p class="fw-fb" aria-live="polite"></p>
-        </div>
-        <p class="fg-note">A short demo with the tool's own sample paragraph. The scoring here is scripted; the real tool scores any draft.</p>
+    </article>
+
+    <div class="fg-more">
+      <p class="eyebrow">More from the field</p>
+      <div class="fg-more-grid">
+        <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
+        <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community app for Utah teachers. Built with AI, live today.</p><a href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
+        <!-- Room for one business example card. Stu will add a real one: <article><p class="k">Workflow · Business</p><h3>…</h3><p>…</p></article> -->
       </div>
-    </div>
-  </div>
-</div>
-<script>
-{const T=document.getElementById('tryit');T.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{T.querySelectorAll('[data-ti]').forEach(x=>x.setAttribute('aria-selected',x===b));T.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.ti)});
- const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const SENSE=['cold','warm','hot','icy','loud','quiet','soft','rough','smooth','bright','dark','sparkl','smell','stink','sweet','salty','splash','crunch','buzz','roar','whisper','shiver','glow','wet','muddy','sticky'];
- const VAGUE=['fun','good','nice','big','bad','cool','stuff','things','awesome','great','very'];
- document.getElementById('tiGo').onclick=()=>{const raw=document.getElementById('tiText').value.trim(),out=document.getElementById('tiOut');
-  if(raw.split(/\s+/).length<6){out.innerHTML='<div><b>Try this next</b>Write at least two sentences so there is something to look at.</div>';return}
-  const sents=raw.match(/[^.!?]+[.!?]*/g).map(x=>x.trim()).filter(Boolean),words=raw.toLowerCase().match(/[a-z']+/g)||[];
-  const good=[],next=[];
-  const sense=words.find(w=>SENSE.some(s=>w.startsWith(s)));if(sense)good.push(`You use your senses ("${sense}"). Readers can feel the scene.`);
-  if(sents.length>=3)good.push('Your events come in order, so the reader can follow along.');
-  const talk=/["“”]/.test(raw);if(talk)good.push('Dialogue brings your characters to life.');
-  if(/\b(suddenly|then|after|finally|later|when)\b/i.test(raw))good.push('Time words help the reader move through the story.');
-  if(!good.length)good.push('You have a story started. That is the hardest part.');
-  const low=sents.filter(x=>/^[a-z]/.test(x)).length,noEnd=sents.filter(x=>!/[.!?]["”]?$/.test(x)).length;
-  const vague=words.find(w=>VAGUE.includes(w));const starts={};sents.forEach(x=>{const w=(x.match(/[A-Za-z']+/)||[''])[0].toLowerCase();starts[w]=(starts[w]||0)+1});const rep=Object.entries(starts).find(([w,n])=>w&&n>=2);
-  if(low)next.push(`${low} sentence${low>1?'s start':' starts'} with a lowercase letter. Give each sentence a capital to start.`);
-  else if(noEnd)next.push('End every sentence with a period, question mark or exclamation point.');
-  else if(vague)next.push(`Swap "${vague}" for words that show what you mean. What did it look, sound or feel like?`);
-  else if(rep)next.push(`${rep[1]} sentences start with "${rep[0]}". Try starting one a new way.`);
-  else if(!sense)next.push('Add one detail that helps us picture the scene: a sound, a smell or a feeling.');
-  else if(!talk)next.push('Add a line of dialogue so we can hear one of your characters.');
-  else next.push('Add a sentence that shows how someone felt, so the reader feels it too.');
-  out.innerHTML=`<div><b>What's working</b>${esc(good[0])}</div><div><b>Try this next</b>${esc(next[0])}</div>`};}
-</script>
-    <div class="bfy-proof built-more">
-      <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
-      <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community app for Utah teachers. Built with AI, live today.</p><a class="tlink" href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
-      <!-- Room for one business example card. Stu will add a real one: <article><p class="k">Workflow · Business</p><h3>…</h3><p>…</p></article> -->
     </div>
   </div>
 </section>
@@ -626,6 +606,8 @@ video.hero-bg{animation:none;object-position:74% 50%}
   </div>
 </section>
 
+<figure class="pband" aria-hidden="true"><img src="images/ski-trail.webp" alt="" loading="lazy" width="1600" height="1200"></figure>
+
 <section class="sec" id="pricing">
   <div class="wrap">
     <div class="sec-head">
@@ -654,13 +636,20 @@ video.hero-bg{animation:none;object-position:74% 50%}
     <div class="sec-head">
       <h2>Pro-human by design. <em>Private by default.</em></h2>
     </div>
-    <ol class="prom prom5">
+    <ol class="prom">
       <li><b>People decide.</b><span>AI drafts and suggests. Teachers and leaders make every grade and every high-stakes decision, as Utah law requires.</span></li>
       <li><b>Built inside your systems.</b><span>We build with what you already have: the Google, Microsoft, Canvas or AI tools your school, district or company already approves and manages. No new vendor to vet.</span></li>
       <li><b>Your tools stay yours.</b><span>Tools live in your accounts, under your own IT. If I step away, nothing breaks and nothing leaves.</span></li>
       <li><b>Student data never comes to Be Outside.</b><span>We design with sample or de-identified data. Real student information stays under your district's existing Utah Student Data Privacy Agreements and Utah Code 53E-9. Your tech team reviews the plan before anything reaches students.</span></li>
       <li><b>Less screen time, not more.</b><span>We start with tools for teachers, so learning stays hands-on and outside.</span></li>
+      <li><b>Open about AI.</b><span>We help you decide when and how to tell students, families or customers that AI helped.</span></li>
     </ol>
+    <div class="plain">
+      <h3>Plain answers for business owners</h3>
+      <p><b>What can the AI see?</b> Only what you choose to give it, inside the accounts you already use.</p>
+      <p><b>Does my data train the AI?</b> We use your tool's business settings and check this together before we start.</p>
+      <p><b>Who checks before anything goes out?</b> A person on your team, every time.</p>
+    </div>
     <p class="prom-note">Aligned with the values of <a href="https://prohumanai.utah.gov/" target="_blank" rel="noopener">Utah's Pro-Human AI Initiative</a>.</p>
   </div>
 </section>
@@ -668,6 +657,8 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 
+
+<figure class="pband" aria-hidden="true"><img src="images/film-hawthorn-sky.webp" alt="" loading="lazy" width="1600" height="1200"></figure>
 
 <section class="sec" id="about">
   <div class="wrap about">
