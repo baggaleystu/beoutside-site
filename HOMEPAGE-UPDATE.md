@@ -166,7 +166,7 @@ Keep the credentials list as is.
 
 ## 8. Closing
 
-"Don't wait for summer vacation" should appear only here as a headline (it can stay in the logo/footer). Use:
+Use the closing from section 10 (the summer vacation line is retired):
 
 > **Don't wait for summer vacation.**
 > The tools you build give you time back every week, to teach better, lead better and take care of yourself.
@@ -178,11 +178,15 @@ Remove the longer "Don't wait for summer vacation to feel like yourself again…
 
 ## 10. Taglines and seasonal photos
 
-**Taglines** (Stu wants these kept and placed on purpose):
-- **Don't wait for summer vacation.** Brand line: logo/footer and the closing headline.
-- **AI takes the busywork. You take the walk.** A short full-width band right after the trail, as its payoff. Use a seasonal photo behind it.
-- **Work smarter, not harder, and not alone.** One line under the "What I do" heading (Teach. Build. Empower.).
-- In the closing, after the "Don't wait for summer vacation" headline and before the button, add: *You shouldn't have to work through your vacations to catch up. The time is already in your week.*
+**Stu retired "Don't wait for summer vacation" (Dec 16).** Remove it from the whole site: homepage, `session/`, header/brand area, footer, page `<title>` and meta/share descriptions, and the breathing overlay if it appears there. The keynote listed in prices is the only exception until Stu renames it; leave its title alone.
+
+**Taglines now:**
+- **Main tagline: AI takes the busywork. You take the walk.** Use it wherever the old line was in the header/brand area and footer, in the page `<title>`/meta description, and as a short full-width band right after the trail with a seasonal photo behind it.
+- **Support line: Work smarter, not harder, and not alone.** One line under the "What I do" heading (Teach. Build. Empower.).
+- **Closing** (replaces section 8's headline):
+  > **The time is already in your week.**
+  > You shouldn't have to work through your vacations to catch up. The tools you build give you time back every week, to teach better, lead better and take care of yourself.
+  > [Book a free 30-minute call →]
 
 **Seasonal photos:**
 - Group site photos into sets: winter (Dec–Feb), spring (Mar–May), summer (Jun–Aug), fall (Sep–Nov).
