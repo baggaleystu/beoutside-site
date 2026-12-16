@@ -28,7 +28,7 @@ window.ALT = {
   "film-hawthorn-sky": "White hawthorn blossoms against a deep blue sky",
   "film-petunias-pansies": "Purple and yellow wildflowers in bloom",
   "film-san-juan-kayaks": "Kayaks on a riverbank below red cliffs",
-  "kayak-sunset": "A kayak on a still lake at a pink sunset",
+  "kayak-sunset": "A still lake at a pink sunset",
   "lake-below-cliff": "A lake below a forested cliff",
   "mt-naomi-hike": "Hikers on a trail through a mountain meadow",
   "mt-naomi-trail": "A rocky peak above pines under a blue sky",
