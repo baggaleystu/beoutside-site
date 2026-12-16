@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/demos.css">
 <style>
 /* hero: walk into the photo */
 .hero-walk{position:relative;min-height:clamp(640px,94vh,1000px);display:flex;align-items:center;overflow:hidden}
@@ -347,6 +348,10 @@ video.hero-bg{animation:none;object-position:74% 50%}
 .ti-proof p{font-size:17px;line-height:1.75;color:#D9E1DA}
 .ti-proof p+p{margin-top:12px}
 .ti-proof .shot .mock{width:min(88%,500px)}
+.ti-climb{grid-column:1/-1;margin-top:clamp(18px,3vw,32px);padding-top:clamp(18px,3vw,32px);border-top:1px solid var(--line)}
+.ti-climb .fg-demo{margin-top:22px}
+/* the live demo replaces the screenshot once it runs */
+.fg-demo:not([hidden])+.ti-shot{display:none}
 .built-more{margin-top:clamp(28px,4vw,48px)}
 @media (max-width:900px){.ti-proof{grid-template-columns:1fr}}
 /* Pro-human: five promises */
@@ -507,6 +512,11 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 <section class="sec" id="built">
+  <svg class="fg-defs" aria-hidden="true" focusable="false">
+    <filter id="fgw1" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="fgw2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="G" yChannelSelector="R"/></filter>
+    <filter id="fgw3" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Things I've built</p>
@@ -516,12 +526,53 @@ video.hero-bg{animation:none;object-position:74% 50%}
   <p class="ti-lead">Try two of them</p>
   <div class="ti-tabs" role="tablist" aria-label="Demos"><button type="button" role="tab" aria-selected="true" data-ti="birds">Number Birds</button><button type="button" role="tab" aria-selected="false" data-ti="write">Writing feedback</button></div>
   <div class="ti-pane" data-pane="birds" role="tabpanel">
+    <div class="fg-demo" data-demo="birds" hidden>
+        <p class="fg-k">Kindergarten · Utah Core K.OA.3</p>
+        <p class="nb-q">How many ways can you split <em>6 seeds</em> between the nests?</p>
+        <p class="nb-hint">Tap a seed to move it to the other nest. Then log your way.</p>
+        <svg class="nb-branch" viewBox="0 0 600 120" aria-hidden="true"></svg>
+        <div class="nb-yard">
+          <div class="nb-nest"><span>Left nest</span></div>
+          <p class="nb-eq" aria-live="polite"></p>
+          <div class="nb-nest"><span>Right nest</span></div>
+        </div>
+        <div class="nb-row">
+          <button class="fg-btn nb-log" type="button">Log my way</button>
+          <span class="nb-count"></span>
+        </div>
+        <p class="nb-fb" aria-live="polite"></p>
+        <div class="nb-more" hidden>
+          <a class="fg-btn" href="/number-birds/" target="_blank" rel="noopener">Play the full game <span aria-hidden="true">↗</span></a>
+          <button class="fg-btn ghost nb-again" type="button">Play again</button>
+        </div>
+      </div>
     <a class="ti-shot" href="/number-birds/"><img src="images/number-birds.webp" alt="Number Birds: a watercolor math game with a whiteboard, a bird story problem and painted birds" loading="lazy" width="960" height="608"></a>
     <div><p class="k">Game · K–4 math</p><h3>Number Birds</h3><p>A nature-journal math game. Kids take numbers apart with twigs, sketches and number paths while local birds coach them. Help unlocks only after they try, and new strategies kids invent hatch a bird named after them. Aligned to the Utah Core.</p><a class="btn" href="/number-birds/">Play Number Birds <span class="arr">→</span></a></div>
   </div>
   <div class="ti-pane" data-pane="write" role="tabpanel" hidden>
     <div><p class="k">Tool · Classroom</p><h3>One clear next step</h3><p>Type a few sentences from a story. The tool names what's working and gives one thing to try in the next draft. This is a small demo of the full writing feedback tool.</p></div>
     <div class="ti-write"><label for="tiText">A few sentences</label><textarea id="tiText" rows="5">we walked down to the river. it was cold. we got in the raft and it was fun. then we saw a big bird.</textarea><button class="btn" id="tiGo" type="button">Get feedback <span class="arr">→</span></button><div class="ti-out" id="tiOut" aria-live="polite"></div></div>
+    <div class="ti-climb">
+      <p class="k">Tool · Classroom</p><h3>Watch a draft climb</h3>
+      <p>The full tool scores a draft out of 24 across six skills. Pick the best revision for each next step and watch the score go up.</p>
+      <div class="fg-demo" data-demo="write" hidden>
+        <p class="fg-k">Grade 6 · Informational · Draft 1</p>
+        <div class="fw-grid">
+          <p class="fw-para" aria-live="polite"></p>
+          <div class="fw-score">
+            <div class="fw-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#ECE5D5" stroke-width="10"/><circle class="fw-ring" cx="60" cy="60" r="48" fill="none" stroke="url(#fwg)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" filter="url(#fgw3)"/><defs><linearGradient id="fwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D49B33"/><stop offset="1" stop-color="#4A988A"/></linearGradient></defs></svg><div><span class="fw-num" aria-live="polite">16</span><span class="fw-of">of 24</span></div></div>
+            <div class="fw-rows"></div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <p class="fw-skill"></p>
+          <p class="fw-q"></p>
+          <div class="fw-opts"></div>
+          <p class="fw-fb" aria-live="polite"></p>
+        </div>
+        <p class="fg-note">A short demo with the tool's own sample paragraph. The scoring here is scripted; the real tool scores any draft.</p>
+      </div>
+    </div>
     <div class="ti-proof">
       <div><p class="k">Proof it works</p><h3>Built with the people who do the work.</h3><p>It started with my sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
       <p>Same approach for your team. A person stays in charge of every decision.</p></div>
@@ -768,6 +819,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
 </div>
 
 
+<script src="/js/fieldguide.js" defer></script>
 <script src="/pricing.js"></script>
 <script>
 // Pricing, from /pricing.js. Founding prices sit beside the standard price, never as a crossed-out "was" price.
