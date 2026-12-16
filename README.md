@@ -7,6 +7,7 @@ The website for Be Outside LLC. Netlify publishes the `main` branch to beoutside
 - `index.html`: the homepage (text, styles and a little script). Shared styles are in `css/site.css`.
 - `pricing.js`: every price, used by the homepage Pricing section and the client session. Edit prices and the founding client offer here. Update `founding.spotsLeft` by hand as founding clients sign.
 - `404.html`: the page shown for a broken link.
+- `number-birds/`: Number Birds, a K–4 bird math game in one self-contained page. Progress saves in each player's browser.
 - `images/`: photos. Pages use the `.webp` copies. The `.jpg` copies are kept for share previews (`og:image`).
 - `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest`: the leaf icon. Its source is `favicon.svg`.
 
@@ -19,7 +20,6 @@ These open from a direct link (job applications and the like), but nothing publi
 - `portfolio/`: learning design portfolio. Shared photos come from `/images/`; `portfolio/img/` holds the portfolio's own screenshots.
 - `experiences/`: outdoor experiences.
 - `trail-walk/`: the free Trail Walk film, lessons and PDFs in `trail-walk/downloads/`.
-- `number-birds/`: Number Birds, a K–4 bird math game in one self-contained page. Progress saves in each player's browser.
 
 ## Client session (private)
 
