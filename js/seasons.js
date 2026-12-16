@@ -1,6 +1,6 @@
 /* Seasonal photos for the homepage.
    To add or change a photo: put the .webp in /images and edit SPOTS below.
-   Seasons: winter (Dec–Feb), spring (Mar–May), summer (Jun–Aug), fall (Sep–Nov).
+   Seasons change on the calendar dates: spring Mar 20, summer Jun 21, fall Sep 22, winter Dec 21.
    "year" is the best year-round photo, used when a season has none.
    The Field test stop only ever gets trail photos.
    The share image and search data image stay fixed and are not listed here. */
@@ -17,9 +17,10 @@ window.SPOTS = {
   publish:  { year: "teton-alpenglow" }
 };
 (function () {
-  var M = ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "fall", "fall", "fall", "winter"];
-  var q = new URLSearchParams(location.search).get("season");
-  var season = M.indexOf(q) > -1 ? q : M[new Date().getMonth()];
+  // Seasons turn on the equinoxes and solstices (dates for Utah; they shift by a day at most):
+  // spring Mar 20, summer Jun 21, fall Sep 22, winter Dec 21.
+  var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  var season = md >= 1221 || md < 320 ? "winter" : md < 621 ? "spring" : md < 922 ? "summer" : "fall";
   function src(spot, s) { var p = window.SPOTS[spot]; if (!p) return null; var n = p[s] || p.year; return (window.BO_IMG && window.BO_IMG[n]) || "images/" + n + ".webp"; }
   function apply(s) {
     season = s;
