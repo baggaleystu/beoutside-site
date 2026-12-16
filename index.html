@@ -58,6 +58,23 @@
 .wstep-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent)}}
 
 
+/* trail strip: the five stops as trail markers */
+.trail-strip{background:var(--paper);border-bottom:1px solid var(--line)}
+.trail-strip .wrap{display:flex;align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(30px,3.4vw,44px) 0}
+.trail-strip .eyebrow{white-space:nowrap;margin:0}
+.trail-strip ol{list-style:none;flex:1;display:flex;justify-content:space-between;position:relative;margin:0;padding:0}
+.trail-strip ol::before{content:"";position:absolute;left:7px;right:7px;top:7px;border-top:2px dashed var(--clay);opacity:.55}
+.trail-strip li{position:relative}
+.trail-strip li a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--head,var(--forest))}
+.trail-strip li a::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--clay);margin-bottom:8px;transition:background .2s}
+.trail-strip li a:hover::before,.trail-strip li a:focus-visible::before{background:var(--clay)}
+.trail-strip i{font:600 12px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--clay)}
+.trail-strip b{font:400 clamp(17px,2vw,28px)/1.1 var(--serif);font-weight:400;letter-spacing:-.01em;white-space:nowrap}
+.trail-strip li:last-child a{align-items:flex-end;text-align:right}
+@media (max-width:760px){.trail-strip .wrap{flex-direction:column;align-items:stretch;gap:20px}.trail-strip b{white-space:normal}}
+.trail-strip .take{flex:none}
+@media (max-width:760px){.trail-strip .take{align-self:flex-start}}
+
 /* journey links */
 .jlinks{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:clamp(44px,5vw,68px);padding-top:28px;border-top:1px solid var(--line);align-items:center}
 .jlinks p{color:var(--muted);margin-right:auto}
@@ -208,8 +225,7 @@
 /* about */
 .about{max-width:900px}
 .about figure.stu{float:left;width:clamp(120px,18vw,190px);aspect-ratio:4/5;margin:6px clamp(20px,2.6vw,32px) 12px 0;border-radius:2px;overflow:hidden}
-.about .creds{clear:none;overflow:hidden;margin-top:6px}
-@media (max-width:620px){.about .creds{clear:both;margin-top:22px}}
+.about .creds{clear:both}
 .about h2{margin:18px 0 10px}
 .about .role{font-size:17px;color:var(--clay);font-weight:500;margin-bottom:26px}
 .about p.body{font-size:18px;line-height:1.75;color:var(--muted);max-width:62ch}
@@ -361,20 +377,20 @@ video.hero-bg{animation:none;object-position:74% 50%}
   <div class="wrap">
     <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>Don't wait for summer vacation</small></a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#walk-what">What I do</a>
-      <a href="#walk-how">How it works</a>
+      <a href="#what">What I do</a>
+      <a href="#journey">How it works</a>
       <a href="#pricing">Pricing</a>
-      <a href="#walk-why">Why me</a>
+      <a href="#about">Why me</a>
       <a class="btn" href="#contact">Book a free call <span class="arr">→</span></a>
       <details class="mnav">
         <summary aria-label="Menu"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span></summary>
         <div class="mnav-panel">
           <a class="mnav-cta" href="#contact">Book a free 30-minute call →</a>
-          <a href="#walk-what">What I do</a>
-          <a href="#walk-who">Who it's for</a>
-          <a href="#walk-how">How it works</a>
+          <a href="#what">What I do</a>
+          <a href="#who">Who it's for</a>
+          <a href="#journey">How it works</a>
           <a href="#pricing">Pricing</a>
-          <a href="#walk-why">Why me</a>
+          <a href="#about">Why me</a>
           <a href="#contact">Contact</a>
         </div>
       </details>
@@ -392,7 +408,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <p class="lead">I teach educators and business teams to design their own AI tools and workflows, built around the work they know best. Then I help empower your whole school, district or company to use the best ones.</p>
       <div class="btns">
         <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
-        <a class="btn line" href="#walk-how">See how it works</a>
+        <a class="btn line" href="#journey">See how it works</a>
       </div>
     </div>
   </div>
@@ -402,8 +418,23 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 
-<!-- The walk: an illustrated version of the sections below. Drawn by /js/walk.js, styled by /css/walk.css. Hidden without JavaScript. -->
-<section class="wk" id="walk" aria-label="Take the walk" hidden>
+<nav class="trail-strip topo" aria-label="How it works, in five stops">
+  <div class="wrap">
+    <p class="eyebrow">The walk</p>
+    <ol>
+      <li><a href="#stop-1" data-walk="3"><i>01</i><b>Notice</b></a></li>
+      <li><a href="#stop-2" data-walk="4"><i>02</i><b>Wonder</b></a></li>
+      <li><a href="#stop-3" data-walk="5"><i>03</i><b>Sketch</b></a></li>
+      <li><a href="#stop-4" data-walk="6"><i>04</i><b>Field test</b></a></li>
+      <li><a href="#stop-5" data-walk="7"><i>05</i><b>Publish</b></a></li>
+    </ol>
+    <a class="btn line take" href="#walk" data-walk="0" data-walk-show hidden>Take the walk <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<!-- The walk: an opt-in, full-screen illustrated walk through the sections below. Opens from "Take the walk" and the trail strip. Drawn by /js/walk.js, styled by /css/walk.css. Hidden without JavaScript. -->
+<section class="wk" id="walk" aria-label="The walk" hidden>
+  <div class="wk-track">
   <div class="wk-stage">
     <div class="wk-sky"></div>
     <div class="wk-stars"></div>
@@ -515,61 +546,25 @@ video.hero-bg{animation:none;object-position:74% 50%}
     <div class="wk-bar">
       <p class="eyebrow">The walk</p>
       <nav class="wk-map" aria-label="Trail map"><span class="wk-line"></span><span class="wk-walked"></span><span class="wk-me"></span></nav>
-      <a class="wk-skip" href="#built">Skip the walk ↓</a>
+      <button class="wk-close" type="button">Close <span aria-hidden="true">×</span></button>
     </div>
     <div class="wk-loader" aria-hidden="true">Lacing up our boots…</div>
   </div>
+  </div>
 </section>
 
-<!-- Without JavaScript the walk is hidden, so these plain versions of its signposts show instead. -->
-<noscript>
-<section class="sec" id="walk-what">
+<section class="sec band" id="what">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">What I do</p><h2>Teach. Build. <em>Empower.</em></h2></div>
-    <div class="bfy-proof what-cards">
-      <article><h3>Teach you to build.</h3><p>Hands-on workshops where you leave with a working tool, not a slideshow.</p></article>
-      <article><h3>Build it with you.</h3><p>Custom tools and workflows designed around how your team already works.</p></article>
-      <article><h3>Empower your team.</h3><p>Pilot, pick the best and roll it out with training and ongoing support, so everyone can build and use them.</p></article>
+    <div class="sec-head">
+      <p class="eyebrow">What I do</p>
+      <h2>Teach. Build. <em>Empower.</em></h2>
     </div>
-  </div>
-</section>
-<section class="sec band" id="walk-who">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Who it's for</p></div>
     <div class="bfy-proof what-cards">
-      <article><h3>Schools &amp; districts</h3><p>Teacher-built tools that fit your students and cut what you spend on software.</p></article>
-      <article><h3>Businesses</h3><p>Workflows that give your team hours back each week.</p></article>
+      <article><p class="k">01</p><h3>Teach you to build.</h3><p>Hands-on workshops where you leave with a working tool, not a slideshow.</p></article>
+      <article><p class="k">02</p><h3>Build it with you.</h3><p>Custom tools and workflows designed around how your team already works.</p></article>
+      <article><p class="k">03</p><h3>Empower your team.</h3><p>Pilot, pick the best and roll it out with training and ongoing support, so everyone can build and use them.</p></article>
     </div>
-  </div>
-</section>
-<section class="sec" id="walk-how">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">How it works</p><h2>A nature walk <em>for your work.</em></h2></div>
-    <ol class="bfy-steps">
-      <li><b>Notice.</b>We start with a Time Audit to see where your time actually goes.</li>
-      <li><b>Wonder.</b>We ask what would change if that work took half the time.</li>
-      <li><b>Sketch.</b>We design a tool or workflow together on paper first.</li>
-      <li><b>Field test.</b>You try it in your real work and see what holds up.</li>
-      <li><b>Publish.</b>We polish it, share it and empower others to use it and build their own.</li>
-    </ol>
-  </div>
-</section>
-<section class="sec band" id="walk-why">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Why me</p><p class="lead">I'm a teacher with 15+ years in the classroom and an M.Ed. in Learning and Technology. I built my own AI tools for my students and colleagues, and now I teach others to do the same.</p><p class="lead">I'm not a tech company selling software. I'm a teacher who shows you how to build your own.</p></div>
-  </div>
-</section>
-<section class="sec tight band cta-band topo">
-  <div class="wrap">
-    <div><h2>Don't wait for summer vacation.</h2><p>The tools you build give you time back every week, to teach better, lead better and take care of yourself.</p></div>
-    <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
-  </div>
-</section>
-</noscript>
-
-<section class="sec band" id="built">
-  <div class="wrap">
-    <p class="eyebrow" style="margin:0 0 20px">Things I've built</p>
+    <p class="eyebrow" style="margin:clamp(48px,6vw,80px) 0 20px">Things I've built</p>
     <div class="bfy-proof">
       <article><p class="k">Tool · Classroom</p><h3>Writing feedback tool</h3><p>Students get a clear next step while they can still revise.</p></article>
       <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
@@ -581,13 +576,14 @@ video.hero-bg{animation:none;object-position:74% 50%}
 <section class="sec" id="who">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Where teams start</p>
+      <p class="eyebrow">Who it's for</p>
       <h2>Different work. <em>Same problem.</em></h2>
       <p class="lead">Hours go to tasks a good tool could take off your plate. Here's where most people start.</p>
     </div>
     <div class="who two">
       <article>
         <p class="eyebrow">Schools &amp; districts</p>
+        <p class="who-line">Teacher-built tools that fit your students and cut what you spend on software.</p>
         <ul>
           <li>Reading intervention groups from screener data</li>
           <li>Specific writing feedback while students can still revise</li>
@@ -598,6 +594,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
       </article>
       <article>
         <p class="eyebrow">Businesses</p>
+        <p class="who-line">Workflows that give your team hours back each week.</p>
         <ul>
           <li>Client follow-ups, quotes and proposals</li>
           <li>Messy notes and spreadsheets turned into weekly reports</li>
@@ -610,6 +607,40 @@ video.hero-bg{animation:none;object-position:74% 50%}
   </div>
 </section>
 
+<section class="walk" id="journey">
+  <div class="walk-photos grain" aria-hidden="true"><img data-s="0" class="on" src="images/san-juan-canyon.webp" alt="" loading="eager"><img data-s="1" class="" src="images/mountain-lake-sunset.webp" alt="" loading="lazy"><img data-s="2" class="" src="images/trail-walk-journal.webp" alt="" loading="lazy"><img data-s="3" class="" src="images/mt-naomi-hike.webp" alt="" loading="lazy"><img data-s="4" class="" src="images/bears-ears-ridge.webp" alt="" loading="lazy"></div>
+  <div class="walk-steps">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2>A nature walk <em>for your work.</em></h2>
+      <p class="lead">We build it with your people, so the skill stays when I go.</p>
+    </div>
+      <article class="wstep" id="stop-1" data-s="0">
+        <img class="wstep-img" src="images/san-juan-canyon.webp" alt="The San Juan River winding through a sandstone canyon" loading="lazy">
+        <p class="n">01</p><h3>Notice.</h3><p>We start with a Time Audit to see where your time actually goes.</p><p class="cap">Stop 1 of 5</p>
+      </article>
+      <article class="wstep" id="stop-2" data-s="1">
+        <img class="wstep-img" src="images/mountain-lake-sunset.webp" alt="A still mountain lake at dusk" loading="lazy">
+        <p class="n">02</p><h3>Wonder.</h3><p>We ask what would change if that work took half the time.</p><p class="cap">Stop 2 of 5</p>
+      </article>
+      <article class="wstep" id="stop-3" data-s="2">
+        <img class="wstep-img" src="images/trail-walk-journal.webp" alt="A nature-journal sketch of a juniper and a desert flower" loading="lazy">
+        <p class="n">03</p><h3>Sketch.</h3><p>We design a tool or workflow together on paper first.</p><p class="cap">Stop 3 of 5</p>
+      </article>
+      <article class="wstep" id="stop-4" data-s="3">
+        <img class="wstep-img" src="images/mt-naomi-hike.webp" alt="Hikers on a trail through an aspen meadow below Mt. Naomi" loading="lazy">
+        <p class="n">04</p><h3>Field test.</h3><p>You try it in your real work and see what holds up.</p><p class="cap">Stop 4 of 5</p>
+      </article>
+      <article class="wstep" id="stop-5" data-s="4">
+        <img class="wstep-img" src="images/bears-ears-ridge.webp" alt="A red-rock ridge above a green river valley near Bears Ears" loading="lazy">
+        <p class="n">05</p><h3>Publish.</h3><p>We polish it, share it and empower others to use it and build their own.</p><p class="cap">Stop 5 of 5</p>
+      </article>
+    <div class="jlinks">
+      <p>No tech background needed.</p>
+      <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
 
 
 <section class="proof-wrap">
@@ -698,10 +729,12 @@ video.hero-bg{animation:none;object-position:74% 50%}
 <section class="sec" id="about">
   <div class="wrap about">
     <div>
-      <p class="eyebrow">Your guide</p>
-      <h2>Stu Baggaley</h2>
+      <p class="eyebrow">Why me</p>
+      <h2>Hi, I'm Stu Baggaley.</h2>
       <p class="role">Learning Design, Technology &amp; AI Consultant for schools, districts &amp; businesses</p>
       <figure class="stu grain"><img class="photo" src="images/stu-on-trail.webp" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
+      <p class="body">I'm a teacher with 15+ years in the classroom and an M.Ed. in Learning and Technology. I built my own AI tools for my students and colleagues, and now I teach others to do the same.</p>
+      <p class="body">I'm not a tech company selling software. I'm a teacher who shows you how to build your own.</p>
       <div class="creds">
         <div><b>M.Ed. Learning &amp; Technology</b>Western Governors University · Ed Tech Endorsement</div>
         <div><b>B.A. Elementary Education</b>Utah State University</div>
@@ -713,6 +746,15 @@ video.hero-bg{animation:none;object-position:74% 50%}
   </div>
 </section>
 
+<section class="sec tight band cta-band topo">
+  <div class="wrap">
+    <div>
+      <h2>Don't wait for summer vacation.</h2>
+      <p>The tools you build give you time back every week, to teach better, lead better and take care of yourself.</p>
+    </div>
+    <a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a>
+  </div>
+</section>
 
 <section class="sec" id="contact">
   <div class="wrap contact">

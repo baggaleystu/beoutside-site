@@ -1,11 +1,12 @@
-/* The walk: a scroll-driven, watercolour nature walk under the hero.
-   Scrolling through the section moves a hiker along a trail; each part of the homepage
-   unfolds from a signpost. All scenery is painted at load with layered, deformed
+/* The walk: an opt-in, watercolour nature walk. It opens full screen from "Take the walk"
+   (or any link with data-walk / #walk...), and scrolling inside it moves a hiker along a trail
+   while each part of the homepage unfolds from a signpost. Close it any time (Esc or ×). All scenery is painted at load with layered, deformed
    translucent washes (no image files), so it scales to any screen. */
 (function(){
 "use strict";
 var root=document.getElementById("walk");if(!root)return;
 root.hidden=false;
+var track=root.querySelector(".wk-track"),isOpen=false,opener=null;
 var Q=function(s){return root.querySelector(s)},QA=function(s){return [].slice.call(root.querySelectorAll(s))};
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- seeded randomness ---------- */
@@ -47,7 +48,7 @@ var stage=Q(".wk-stage"),sky=Q(".wk-sky"),sun=Q(".wk-sun"),dusk=Q(".wk-dusk"),st
  signsLayer=Q(".wk-signs"),map=Q(".wk-map"),bar=Q(".wk-bar"),signEls=QA(".wk-sign"),fire=Q(".wk-fire");
 
 function build(){
- W=document.documentElement.clientWidth;H=innerHeight;mobile=W<700;lastW=W;lastH=H;R=rng(7);
+ W=root.clientWidth||document.documentElement.clientWidth;H=root.clientHeight||innerHeight;mobile=W<700;lastW=W;lastH=H;R=rng(7);
  stage.style.height=H+"px";
  dpr=Math.min(devicePixelRatio||1,W>900?1:1.5);
  G=Math.max(120,Math.min(200,H*.22));
@@ -59,7 +60,7 @@ function build(){
  /* scroll plateaus: the walk pauses at each signpost so there's time to read */
  var pos=0;plateaus=[];
  stations.forEach(function(st,i){var d=i===0?.35*H:(i===stations.length-1?.6*H:.8*H);plateaus.push({a:pos,b:pos+d,c:st.cam});pos+=d;if(i<stations.length-1)pos+=(stations[i+1].cam-st.cam)*.95*H});
- total=pos;root.style.height=(total+H)+"px";
+ total=pos;track.style.height=(total+H)+"px";
  QA(".wk-layer").forEach(function(L){L.innerHTML=""});
  paintClouds();paintFar();paintMid();paintHills();paintWorld();paintFront();paintSun();paintPaper();paintStars();
  layers=QA(".wk-layer").map(function(L){return{el:L,f:+L.dataset.f}});
@@ -152,7 +153,7 @@ function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function camAt(s){for(var i=0;i<plateaus.length;i++){var p=plateaus[i];if(s<p.a){var q=plateaus[i-1];return q.c+(p.c-q.c)*ease((s-q.b)/(p.a-q.b))}if(s<=p.b)return p.c}return plateaus[plateaus.length-1].c}
 var lastCam=-1,walkT=0,ticking=false;
 function update(force){ticking=false;if(!built)return;
- var s=Math.max(0,Math.min(total,-root.getBoundingClientRect().top)),cam=camAt(s),f=Math.max(0,Math.min(1,cam/camMax)),moving=Math.abs(cam-lastCam)>.0004;
+ var s=Math.max(0,Math.min(total,root.scrollTop)),cam=camAt(s),f=Math.max(0,Math.min(1,cam/camMax)),moving=Math.abs(cam-lastCam)>.0004;
  if(!moving&&!force)return;
  if(moving&&!force){hiker.classList.add("walking");hiker.classList.toggle("back",cam<lastCam);clearTimeout(walkT);walkT=setTimeout(function(){hiker.classList.remove("walking")},160)}
  lastCam=cam;
@@ -170,23 +171,33 @@ function update(force){ticking=false;if(!built)return;
  var here=0;stations.forEach(function(st,i){if(cam>=st.cam-.3)here=i});
  stations.forEach(function(st,i){var b=map.querySelector('[data-go="'+i+'"]');b.classList.toggle("passed",cam>=st.cam-.02);b.classList.toggle("here",i===here)});
 }
-addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){update()})}},{passive:true});
+root.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){update()})}},{passive:true});
 /* walking to a signpost: the trail map, and links anywhere on the page such as the menu's #walk-how */
-var STOPS={"walk-what":1,"walk-who":2,"walk-how":3,"walk-why":8,"walk-camp":9},pending=null;
-function goTo(i,instant){if(!built){pending=i;start();return}var p=plateaus[Math.min(i,plateaus.length-1)],top=root.getBoundingClientRect().top+scrollY;
- scrollTo({top:top+p.a+(p.b-p.a)*.35,behavior:reduce||instant?"auto":"smooth"})}
-root.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(!t)return;e.preventDefault();goTo(+t.dataset.go)});
-document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#walk-"]');if(!a)return;var k=STOPS[a.getAttribute("href").slice(1)];if(k==null)return;e.preventDefault();goTo(k)});
-if(STOPS[location.hash.slice(1)]!=null)pending=STOPS[location.hash.slice(1)];
-var rt;addEventListener("resize",function(){if(!built||!root.offsetWidth||(document.documentElement.clientWidth===lastW&&Math.abs(innerHeight-lastH)<140))return;clearTimeout(rt);rt=setTimeout(function(){if(root.offsetWidth)build()},250)});
+/* opening, closing and walking to a signpost */
+var STOPS={"walk":0,"walk-what":1,"walk-who":2,"walk-how":3,"walk-why":8,"walk-camp":9},pending=null;
+function open(i){if(!isOpen){isOpen=true;opener=document.activeElement;root.removeAttribute("inert");root.setAttribute("aria-hidden","false");root.classList.add("on");
+ document.documentElement.style.overflow="hidden";if(!built){pending=i;start()}else goTo(i,true);setTimeout(function(){Q(".wk-close").focus({preventScroll:true})},50);return}goTo(i)}
+function close(){if(!isOpen)return;isOpen=false;root.classList.remove("on");root.setAttribute("inert","");root.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";
+ hiker.classList.remove("walking");if(opener&&opener.focus)opener.focus({preventScroll:true})}
+function goTo(i,instant){if(!built){pending=i;start();return}var p=plateaus[Math.min(i||0,plateaus.length-1)];
+ root.scrollTo({top:i?p.a+(p.b-p.a)*.35:0,behavior:reduce||instant?"auto":"smooth"})}
+root.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(t){e.preventDefault();goTo(+t.dataset.go);return}
+ if(e.target.closest(".wk-close")){e.preventDefault();close();return}
+ var a=e.target.closest('a[href^="#"]');if(a&&!/^#walk/.test(a.getAttribute("href")))close()});
+document.addEventListener("click",function(e){var a=e.target.closest("[data-walk],a[href^='#walk']");if(!a||root.contains(a))return;
+ var k=a.hasAttribute("data-walk")?+a.getAttribute("data-walk"):STOPS[a.getAttribute("href").slice(1)];if(k==null||isNaN(k))return;e.preventDefault();open(k)});
+document.addEventListener("keydown",function(e){if(isOpen&&e.key==="Escape")close()});
+root.setAttribute("inert","");root.setAttribute("aria-hidden","true");
+[].forEach.call(document.querySelectorAll("[data-walk-show]"),function(el){el.hidden=false});
+function fromHash(){var k=STOPS[location.hash.slice(1)];if(k!=null)open(k)}
+if(STOPS[location.hash.slice(1)]!=null)addEventListener("load",fromHash);
+addEventListener("hashchange",fromHash);
+var rt;addEventListener("resize",function(){if(!built||(root.clientWidth===lastW&&Math.abs(root.clientHeight-lastH)<140))return;clearTimeout(rt);rt=setTimeout(function(){if(root.offsetWidth)build()},250)});
 
 /* paint once the page has settled, or sooner if the visitor is heading for the walk */
 var started=false;
 function start(){if(started)return;started=true;var go=function(){build();setTimeout(function(){Q(".wk-loader").classList.add("done")},60)};
  if(document.fonts&&document.fonts.ready)Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,2000)})]).then(go);else go()}
 /* size the section straight away so the page below doesn't jump when the painting finishes */
-(function(){var h=innerHeight;stage.style.height=h+"px";root.style.height=(h*17)+"px"})();
-if(pending!=null)start();
-if("IntersectionObserver" in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){start();o.disconnect()}},{rootMargin:"100% 0px"}).observe(root);
 addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(start,{timeout:1500})});
 })();
