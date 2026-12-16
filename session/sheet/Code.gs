@@ -43,6 +43,8 @@ var PEOPLE_COLS = [
   "source", "top_areas", "hours_range", "hand_off", "unused_software", "already_uses",
   // added Dec 16 2026: the session's needs check and Publish prompts
   "three_hours_back", "who_uses_next", "build_next_alone",
+  // added Dec 16 2026: setting-specific questions and share permission
+  "tech_reviewer", "data_settings_checked", "reviewer_before_send", "ok_to_share",
 ];
 var TASK_COLS = [
   "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
@@ -58,7 +60,7 @@ var DESIGN_COLS = [
   "category", "steps", "handoffs", "steps_waiting_hours", "steps_waiting_days", "baseline_minutes", "follow_up_by",
   "sketch_url", "build_kind", "new_workflow", "templates_to_make",
   // added Dec 16 2026: the Wonder prompts
-  "wonder_notice", "wonder_strategies",
+  "wonder_notice", "wonder_strategies", "told_about_ai",
 ];
 var LONG_COLS = { tool_instructions: 6000, workflow_steps: 1500, new_workflow: 3000 };
 var MAX_DESIGNS = 12;
