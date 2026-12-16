@@ -462,7 +462,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
   const good=[],next=[];
   const sense=words.find(w=>SENSE.some(s=>w.startsWith(s)));if(sense)good.push(`You use your senses ("${sense}"). Readers can feel the scene.`);
   if(sents.length>=3)good.push('Your events come in order, so the reader can follow along.');
-  if(/["“]/.test(raw))good.push('Dialogue brings your characters to life.');
+  const talk=/["“”]/.test(raw);if(talk)good.push('Dialogue brings your characters to life.');
   if(/\b(suddenly|then|after|finally|later|when)\b/i.test(raw))good.push('Time words help the reader move through the story.');
   if(!good.length)good.push('You have a story started. That is the hardest part.');
   const low=sents.filter(x=>/^[a-z]/.test(x)).length,noEnd=sents.filter(x=>!/[.!?]["”]?$/.test(x)).length;
@@ -472,7 +472,8 @@ video.hero-bg{animation:none;object-position:74% 50%}
   else if(vague)next.push(`Swap "${vague}" for words that show what you mean. What did it look, sound or feel like?`);
   else if(rep)next.push(`${rep[1]} sentences start with "${rep[0]}". Try starting one a new way.`);
   else if(!sense)next.push('Add one detail that helps us picture the scene: a sound, a smell or a feeling.');
-  else next.push('Add a line of dialogue so we can hear one of your characters.');
+  else if(!talk)next.push('Add a line of dialogue so we can hear one of your characters.');
+  else next.push('Add a sentence that shows how someone felt, so the reader feels it too.');
   out.innerHTML=`<div><b>What's working</b>${esc(good[0])}</div><div><b>Try this next</b>${esc(next[0])}</div>`};}
 </script>
     <div class="jlinks" style="border-color:rgba(0,0,0,.1)"><p>Have a workflow that should run itself?</p><a class="btn" href="#contact">Talk about a build <span class="arr">→</span></a></div>
