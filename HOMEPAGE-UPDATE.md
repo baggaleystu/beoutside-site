@@ -34,8 +34,8 @@ You know your students, or your customers, better than any software does. We ask
 *You leave with:* One idea worth building, grounded in your own expertise and data.
 
 **03 Sketch.**
-We map it out together on paper first: the steps, what AI handles, what stays with you, and what a person checks before anything reaches students or customers. It's designed to run inside the tools you already use, so your data stays where it belongs.
-*You leave with:* A paper plan your team helped draw, with the steps, the checkpoints and the instructions the AI will need, before anything gets built.
+We map it on paper first: the steps, what AI handles, what stays with you, and what a person checks. It runs inside the tools you already use, so your data stays put.
+*You leave with:* A paper plan your team helped draw, with the steps, checkpoints and AI instructions.
 
 **04 Field test.**
 You try it in your real work with me beside you: regular check-ins, quick fixes and a simple way to see what's working.
