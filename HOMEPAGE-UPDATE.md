@@ -132,8 +132,22 @@ Replace the current three-point section with this. Title and items:
 - **Your tools stay yours.** Tools live in your accounts, under your own IT. If I step away, nothing breaks and nothing leaves.
 - **Student data never comes to Be Outside.** We design with sample or de-identified data. Real student information stays under your district's existing Utah Student Data Privacy Agreements and Utah Code 53E-9. Your tech team reviews the plan before anything reaches students.
 - **Less screen time, not more.** We start with tools for teachers, so learning stays hands-on and outside.
+- **Open about AI.** We help you decide when and how to tell students, families or customers that AI helped.
+
+Under the list, add a small **"Plain answers for business owners"** block (three short lines):
+- **What can the AI see?** Only what you choose to give it, inside the accounts you already use.
+- **Does my data train the AI?** We use your tool's business settings and check this together before we start.
+- **Who checks before anything goes out?** A person on your team, every time.
 
 Keep the closing line: *Aligned with the values of Utah's Pro-Human AI Initiative.* (keep the existing link).
+
+Under "Who it's for → Businesses", replace the list with these (based on what Anthropic heard from 1,000+ small business owners):
+- Reports pulled from several systems into one weekly summary
+- Call notes turned into proposals and quotes
+- Payroll and scheduling prep
+- Month-end numbers and reconciliation checks
+- Client follow-ups and onboarding guides for new staff
+- Social media posts drafted from work you already do
 
 Under "Who it's for → Schools & districts", replace the USBE guidance line with:
 *Your teachers build the tools. Your district scales the best ones, all inside the systems you already approve.*

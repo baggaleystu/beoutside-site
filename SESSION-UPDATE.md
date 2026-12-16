@@ -61,6 +61,7 @@ Make "Try it before you trust it" its own step titled **Field test**, with this 
 Keep the three checkboxes and the "What worked, and what to change" box. Add:
 - A field: **Check-in date** (default: two weeks from today). Show it on the plan and in the email.
 - Facilitator note: *Agree on one real task they'll try this week, and when we'll check in.*
+- One more checkbox: **Decided when and how we'll tell people AI helped** (students, families or customers). Show it on the plan.
 
 ---
 
