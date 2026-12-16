@@ -39,6 +39,8 @@ var PEOPLE_COLS = [
   // added Dec 2026 (kept at the end so older rows stay lined up)
   "team_size", "follow_up_by", "emailed_at", "favorite_work",
   "next_steps", "founding_client", "quote_total",
+  // added Dec 16 2026: the homepage Mini Time Audit (source = "mini audit")
+  "source", "top_areas", "hours_range", "hand_off", "unused_software", "already_uses",
 ];
 var TASK_COLS = [
   "audit_id", "sent_at", "name_or_role", "organization", "audience", "task", "hours_per_week",
@@ -93,6 +95,7 @@ function doPost(e) {
       organization: p.organization,
       audience: p.audience,
       time_plan: p.time_plan,
+      source: p.source === "mini audit" ? "mini audit" : "time audit",
     };
 
     locked = lock.tryLock(20000);

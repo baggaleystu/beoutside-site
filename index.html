@@ -74,11 +74,6 @@
 .jlinks p{color:var(--muted);margin-right:auto}
 
 /* proof */
-.proof-wrap{background:var(--deep);color:#E5EBE5}
-.proof-wrap .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(60px,8vw,120px) 0}
-.proof-wrap h2{color:#fff;margin:22px 0 26px}
-.proof-wrap p{font-size:18px;line-height:1.8;color:#D9E1DA;max-width:46ch}
-.proof-wrap p+p{margin-top:16px}
 .shot{position:relative;padding-left:clamp(0px,5vw,70px)}
 .shot-img{width:100%;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);opacity:.92}
 .shot .mock{position:relative;margin:-80px 0 0 calc(-1 * clamp(0px,5vw,70px));width:min(80%,520px)}
@@ -94,30 +89,13 @@
 .mock .meter span{flex:1;height:6px;background:var(--sagelt);border-radius:3px;overflow:hidden}
 .mock .meter span i{display:block;height:100%;width:0;background:var(--sage);transition:width 1.6s ease}
 .mock.on .meter span i{width:72%}
-@media (max-width:900px){.proof-wrap .wrap{grid-template-columns:1fr}}
 @media (max-width:560px){.shot{padding:0}.shot .mock{width:auto;margin:-40px 12px 0}.mock .two{grid-template-columns:1fr}}
 
 
 /* photo band */
-.photo-band{position:relative;height:clamp(420px,70vh,760px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
-.photo-band img{position:absolute;inset:0}
-.photo-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 40%,rgba(20,30,24,.66))}
-.photo-band img{will-change:transform}
-.photo-band .wrap{position:relative;z-index:3;padding-bottom:clamp(36px,5vw,72px)}
-.photo-band p{font:400 clamp(34px,4.6vw,66px)/1.05 var(--serif);letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.3)}
-.photo-band em{color:#F2DDB4}
 
 
 /* story: the photo is the landscape */
-.story-walk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:80vh}
-.story-photo{align-self:stretch;position:relative;min-height:520px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
-.story-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.story-copy{padding:clamp(60px,8vw,120px) clamp(20px,5vw,96px) clamp(60px,8vw,120px) 0;max-width:680px}
-.story-copy h2{margin:18px 0 24px}
-.story-copy .body{font-size:18px;line-height:1.75;color:var(--muted)}
-.story-copy .body+.body{margin-top:16px}
-.story-copy .quote{margin-top:26px;padding-left:20px;border-left:3px solid var(--clay);font:italic 400 clamp(22px,2vw,28px)/1.35 var(--serif);color:var(--forest)}
-@media (max-width:860px){.story-walk{grid-template-columns:1fr}.story-photo{min-height:360px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.story-copy{padding:0 20px 72px}}
 
 /* build it for you */
 .bfy-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);counter-reset:b}
@@ -325,10 +303,9 @@
   .hero-walk .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
   .who article,.bfy-proof article{border-color:transparent}
   .mock{background:#262626;border:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
-  .mock .serif,.story-copy .quote,.who.two .who-line,.bfy-steps b,.svc-extra b,.creds b,.thanks{color:var(--head)}
+  .mock .serif,.who.two .who-line,.bfy-steps b,.svc-extra b,.creds b,.thanks{color:var(--head)}
   .mock .eyebrow{color:var(--muted)}.mock .dots i{background:#444}
   .bfy-steps li{border-top-color:rgba(255,255,255,.22)}
-  .proof-wrap{background:#161616}
   .leaf-btn{background:#272727;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 30px -12px rgba(0,0,0,.9)}
   .leaf-btn::after{background:#272727;color:var(--head);border-color:transparent}
 }
@@ -362,7 +339,50 @@
 
 /* Video loops: still image first, play when on screen, never for reduced motion */
 video.hero-bg{animation:none;object-position:74% 50%}
-.photo-band video.photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+/* Things I've built: proof card inside the writing tab */
+.ti-lead{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+.ti-proof{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(18px,3vw,32px);padding:clamp(28px,4vw,56px);background:var(--deep);border-radius:14px}
+.ti-proof .k{color:var(--sand)}
+.ti-proof h3{color:#fff}
+.ti-proof p{font-size:17px;line-height:1.75;color:#D9E1DA}
+.ti-proof p+p{margin-top:12px}
+.ti-proof .shot .mock{width:min(88%,500px)}
+.built-more{margin-top:clamp(28px,4vw,48px)}
+@media (max-width:900px){.ti-proof{grid-template-columns:1fr}}
+/* Pro-human: five promises */
+.prom5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1200px){.prom5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Mini Time Audit */
+.mini{max-width:900px}
+.mini-form{display:grid;gap:26px;background:var(--card);border:1px solid var(--line);padding:clamp(22px,3.4vw,44px)}
+.mini-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.mini-form legend,.mini-form .q span{display:block;font:400 clamp(20px,1.8vw,24px)/1.3 var(--serif);color:var(--forest);margin-bottom:12px;padding:0}
+.mini-form legend i,.mini-form .q i{font-style:normal;font:600 12px var(--sans);letter-spacing:.14em;color:var(--sage);margin-right:12px;vertical-align:middle}
+.mini-form legend small{font:500 14px var(--sans);color:var(--muted);margin-left:8px}
+.mini-form .q{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;padding:9px 16px;min-height:42px;border:1px solid var(--line);border-radius:999px;font:500 15px/1.5 var(--sans);color:var(--ink);background:var(--paper);transition:background .15s,border-color .15s}
+.chips input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--clay);outline-offset:2px}
+.chips input:disabled+span{opacity:.45;cursor:not-allowed}
+.mini-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.mini-foot .note{color:var(--muted);font-size:15px}
+.mini-err{color:var(--clay);font-weight:500;min-height:0}
+.mini-err:empty{display:none}
+.mini-snap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sage);padding:clamp(24px,3.6vw,48px);display:grid;gap:14px;justify-items:start}
+.mini-snap .big{font:400 clamp(26px,2.6vw,36px)/1.2 var(--serif);color:var(--forest)}
+.mini-snap p{font-size:18px;color:var(--muted)}
+.mini-snap b{color:var(--ink)}
+@media (max-width:620px){.mini-form .row{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){
+  html:not(.light-only) .ti-proof{background:#161616}
+  html:not(.light-only) .chips span{background:#1c1c1c;border-color:rgba(255,255,255,.25)}
+  html:not(.light-only) .chips input:checked+span{background:var(--sand);border-color:var(--sand);color:#141414}
+  html:not(.light-only) .mini-form legend,html:not(.light-only) .mini-form .q span,html:not(.light-only) .mini-snap .big{color:var(--head)}
+}
 </style>
 </head>
 <body>
@@ -371,18 +391,20 @@ video.hero-bg{animation:none;object-position:74% 50%}
   <div class="wrap">
     <a class="brand" href="/"><picture><source srcset="/brand/logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/brand/logo-light.svg" alt="Be Outside" width="905" height="181"></picture><small>Don't wait for summer vacation</small></a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#what">What I do</a>
       <a href="#journey">How it works</a>
+      <a href="#what">What I do</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">Why me</a>
       <a class="btn" href="#contact">Book a free call <span class="arr">→</span></a>
       <details class="mnav">
         <summary aria-label="Menu"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span></summary>
         <div class="mnav-panel">
-          <a class="mnav-cta" href="#contact">Book a free 30-minute call →</a>
+          <a class="mnav-cta" href="#contact">Book a free call →</a>
+          <a href="#journey">How it works</a>
           <a href="#what">What I do</a>
           <a href="#who">Who it's for</a>
-          <a href="#journey">How it works</a>
+          <a href="#built">Things I've built</a>
+          <a href="#mini-audit">Mini Time Audit</a>
           <a href="#pricing">Pricing</a>
           <a href="#about">Why me</a>
           <a href="#contact">Contact</a>
@@ -420,10 +442,10 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <p class="lead">Five stops. We build it with your people, so the skill stays when I go.</p>
     </div>
     <div class="trail-map" role="tablist" aria-label="The five stops"><svg class="hiker" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C6 1 2 5.5 2 11c0 7.5 10 20 10 20s10-12.5 10-20C22 5.5 18 1 12 1z" fill="var(--forest)"/><circle cx="12" cy="11" r="4" fill="var(--paper)"/></svg><button type="button" role="tab" id="tt1" aria-controls="tp1"><i>01</i><b>Notice</b></button><button type="button" role="tab" id="tt2" aria-controls="tp2"><i>02</i><b>Wonder</b></button><button type="button" role="tab" id="tt3" aria-controls="tp3"><i>03</i><b>Sketch</b></button><button type="button" role="tab" id="tt4" aria-controls="tp4"><i>04</i><b>Field test</b></button><button type="button" role="tab" id="tt5" aria-controls="tp5"><i>05</i><b>Publish</b></button></div>
-    <article class="tpanel" id="tp1" role="tabpanel" aria-labelledby="tt1"><img src="images/moose-pond.webp" alt="A moose standing in a still pond at dusk"><div><p class="n">Stop 1 of 5</p><h3>Notice.</h3><p>We start with a Time Audit to see where your time actually goes.</p><p class="get"><b>You leave with</b>A clear picture of where your week goes, and what's worth changing first.</p></div></article>
-    <article class="tpanel" id="tp2" role="tabpanel" aria-labelledby="tt2"><img src="images/lake-stars.webp" alt="Stars over a mountain reflected in a dark lake" loading="lazy"><div><p class="n">Stop 2 of 5</p><h3>Wonder.</h3><p>We ask what would change if that work took half the time.</p><p class="get"><b>You leave with</b>The one or two tasks where a tool would give the most time back.</p></div></article>
+    <article class="tpanel" id="tp1" role="tabpanel" aria-labelledby="tt1"><img src="images/moose-pond.webp" alt="A moose standing in a still pond at dusk"><div><p class="n">Stop 1 of 5</p><h3>Notice.</h3><p>We start with a Time Audit and a quick needs check: where your time goes, and what would lighten your load the most.</p><p class="get"><b>You leave with</b>A clear picture of your week, the tasks weighing on you, and the tools you pay for but barely use.</p></div></article>
+    <article class="tpanel" id="tp2" role="tabpanel" aria-labelledby="tt2"><img src="images/lake-stars.webp" alt="Stars over a mountain reflected in a dark lake" loading="lazy"><div><p class="n">Stop 2 of 5</p><h3>Wonder.</h3><p>You know your students, or your customers, better than any software does. We ask what you notice that no tool shows you, and which of your favorite strategies a tool could carry for you.</p><p class="get"><b>You leave with</b>One idea worth building, grounded in your own expertise and data.</p></div></article>
     <article class="tpanel" id="tp3" role="tabpanel" aria-labelledby="tt3"><img src="images/rabbitbrush-tetons.webp" alt="Rabbitbrush in bloom below the Tetons at sunset" loading="lazy"><div><p class="n">Stop 3 of 5</p><h3>Sketch.</h3><p>We design a tool or workflow together on paper first.</p><p class="get"><b>You leave with</b>A paper plan your team helped draw, before anything gets built.</p></div></article>
-    <article class="tpanel" id="tp4" role="tabpanel" aria-labelledby="tt4"><img src="images/taggart-lake.webp" alt="Clear water and snow-dusted peaks at a mountain lake" loading="lazy"><div><p class="n">Stop 4 of 5</p><h3>Field test.</h3><p>You try it in your real work and see what holds up.</p><p class="get"><b>You leave with</b>A working tool, tested by the people who will use it.</p></div></article>
+    <article class="tpanel" id="tp4" role="tabpanel" aria-labelledby="tt4"><img src="images/taggart-lake.webp" alt="Clear water and snow-dusted peaks at a mountain lake" loading="lazy"><div><p class="n">Stop 4 of 5</p><h3>Field test.</h3><p>You try it in your real work with me beside you: regular check-ins, quick fixes and a simple way to see what's working.</p><p class="get"><b>You leave with</b>A tool that works, tested by the people who use it, and the confidence to adjust it yourself.</p></div></article>
     <article class="tpanel" id="tp5" role="tabpanel" aria-labelledby="tt5"><img src="images/teton-alpenglow.webp" alt="The Tetons in pink alpenglow above golden autumn trees" loading="lazy"><div><p class="n">Stop 5 of 5</p><h3>Publish.</h3><p>We polish it, share it and empower others to use it and build their own.</p><p class="get"><b>You leave with</b>A finished tool, training, and the know-how to build the next one.</p></div></article>
     <div class="trail-nav"><button class="btn line" type="button" data-step="-1">← Back</button><button class="btn line" type="button" data-step="1">Next stop →</button></div>
     <div class="jlinks"><p>No tech background needed.</p><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></div>
@@ -442,14 +464,56 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <article><p class="k">02</p><h3>Build it with you.</h3><p>Custom tools and workflows designed around how your team already works.</p></article>
       <article><p class="k">03</p><h3>Empower your team.</h3><p>Pilot, pick the best and roll it out with training and ongoing support, so everyone can build and use them.</p></article>
     </div>
-    <p class="eyebrow" style="margin:clamp(48px,6vw,80px) 0 20px">Things I've built</p>
-    <div class="bfy-proof">
-      <article><p class="k">Tool · Classroom</p><h3>Writing feedback tool</h3><p>Students get a clear next step while they can still revise.</p></article>
-      <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
-      <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community app for Utah teachers. Built with AI, live today.</p><a class="tlink" href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
+  </div>
+</section>
+<section class="sec" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Who it's for</p>
+      <h2>Different work. <em>Same problem.</em></h2>
+      <p class="lead">Hours go to tasks a good tool could take off your plate. Here's where most people start.</p>
+    </div>
+    <div class="who two">
+      <article>
+        <p class="eyebrow">Schools &amp; districts</p>
+        <p class="who-line">Teacher-built tools that fit your students and cut what you spend on software.</p>
+        <ul>
+          <li>Reading intervention groups from screener data</li>
+          <li>Specific writing feedback while students can still revise</li>
+          <li>Parent newsletters, family emails and school social posts</li>
+          <li>Courses and units checked against the Utah Core</li>
+        </ul>
+        <p class="note">Your teachers build the tools. Your district scales the best ones, all inside the systems you already approve.</p>
+      </article>
+      <article>
+        <p class="eyebrow">Businesses</p>
+        <p class="who-line">Workflows that give your team hours back each week.</p>
+        <ul>
+          <li>Client follow-ups, quotes and proposals</li>
+          <li>Messy notes and spreadsheets turned into weekly reports</li>
+          <li>Onboarding guides and how-tos for new staff</li>
+          <li>Sales, scheduling or inventory summaries</li>
+          <li>Social media posts drafted, scheduled and repurposed from work you already do</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<section class="sec" id="built">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Things I've built</p>
+      <h2>Tools built with <em>the people who use them.</em></h2>
     </div>
 <div class="tryit" id="tryit">
-  <p class="eyebrow" style="margin:0 0 14px">Try two of them</p>
+  <p class="ti-lead">Try two of them</p>
   <div class="ti-tabs" role="tablist" aria-label="Demos"><button type="button" role="tab" aria-selected="true" data-ti="birds">Number Birds</button><button type="button" role="tab" aria-selected="false" data-ti="write">Writing feedback</button></div>
   <div class="ti-pane" data-pane="birds" role="tabpanel">
     <a class="ti-shot" href="/number-birds/"><img src="images/number-birds.webp" alt="Number Birds: a watercolor math game with a whiteboard, a bird story problem and painted birds" loading="lazy" width="960" height="608"></a>
@@ -458,6 +522,21 @@ video.hero-bg{animation:none;object-position:74% 50%}
   <div class="ti-pane" data-pane="write" role="tabpanel" hidden>
     <div><p class="k">Tool · Classroom</p><h3>One clear next step</h3><p>Type a few sentences from a story. The tool names what's working and gives one thing to try in the next draft. This is a small demo of the full writing feedback tool.</p></div>
     <div class="ti-write"><label for="tiText">A few sentences</label><textarea id="tiText" rows="5">we walked down to the river. it was cold. we got in the raft and it was fun. then we saw a big bird.</textarea><button class="btn" id="tiGo" type="button">Get feedback <span class="arr">→</span></button><div class="ti-out" id="tiOut" aria-live="polite"></div></div>
+    <div class="ti-proof">
+      <div><p class="k">Proof it works</p><h3>Built with the people who do the work.</h3><p>It started with my sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
+      <p>Same approach for your team. A person stays in charge of every decision.</p></div>
+      <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
+    <div class="mock" id="mock" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <p class="eyebrow">Student writing feedback · Revision guide</p>
+      <p class="serif">Your next draft can go further.</p>
+      <div class="two">
+        <div><b>What's working</b>Your opening gives the reader a clear place and moment.</div>
+        <div><b>Try this next</b>Add one detail that helps us picture the scene.</div>
+      </div>
+      <div class="meter">Draft 2<span><i></i></span>Draft 3</div>
+    </div></div>
+    </div>
   </div>
 </div>
 <script>
@@ -485,72 +564,48 @@ video.hero-bg{animation:none;object-position:74% 50%}
   else next.push('Add a sentence that shows how someone felt, so the reader feels it too.');
   out.innerHTML=`<div><b>What's working</b>${esc(good[0])}</div><div><b>Try this next</b>${esc(next[0])}</div>`};}
 </script>
-    <div class="jlinks" style="border-color:rgba(0,0,0,.1)"><p>Have a workflow that should run itself?</p><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></div>
+    <div class="bfy-proof built-more">
+      <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
+      <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community app for Utah teachers. Built with AI, live today.</p><a class="tlink" href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
+      <!-- Room for one business example card. Stu will add a real one: <article><p class="k">Workflow · Business</p><h3>…</h3><p>…</p></article> -->
+    </div>
   </div>
 </section>
-<section class="sec" id="who">
-  <div class="wrap">
+
+<section class="sec band topo" id="mini-audit">
+  <div class="wrap mini">
     <div class="sec-head">
-      <p class="eyebrow">Who it's for</p>
-      <h2>Different work. <em>Same problem.</em></h2>
-      <p class="lead">Hours go to tasks a good tool could take off your plate. Here's where most people start.</p>
+      <p class="eyebrow">Mini Time Audit</p>
+      <h2>Where does <em>your week go?</em></h2>
+      <p class="lead">Answer 8 quick questions and get a snapshot.</p>
     </div>
-    <div class="who two">
-      <article>
-        <p class="eyebrow">Schools &amp; districts</p>
-        <p class="who-line">Teacher-built tools that fit your students and cut what you spend on software.</p>
-        <ul>
-          <li>Reading intervention groups from screener data</li>
-          <li>Specific writing feedback while students can still revise</li>
-          <li>Parent newsletters, family emails and school social posts</li>
-          <li>Courses and units checked against the Utah Core</li>
-        </ul>
-        <p class="note">Built around the same human-centered approach as the Utah State Board of Education's AI guidance.</p>
-      </article>
-      <article>
-        <p class="eyebrow">Businesses</p>
-        <p class="who-line">Workflows that give your team hours back each week.</p>
-        <ul>
-          <li>Client follow-ups, quotes and proposals</li>
-          <li>Messy notes and spreadsheets turned into weekly reports</li>
-          <li>Onboarding guides and how-tos for new staff</li>
-          <li>Sales, scheduling or inventory summaries</li>
-          <li>Social media posts drafted, scheduled and repurposed from work you already do</li>
-        </ul>
-      </article>
+    <form class="mini-form" id="miniForm" novalidate>
+      <fieldset><legend><i>01</i>Which take the most of your week? <small>Pick up to 3</small></legend>
+        <div class="chips" data-max="3"><label><input type="checkbox" name="areas" value="emails and messages"><span>emails and messages</span></label><label><input type="checkbox" name="areas" value="planning or prep"><span>planning or prep</span></label><label><input type="checkbox" name="areas" value="reports and data"><span>reports and data</span></label><label><input type="checkbox" name="areas" value="grading or reviewing work"><span>grading or reviewing work</span></label><label><input type="checkbox" name="areas" value="scheduling"><span>scheduling</span></label><label><input type="checkbox" name="areas" value="paperwork"><span>paperwork</span></label><label><input type="checkbox" name="areas" value="meetings"><span>meetings</span></label><label><input type="checkbox" name="areas" value="other"><span>other</span></label></div></fieldset>
+      <fieldset><legend><i>02</i>About how many hours a week go to those?</legend>
+        <div class="chips"><label><input type="radio" name="hours" value="0–2" required><span>0–2</span></label><label><input type="radio" name="hours" value="3–5" required><span>3–5</span></label><label><input type="radio" name="hours" value="6–10" required><span>6–10</span></label><label><input type="radio" name="hours" value="10+" required><span>10+</span></label></div></fieldset>
+      <label class="q"><span><i>03</i>What one task would you hand off tomorrow if you could?</span><input class="field" name="hand_off" maxlength="200"></label>
+      <fieldset><legend><i>04</i>Do you pay for software that doesn't quite fit, or that people barely use?</legend>
+        <div class="chips"><label><input type="radio" name="software" value="yes"><span>yes</span></label><label><input type="radio" name="software" value="not sure"><span>not sure</span></label><label><input type="radio" name="software" value="no"><span>no</span></label></div></fieldset>
+      <label class="q"><span><i>05</i>What would you do with three hours back each week?</span><input class="field" name="three_hours" maxlength="200"></label>
+      <fieldset><legend><i>06</i>What do you already use?</legend>
+        <div class="chips"><label><input type="checkbox" name="uses" value="Google"><span>Google</span></label><label><input type="checkbox" name="uses" value="Microsoft"><span>Microsoft</span></label><label><input type="checkbox" name="uses" value="Canvas"><span>Canvas</span></label><label><input type="checkbox" name="uses" value="an AI tool"><span>an AI tool</span></label><label><input type="checkbox" name="uses" value="other"><span>other</span></label></div></fieldset>
+      <fieldset><legend><i>07</i>Is this for you, a team, or a whole school or company?</legend>
+        <div class="chips"><label><input type="radio" name="scope" value="Just me"><span>Just me</span></label><label><input type="radio" name="scope" value="A team"><span>A team</span></label><label><input type="radio" name="scope" value="A whole school or company"><span>A whole school or company</span></label></div></fieldset>
+      <fieldset><legend><i>08</i>Name and email</legend>
+        <div class="row"><input class="field" name="name" placeholder="Your name" required autocomplete="name"><input class="field" type="email" name="email" placeholder="Email address" required autocomplete="email"></div></fieldset>
+      <p class="mini-err" id="miniErr" role="alert"></p>
+      <div class="mini-foot"><button class="btn" type="submit">See my snapshot <span class="arr">→</span></button><p class="note">For schools: please don't include any student information.</p></div>
+    </form>
+    <div class="mini-snap" id="miniSnap" hidden tabindex="-1">
+      <p class="eyebrow">Your snapshot</p>
+      <p class="big">About <b id="snapHours"></b> hours a week go to tasks a tool could help with.</p>
+      <p>Your biggest opportunity: <b id="snapArea"></b>.</p>
+      <p>Want to see what we'd build first?</p>
+      <a class="btn" href="#contact" id="snapBook">Book 30 minutes to go over your answers <span class="arr">→</span></a>
+      <p class="mini-err" id="miniSendErr"></p>
     </div>
   </div>
-</section>
-
-
-
-<section class="proof-wrap">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow sand">Proof it works</p>
-      <h2>Built with the people who do the work.</h2>
-      <p>It started with my sixth graders: a feedback tool that gave each writer one clear next step, right when they could still revise. They did.</p>
-      <p>Same approach for your team. A person stays in charge of every decision.</p>
-    </div>
-    <div class="shot"><img class="shot-img" src="images/writing-tool-dashboard.webp" alt="The student writing-feedback tool, showing a score and feedback by category" loading="lazy">
-    <div class="mock" id="mock" aria-hidden="true">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <p class="eyebrow">Student writing feedback · Revision guide</p>
-      <p class="serif">Your next draft can go further.</p>
-      <div class="two">
-        <div><b>What's working</b>Your opening gives the reader a clear place and moment.</div>
-        <div><b>Try this next</b>Add one detail that helps us picture the scene.</div>
-      </div>
-      <div class="meter">Draft 2<span><i></i></span>Draft 3</div>
-    </div></div>
-  </div>
-</section>
-
-
-
-<section class="photo-band grain" aria-label="AI takes the busywork. You take the walk.">
-  <img class="photo" src="images/ski-trail.webp" alt="A freshly groomed ski trail through the snow" loading="lazy">
-  <div class="wrap"><p>AI takes the busywork.<br><em>You take the walk.</em></p></div>
 </section>
 
 <section class="sec" id="pricing">
@@ -573,20 +628,20 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <div class="price-groups" id="priceGroups"></div>
       <ul class="price-notes" id="priceNotes"></ul>
     </details>
-    <p style="margin-top:30px"><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></p>
   </div>
 </section>
 
 <section class="sec dark topo" id="promises">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow sand">Pro-human by design</p>
-      <h2>AI for the work. People for the rest.</h2>
+      <h2>Pro-human by design. <em>Private by default.</em></h2>
     </div>
-    <ol class="prom">
-      <li><b>You stay in charge.</b><span>AI drafts. People decide.</span></li>
-      <li><b>Your data stays safe.</b><span>We start with sample data and follow your privacy rules.</span></li>
-      <li><b>Time back means time back.</b><span>We measure the hours, then protect them for people.</span></li>
+    <ol class="prom prom5">
+      <li><b>People decide.</b><span>AI drafts and suggests. Teachers and leaders make every grade and every high-stakes decision, as Utah law requires.</span></li>
+      <li><b>Built inside your systems.</b><span>We build with what you already have: the Google, Microsoft, Canvas or AI tools your school, district or company already approves and manages. No new vendor to vet.</span></li>
+      <li><b>Your tools stay yours.</b><span>Tools live in your accounts, under your own IT. If I step away, nothing breaks and nothing leaves.</span></li>
+      <li><b>Student data never comes to Be Outside.</b><span>We design with sample or de-identified data. Real student information stays under your district's existing Utah Student Data Privacy Agreements and Utah Code 53E-9. Your tech team reviews the plan before anything reaches students.</span></li>
+      <li><b>Less screen time, not more.</b><span>We start with tools for teachers, so learning stays hands-on and outside.</span></li>
     </ol>
     <p class="prom-note">Aligned with the values of <a href="https://prohumanai.utah.gov/" target="_blank" rel="noopener">Utah's Pro-Human AI Initiative</a>.</p>
   </div>
@@ -595,17 +650,6 @@ video.hero-bg{animation:none;object-position:74% 50%}
 
 
 
-<section class="story-walk" id="story">
-  <div class="story-photo grain"><img src="images/teton-barn-snow.webp" alt="Snow-dusted Tetons above an old barn and dry grass" loading="lazy"></div>
-  <div class="story-copy">
-    <p class="eyebrow">Why "Be Outside"</p>
-    <h2>The point isn't the tool. <em>It's the time.</em></h2>
-    <p class="body">Be Outside is named for what the hours are for: customers, students, each other, or simply outside.</p>
-    <p class="body">I spent years taking my classes outside to learn. Same idea, new work.</p>
-    <p class="quote">Don't wait for summer vacation to feel like yourself again. The time is already in your week.</p>
-    <p style="margin-top:28px"><a class="tlink" href="#contact">Book a free 30-minute call →</a></p>
-  </div>
-</section>
 
 <section class="sec" id="about">
   <div class="wrap about">
@@ -616,6 +660,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <figure class="stu grain"><img class="photo" src="images/stu-on-trail.webp" alt="Stu Baggaley smiling on a trail" loading="lazy"></figure>
       <p class="body">I'm a teacher with 15+ years in the classroom and an M.Ed. in Learning and Technology. I built my own AI tools for my students and colleagues, and now I teach others to do the same.</p>
       <p class="body">I'm not a tech company selling software. I'm a teacher who shows you how to build your own.</p>
+      <p class="body">Be Outside is named for what the hours are for: your students, your customers, each other, or simply outside. I spent years taking my classes outside to learn. Same idea, new work.</p>
       <div class="creds">
         <div><b>M.Ed. Learning &amp; Technology</b>Western Governors University · Ed Tech Endorsement</div>
         <div><b>B.A. Elementary Education</b>Utah State University</div>
@@ -656,15 +701,10 @@ video.hero-bg{animation:none;object-position:74% 50%}
         <select class="field" name="interest" required>
           <option value="" disabled selected>I'm interested in…</option>
           <option>A free 30-minute call</option>
-          <option>A working session (Time Audit + build a tool)</option>
-          <option>School workshop</option>
-          <option>Leader or facilitator cohort</option>
-          <option>District partnership</option>
-          <option>Business team workshop</option>
-          <option>Have a tool or workflow built for us</option>
+          <option>School or district</option>
+          <option>Business team</option>
+          <option>Build a tool for us</option>
           <option>Retreat or keynote</option>
-          <option>Outdoor learning or curriculum design</option>
-          <option>Not sure yet</option>
         </select>
         <textarea class="field" name="message" rows="4" placeholder="What's taking up too much of your team's time? (optional)"></textarea>
         <div><button class="btn" type="submit">Send <span class="arr">→</span></button></div>
@@ -760,8 +800,6 @@ const mock=document.getElementById("mock");
 if("IntersectionObserver" in window){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){mock.classList.add("on");o.disconnect()}})},{threshold:.4}).observe(mock)}else mock.classList.add("on");
 
 
-const band=document.querySelector(".photo-band img");
-if(band&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)band.style.transform=`translateY(${(r.top-innerHeight/2)*-.08}px) scale(1.12)`;tk=false})},{passive:true})}
 }
 {const M=document.querySelector(".trail-map");if(M){document.documentElement.classList.add("js");
  const B=[...M.querySelectorAll("[role=tab]")],P=[...document.querySelectorAll(".tpanel")],H=M.querySelector(".hiker"),N=[...document.querySelectorAll("[data-step]")];let k=0;
@@ -770,6 +808,26 @@ if(band&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let tk=false;a
  B.forEach((b,j)=>b.onclick=()=>go(j));N.forEach(n=>n.onclick=()=>go(k+ +n.dataset.step));
  M.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(k+d);B[k].focus()}};
  addEventListener("resize",()=>go(k));go(0)}}
+/* Mini Time Audit: a small snapshot, no advice. Answers go to the Time Audit Sheet (address in /session/config.js). */
+{const F=document.getElementById("miniForm");if(F){
+ const order=[],err=document.getElementById("miniErr"),snap=document.getElementById("miniSnap"),MID={"0–2":"1","3–5":"4","6–10":"8","10+":"10+"};
+ const areas=[...F.querySelectorAll("[name=areas]")],cap=t=>t.charAt(0).toUpperCase()+t.slice(1),vals=n=>[...F.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value),one=n=>(F.querySelector(`[name=${n}]:checked`)||{}).value||"";
+ F.addEventListener("input",()=>err.textContent="");
+ areas.forEach(a=>a.addEventListener("change",()=>{const i=order.indexOf(a.value);if(a.checked&&i<0)order.push(a.value);if(!a.checked&&i>=0)order.splice(i,1);const full=order.length>=3;areas.forEach(x=>x.disabled=full&&!x.checked)}));
+ const cfg=()=>window.TIME_AUDIT_CONFIG?Promise.resolve(window.TIME_AUDIT_CONFIG):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="/session/config.js";sc.onload=()=>ok(window.TIME_AUDIT_CONFIG);sc.onerror=no;document.head.appendChild(sc)});
+ F.addEventListener("submit",e=>{e.preventDefault();
+  const E=F.elements,hours=one("hours"),name=E.name.value.trim(),email=E.email.value.trim();
+  err.textContent=!order.length?"Pick at least one kind of work in question 1.":!hours?"Pick how many hours in question 2.":!name||!E.email.checkValidity()||!email?"Add your name and email in question 8.":"";
+  if(err.textContent)return;
+  document.getElementById("snapHours").textContent=MID[hours];document.getElementById("snapArea").textContent=order[0];
+  F.hidden=true;snap.hidden=false;snap.focus();
+  const c=document.querySelector("#contactForm");if(c){const X=c.elements;X.name.value=X.name.value||name;X.email.value=X.email.value||email;X.interest.value="A free 30-minute call"}
+  if(window.BO_PREVIEW)return;
+  const send={kind:"be-outside-time-audit-send",version:3,audit_id:"mini-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+   participant:{source:"mini audit",name_or_role:name,email,organization:"",audience:one("scope"),tasks:0,hours_per_week:hours==="10+"?10:+MID[hours],
+    time_plan:E.three_hours.value.trim(),top_areas:order.join(", "),hours_range:hours,hand_off:E.hand_off.value.trim(),unused_software:one("software"),already_uses:vals("uses").join(", ")},tasks:[],designs:[]};
+  cfg().then(C=>fetch(C.sendTo.url,{method:"POST",body:JSON.stringify(send),redirect:"follow"})).then(r=>r.json()).then(r=>{if(!r||!r.ok)throw 0})
+   .catch(()=>{document.getElementById("miniSendErr").textContent="Your answers didn't reach me. Book the call below and we'll go over them together."})})}}
 /* breathe */
 {
 const P=[{"id": "dirgha", "k": "Dirgha pranayama", "mood": "calm", "name": "Three-part breath", "desc": "Fill the belly, the chest, then the collarbones. Empty from the top down.", "ben": "Relaxes the body, calms the mind and fills the lungs all the way.", "phases": [["Belly", 3, 0.74, "in", "Breathe in slowly and let your belly fill."], ["Chest", 2, 0.88, "in", "Keep breathing in, into your chest and ribs."], ["Collarbones", 2.5, 1, "in", "Sip in a little more, up to your collarbones."], ["Collarbones", 2, 0.86, "out", "Breathe out from the top. Let the collarbones settle."], ["Chest", 2, 0.7, "out", "Let your chest soften."], ["Belly", 2.5, 0.55, "out", "Gently empty the belly."]]}, {"id": "46", "k": "Long out-breath", "mood": "calm", "name": "4-6 breathing", "desc": "In for four, filling the front of the body. Out for six, down the back of the body.", "ben": "A longer out-breath slows the heart and tells your body it's safe to rest.", "phases": [["Breathe in", 4, 1, "in", "Fill up the front of your body."], ["Breathe out", 6, 0.55, "out", "Breathe down the back of your body. Let your shoulders drop."]]}, {"id": "nadi", "k": "Nadi shodhana pranayama", "mood": "calm", "name": "Alternate nostril breath", "desc": "Use your right thumb and ring finger to close one nostril at a time, switching sides as you go.", "ben": "Connects mind and body. Calms and energizes at the same time.", "phases": [["In · left", 4, 1, "in", "Close the right nostril with your thumb. Breathe in through the left."], ["Out · right", 5, 0.55, "out", "Close the left with your ring finger. Breathe out through the right."], ["In · right", 4, 1, "in", "Breathe in through the right."], ["Out · left", 5, 0.55, "out", "Close the right. Breathe out through the left."]]}, {"id": "bhramari", "k": "Bhramari pranayama", "mood": "calm", "name": "Bee breath", "desc": "Breathe in through the nose, then breathe out with a low hum, like a buzzing bee. You can gently cover your ears.", "ben": "Soothes the nervous system, quiets the mind and helps you find your voice.", "phases": [["Breathe in", 4, 1, "in", "A full breath in through your nose."], ["Hum", 7, 0.55, "out", "Breathe out with a low, steady hum."]]}, {"id": "joy", "k": "Breath of Joy", "mood": "go", "name": "Breath of Joy", "desc": "Stand tall. Sip the breath in three times as your arms rise higher, then breathe out as you fold and swing your arms back.", "ben": "Wakes up the body, sharpens your focus and brings some play into the moment.", "rounds": 5, "phases": [["Reach up", 1.4, 0.72, "in", "Sip in and lift your arms toward the sky."], ["Higher", 1.2, 0.86, "in", "Sip in a little more. Reach higher."], ["Highest", 1.2, 1, "in", "One last sip. Reach as high as you can."], ["Fold and swing", 2.6, 0.5, "out", "Breathe all the way out. Fold forward and swing your arms down behind your legs."]], "end": ["Notice", 10, 0.62, "out", "Stand up slowly. One hand on your heart, one on your belly. Notice how your energy has shifted."]}, {"id": "kapal", "k": "Kapalabhati pranayama", "mood": "go", "name": "Skull shining breath", "desc": "Breathe halfway in, then quick, strong pushes out through the nose. The in-breath takes care of itself.", "ben": "Clears your head, energizes the body and strengthens the diaphragm.", "rounds": 3, "note": "Stop if you feel lightheaded.", "phases": [["Breathe in", 3, 1, "in", "Breathe about halfway in."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.8, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Push out", 0.8, 0.9, "out", "Short, strong pushes out through your nose. Let each in-breath happen on its own."], ["Notice the buzz", 15, 0.65, "out", "Breathe normally. Feel the tingle and the energy before the next round."]]}, {"id": "lion", "k": "Simhasana pranayama", "mood": "go", "name": "Lion's breath", "desc": "Breathe in deep, then open your mouth wide, stick out your tongue and let out a big \"Haaah!\"", "ben": "Releases stress and tension and brings lightness and laughter.", "rounds": 5, "phases": [["Breathe in", 4, 1, "in", "A deep breath in through your nose."], ["Haaah!", 3, 0.55, "out", "Mouth wide, tongue out. Let it all out."]]}];
