@@ -570,6 +570,43 @@ video.hero-bg{animation:none;object-position:74% 50%}
       <article><p class="k">Workflow · Curriculum</p><h3>Standards alignment workflow</h3><p>Checks every course against the Utah Core and flags the gaps.</p></article>
       <article><p class="k">App · Community</p><h3>Teacher Hive</h3><p>A community app for Utah teachers. Built with AI, live today.</p><a class="tlink" href="https://teacherhive.vercel.app" target="_blank" rel="noopener">See it live ↗</a></article>
     </div>
+<div class="tryit" id="tryit">
+  <p class="eyebrow" style="margin:0 0 14px">Try two of them</p>
+  <div class="ti-tabs" role="tablist" aria-label="Demos"><button type="button" role="tab" aria-selected="true" data-ti="birds">Number Birds</button><button type="button" role="tab" aria-selected="false" data-ti="write">Writing feedback</button></div>
+  <div class="ti-pane" data-pane="birds" role="tabpanel">
+    <a class="ti-shot" href="/number-birds/"><img src="images/number-birds.webp" alt="Number Birds: a watercolor math game with a whiteboard, a bird story problem and painted birds" loading="lazy" width="960" height="608"></a>
+    <div><p class="k">Game · K–4 math</p><h3>Number Birds</h3><p>A nature-journal math game. Kids take numbers apart with twigs, sketches and number paths while local birds coach them. Help unlocks only after they try, and new strategies kids invent hatch a bird named after them. Aligned to the Utah Core.</p><a class="btn" href="/number-birds/">Play Number Birds <span class="arr">→</span></a></div>
+  </div>
+  <div class="ti-pane" data-pane="write" role="tabpanel" hidden>
+    <div><p class="k">Tool · Classroom</p><h3>One clear next step</h3><p>Type a few sentences from a story. The tool names what's working and gives one thing to try in the next draft. This is a small demo of the full writing feedback tool.</p></div>
+    <div class="ti-write"><label for="tiText">A few sentences</label><textarea id="tiText" rows="5">we walked down to the river. it was cold. we got in the raft and it was fun. then we saw a big bird.</textarea><button class="btn" id="tiGo" type="button">Get feedback <span class="arr">→</span></button><div class="ti-out" id="tiOut" aria-live="polite"></div></div>
+  </div>
+</div>
+<script>
+{const T=document.getElementById('tryit');T.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{T.querySelectorAll('[data-ti]').forEach(x=>x.setAttribute('aria-selected',x===b));T.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.ti)});
+ const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const SENSE=['cold','warm','hot','icy','loud','quiet','soft','rough','smooth','bright','dark','sparkl','smell','stink','sweet','salty','splash','crunch','buzz','roar','whisper','shiver','glow','wet','muddy','sticky'];
+ const VAGUE=['fun','good','nice','big','bad','cool','stuff','things','awesome','great','very'];
+ document.getElementById('tiGo').onclick=()=>{const raw=document.getElementById('tiText').value.trim(),out=document.getElementById('tiOut');
+  if(raw.split(/\s+/).length<6){out.innerHTML='<div><b>Try this next</b>Write at least two sentences so there is something to look at.</div>';return}
+  const sents=raw.match(/[^.!?]+[.!?]*/g).map(x=>x.trim()).filter(Boolean),words=raw.toLowerCase().match(/[a-z']+/g)||[];
+  const good=[],next=[];
+  const sense=words.find(w=>SENSE.some(s=>w.startsWith(s)));if(sense)good.push(`You use your senses ("${sense}"). Readers can feel the scene.`);
+  if(sents.length>=3)good.push('Your events come in order, so the reader can follow along.');
+  const talk=/["“”]/.test(raw);if(talk)good.push('Dialogue brings your characters to life.');
+  if(/\b(suddenly|then|after|finally|later|when)\b/i.test(raw))good.push('Time words help the reader move through the story.');
+  if(!good.length)good.push('You have a story started. That is the hardest part.');
+  const low=sents.filter(x=>/^[a-z]/.test(x)).length,noEnd=sents.filter(x=>!/[.!?]["”]?$/.test(x)).length;
+  const vague=words.find(w=>VAGUE.includes(w));const starts={};sents.forEach(x=>{const w=(x.match(/[A-Za-z']+/)||[''])[0].toLowerCase();starts[w]=(starts[w]||0)+1});const rep=Object.entries(starts).find(([w,n])=>w&&n>=2);
+  if(low)next.push(`${low} sentence${low>1?'s start':' starts'} with a lowercase letter. Give each sentence a capital to start.`);
+  else if(noEnd)next.push('End every sentence with a period, question mark or exclamation point.');
+  else if(vague)next.push(`Swap "${vague}" for words that show what you mean. What did it look, sound or feel like?`);
+  else if(rep)next.push(`${rep[1]} sentences start with "${rep[0]}". Try starting one a new way.`);
+  else if(!sense)next.push('Add one detail that helps us picture the scene: a sound, a smell or a feeling.');
+  else if(!talk)next.push('Add a line of dialogue so we can hear one of your characters.');
+  else next.push('Add a sentence that shows how someone felt, so the reader feels it too.');
+  out.innerHTML=`<div><b>What's working</b>${esc(good[0])}</div><div><b>Try this next</b>${esc(next[0])}</div>`};}
+</script>
     <div class="jlinks" style="border-color:rgba(0,0,0,.1)"><p>Have a workflow that should run itself?</p><a class="btn" href="#contact">Book a free 30-minute call <span class="arr">→</span></a></div>
   </div>
 </section>

@@ -136,3 +136,28 @@ figure.grain>.photo,figure.arch>.photo{position:absolute;inset:0}
   html:not(.light-only) .grain::after{opacity:.1}
   html:not(.light-only) img.photo,html:not(.light-only) figure img{filter:brightness(.9)}
 }
+/* Try-it demos (Number Birds, writing feedback) */
+.tryit{margin-top:clamp(36px,5vw,64px);padding:clamp(18px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:18px}
+.ti-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ti-tabs button{font:600 15px var(--sans);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:42px}
+.ti-tabs button[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.ti-pane{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.ti-pane[hidden]{display:none}
+.ti-pane h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);margin:4px 0 10px}
+.ti-pane .k{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin:0}
+.ti-pane p{color:var(--muted);max-width:52ch}
+.ti-shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.ti-shot img{display:block;width:100%;height:auto}
+.ti-write{display:grid;gap:10px}
+.ti-write label{font:600 14px var(--sans);color:var(--muted)}
+.ti-write textarea{width:100%;font:17px/1.5 var(--serif);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.ti-write .btn{justify-self:start}
+.ti-out{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ti-out div{background:var(--sagelt);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.ti-out b{display:block;font:600 13px var(--sans);margin-bottom:4px}
+@media(max-width:760px){.ti-pane,.ti-out{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){
+  html:not(.light-only) .ti-tabs button{border-color:rgba(255,255,255,.3)}
+  html:not(.light-only) .ti-tabs button[aria-selected=true]{background:var(--sand);border-color:var(--sand);color:#141414}
+  html:not(.light-only) .ti-out div{background:#262626;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+}
