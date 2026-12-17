@@ -25,7 +25,7 @@ Rules for the launch menu:
 - Payment: half to book the date, half when the work is done.
 - Founding 20% applies to the client's **first project (the largest item)**, plus the support founding rate. The session quote already does this; don't change it back.
 - Never mention a hidden offer by name on a public page (no Build & Coach or Grow copy on the homepage until it's released). The session must never recommend a hidden item; `recFor()` and `listItems()` already filter them.
-- Stu's goal is repeat customers. Every workshop and Single build should point to Monthly support as the next step.
+- Ongoing support sits in the price list under Grow and speaks for itself. Don't write upsell lines or sales prompts for it (no "Want me to keep it working?" and nothing like it) on the site, in the session or in emails. Stu finds them tacky.
 
 ## 1. The source of truth
 
