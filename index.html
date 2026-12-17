@@ -450,7 +450,7 @@ video.hero-bg{animation:none;object-position:74% 50%}
     <div class="bfy-proof what-cards">
       <article><p class="k">01</p><h3>Teach you to build.</h3><p>Build Workshops where your team leaves with a working tool and the skill to build the next one, not a slideshow.</p></article>
       <article><p class="k">02</p><h3>Build it for you.</h3><p>Done for You: spreadsheets, templates, dashboards and apps built around how your team already works, then handed over.</p></article>
-      <article><p class="k">03</p><h3>Empower your team.</h3><p>Build &amp; Coach: a workshop, then six weeks of coaching while your first team uses the tools for real. Then Grow, one school or team at a time.</p></article>
+      <article><p class="k">03</p><h3>Empower your team.</h3><p>Monthly support keeps your tools working and growing: an office hour each month, plus fixes and updates. Ready for more? We add the next tool, or the next team.</p></article>
     </div>
   </div>
 </section>
@@ -800,13 +800,13 @@ video.hero-bg{animation:none;object-position:74% 50%}
  if(open){box.hidden=false;document.getElementById("foundingHead").textContent=f.percent+"% off your first project";
   document.getElementById("foundingTerms").textContent="For our first "+f.spots+" clients, through "+P.untilText()+". In return: a 15-minute feedback call after two weeks, your before-and-after hours, and permission to share the results without your name.";
   document.getElementById("foundingSpots").textContent=f.spotsLeft+" of "+f.spots+" spots open"}
- document.getElementById("priceGroups").innerHTML=P.groups.map(function(g){var its=P.items.filter(function(it){return it.group===g.key});
+ document.getElementById("priceGroups").innerHTML=P.groups.map(function(g){var its=P.items.filter(function(it){return it.group===g.key&&!it.hidden});if(!its.length)return "";
   return '<div class="price-group"><h3>'+esc(g.label)+'</h3><div>'+its.map(function(it){var fd=open?P.priceText(it,true):null;
    return '<div class="price-row'+(fd?" has-f":"")+'"><div><h4>'+esc(it.name)+(it.badge?' <span class="pbadge">'+esc(it.badge)+'</span>':'')+'</h4><p>'+esc(it.desc)+'</p></div><div class="amt"><span class="std">'+esc(P.priceText(it,false))+'</span>'+(fd?'<span class="fnd"><small>'+esc(f.label)+'</small>'+esc(fd)+'</span>':'')+'</div></div>'}).join("")+'</div></div>'}).join("");
  document.getElementById("priceNotes").innerHTML=P.notes.map(function(n){return "<li>"+esc(n)+"</li>"}).join("");
- var WAYS={start:["Start here","A 90-minute session: find the hours, build the first piece."],train:["Build Workshop","Your team learns to build its own tools in a day."],coach:["Build & Coach","Most time back per dollar: a workshop plus six weeks of coaching."],grow:["Grow","Each added school or team, after Build & Coach."],build:["Done for You","Spreadsheets, templates, dashboards and apps, built and handed over."]};
+ var WAYS={start:["Start here","A 90-minute session: find the hours, build the first piece."],train:["Build Workshop","Your team learns to build its own tools."],build:["Done for You","Spreadsheets, templates, forms and AI assistants, built and handed over."],support:["Support","A monthly office hour and fixes as your tools grow."],coach:["Build & Coach","A workshop plus six weeks of coaching."],grow:["Grow","Each added school or team."]};
  function low(its,fd){var best=null;its.forEach(function(it){if(it.unit==="hour"||it.unit==="family")return;var v=fd?(it.foundingRange?it.foundingRange[0]:it.foundingFrom!=null?it.foundingFrom:it.founding):(it.range?it.range[0]:it.from!=null?it.from:it.price);if(v==null)return;if(!best||v<best.v)best={v:v,it:it}});return best}
- document.getElementById("ways").innerHTML=P.groups.filter(function(g){return g.ways!==false}).map(function(g){var its=P.items.filter(function(it){return it.group===g.key&&(!g.lead||g.lead.indexOf(it.id)>-1)}),w=WAYS[g.key]||[g.label,""];
+ document.getElementById("ways").innerHTML=P.groups.filter(function(g){return g.ways!==false&&P.items.some(function(it){return it.group===g.key&&!it.hidden})}).map(function(g){var its=P.items.filter(function(it){return it.group===g.key&&!it.hidden&&(!g.lead||g.lead.indexOf(it.id)>-1)}),w=WAYS[g.key]||[g.label,""];
   var sd=low(its,false),fd=open?low(its,true):null,many=its.filter(function(it){return it.unit!=="hour"}).length>1,per=function(b){return b&&b.it.unit==="month"?"/mo":""};
   var main=fd||sd,price=main?(many?"from ":"")+P.money(main.v)+per(main):"";
   return '<article class="way"><p class="k">'+esc(w[0])+'</p><p class="d">'+esc(w[1])+'</p><p class="p"><b>'+esc(price)+'</b>'+(fd&&sd?'<small>'+esc(f.label.toLowerCase())+' · standard '+(many?"from ":"")+esc(P.money(sd.v)+per(sd))+'</small>':'')+'</p></article>'}).join("");

@@ -2,6 +2,28 @@
 
 Instructions for Claude Code. Stu approved this price list and its names on Dec 16, 2026. `pricing.js` already holds the new list. Your job is to make every other page, note and doc use the same names, the same ladder and the same numbers, so a client hears the same words on the homepage, in the client session and in the follow-up email.
 
+## 0. Launch menu (Dec 17, 2026) — this overrides the tables below
+
+Stu hasn't made a sale yet, so the site shows **four offers only**. Everything else is saved in `pricing.js` with `hidden: true` and released later by deleting that flag.
+
+| Shown now | Standard | Founding (20%) |
+|---|---|---|
+| Time Audit working session | $350 | $280 |
+| Build Workshop · half day / full day | $1,400 / $2,500 | $1,120 / $2,000 |
+| Done for You · Single | $1,500 | $1,200 |
+| Monthly support | $400/mo | $320/mo for six months |
+
+Hidden for now: virtual workshop, Build & Coach, Grow, Done for You · Team and Custom app, homeschool workshop, kits, hourly.
+
+Rules for the launch menu:
+- **No "up to X people" anywhere a client reads.** Stu doesn't want group sizes on the page. One line under the prices covers it: "Priced for one team. Bringing a bigger group? I'll quote it."
+- Bigger work is one line, not a price: "Bigger project? Coaching for a team, several tools, or a custom app. Let's talk."
+- Sessions are live and not recorded.
+- Payment: half to book the date, half when the work is done.
+- Founding 20% applies to the client's **first project (the largest item)**, plus the support founding rate. The session quote already does this; don't change it back.
+- Never mention a hidden offer by name on a public page (no Build & Coach or Grow copy on the homepage until it's released). The session must never recommend a hidden item; `recFor()` and `listItems()` already filter them.
+- Stu's goal is repeat customers. Every workshop and Single build should point to Monthly support as the next step.
+
 ## 1. The source of truth
 
 - **`pricing.js` is the only place prices live.** Never type a price into a page. If a page needs a price, read it from `window.BO_PRICING` (the homepage and `session/` already do).

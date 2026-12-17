@@ -1062,7 +1062,8 @@ const PR=window.BO_PRICING||null;
 const fOpen=()=>!!(PR&&PR.foundingOpen());
 const useF=()=>fOpen()&&A.founding!==false;
 const chosen=()=>PR?PR.items.filter(it=>(A.next||[]).includes(it.id)):[];
-function quote(){const f=useF(),items=chosen().map(it=>{const fp=f?PR.priceText(it,true):null;return{it,std:PR.priceText(it,false),fnd:fp,amt:PR.fixed(it,f)}});
+function quote(){const f=useF(),ch=chosen(),big=f?ch.filter(it=>!it.unit&&PR.fixed(it,false)!=null).sort((a,b)=>PR.fixed(b,false)-PR.fixed(a,false))[0]:null,
+  fItem=it=>f&&(it===big||it.unit==="month"),items=ch.map(it=>{const fi=fItem(it),fp=fi?PR.priceText(it,true):null;return{it,std:PR.priceText(it,false),fnd:fp,amt:PR.fixed(it,fi)}});
  const fixed=items.filter(x=>x.amt!=null),total=fixed.reduce((a,x)=>a+x.amt,0);
  const extra=[...items.filter(x=>x.amt==null&&x.it.unit).map(x=>`${x.fnd||x.std} for ${x.it.name.toLowerCase()}`),...(items.some(x=>x.amt==null&&!x.it.unit)?["the items we'll scope and quote"]:[])];
  return{items,total,extra:extra.length?" plus "+extra.join(" and "):"",f}}
@@ -1073,7 +1074,7 @@ function renderNext(){const P=$("#nextPanel");if(!PR){P.hidden=true;return}P.hid
  $$("#nextList input").forEach(c=>c.addEventListener("change",()=>{const id=c.dataset.next;A.next=(A.next||[]).filter(x=>x!==id);if(c.checked)A.next.push(id);save();renderPlan();renderNextTotal();renderRec()}));
  renderNextTotal();renderRec()}
 // The client is already in the Time Audit session, so it isn't offered as a next step.
-const listItems=g=>PR.items.filter(it=>it.group===g.key&&it.id!=="session");
+const listItems=g=>PR.items.filter(it=>it.group===g.key&&it.id!=="session"&&!it.hidden);
 /* ---------- the recommended next step ----------
    The client picks the path (learn to build it, or have it built). The setting, team size and how many
    tasks are worth solving pick the step. Prices and names always come from /pricing.js. */
@@ -1086,10 +1087,11 @@ const WHY={virtual:"One live session to build your next tool together, from wher
 function recFor(){if(!PR)return[];const it=id=>PR.items.find(x=>x.id===id),sz=A.size;
  const learn=A.audience==="homeschool"?["family","virtual"]:sz==="Just me"?["virtual","quickkit"]:["11–50","51–250","250+"].includes(sz)?["pilot","full"]:["half","pilot"];
  const strong=named().filter(t=>wonBack(t)>0).length,built=strong>=2?["team","starter"]:["starter","team"];
- return (A.path==="learn"?learn:A.path==="built"?built:[learn[0],built[0]]).map(it).filter(Boolean)}
+ const ok=x=>x&&!x.hidden,L=[...learn,"half","full"].map(it).filter(ok).filter((x,k,a)=>a.indexOf(x)===k),B=[...built,"starter"].map(it).filter(ok).filter((x,k,a)=>a.indexOf(x)===k);
+ return A.path==="learn"?L.slice(0,2):A.path==="built"?B.slice(0,2):[L[0],B[0]].filter(Boolean)}
 const recLabel=k=>A.path==="unsure"?(k?"Or have it built":"Learn to build it"):(k?"Another way in":"Recommended for you");
 function renderRec(){const box=$("#recBox");if(!box||!PR)return;const s=totals(),bd=builtDesigns(),bh=bd.reduce((a,x)=>a+num(x.t.hours),0),f=useF();
- const recs=A.path?recFor():[],big=["51–250","250+"].includes(A.size)&&A.path!=="built",grow=PR.items.find(x=>x.id==="grow");
+ const recs=A.path?recFor():[],big=["51–250","250+"].includes(A.size)&&A.path!=="built",grow=PR.items.find(x=>x.id==="grow"&&!x.hidden);
  box.innerHTML=`<p class="rec-hours">${s.total?`You listed <b>${hrs(s.total)} hours a week</b> of tasks like these${bh?`, and what you built today takes on about <b>${hrs(bh)}</b> of them`:""}. `:""}You decide what happens next.</p>
  <div class="paths" role="group" aria-label="Your next step">${PATHS.map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${A.path===p[0]}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join("")}</div>
  ${recs.length?`<div class="recs">${recs.map((it,k)=>{const on=(A.next||[]).includes(it.id),fp=f?PR.priceText(it,true):null;
