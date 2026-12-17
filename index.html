@@ -104,7 +104,7 @@
 .who.two article{display:flex;flex-direction:column}.who.two ul{margin-bottom:auto}
 @media (max-width:1100px){.who{grid-template-columns:1fr 1fr}.who article:last-child{grid-column:1/-1}}
 .who.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.who.two .who-line{font:400 clamp(24px,2.2vw,30px)/1.25 var(--serif);color:var(--forest);margin-bottom:22px}
+.who.two .who-line{font:400 clamp(24px,2.2vw,30px)/1.25 var(--serif);color:var(--head,var(--forest));margin-bottom:22px}
 @media (max-width:1100px){.who.two article:last-child{grid-column:auto}}
 @media (max-width:820px){.who,.who.two{grid-template-columns:1fr}}
 
@@ -146,13 +146,13 @@
 .allprices summary::after{content:"+";font-size:20px;font-weight:400}
 .allprices[open] summary::after{content:"–"}
 .allprices .founding{margin-top:18px}
-@media (prefers-color-scheme:dark){html:not(.light-only) .allprices summary{color:var(--sand)}html:not(.light-only) .way .k{color:#F1F1F1}}
+@media (prefers-color-scheme:dark){html:not(.light-only) .allprices summary{color:var(--sand)}html:not(.light-only) .way .k{color:#F1F1F1}html:not(.light-only) .pbadge,html:not(.light-only) .founding .badge{color:#141414}}
 @media (max-width:980px){.ways{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ways{grid-template-columns:1fr}.way{padding:20px 18px}}
 @media (max-width:760px){.price-group{grid-template-columns:1fr}.price-group>h3{padding-top:14px}}
 .svc-extra{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
 .svc-extra p:last-child{color:var(--muted);font-size:17px;max-width:70ch}
-.svc-extra b{color:var(--forest)}
+.svc-extra b{color:var(--head,var(--forest))}
 .svc.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .svc.two article:nth-child(2){padding-left:clamp(18px,2vw,32px);border-left:1px solid var(--line)}
 @media (max-width:900px){.svc.two{grid-template-columns:1fr}.svc.two article:nth-child(2){padding-left:0;border-left:0}}
@@ -185,7 +185,7 @@
 .about p.body+p.body{margin-top:16px}
 .creds{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:34px;border-top:1px solid var(--line)}
 .creds div{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
-.creds b{display:block;color:var(--forest);font-weight:600;font-size:16px}
+.creds b{display:block;color:var(--head,var(--forest));font-weight:600;font-size:16px}
 .work{margin-top:28px;font-size:16px;color:var(--muted)}
 .work a{color:var(--clay);font-weight:600;text-decoration:none}
 @media (max-width:860px){.creds{grid-template-columns:1fr}}
@@ -195,7 +195,7 @@
 .contact form{display:grid;gap:14px}
 .contact .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .contact .note{font-size:14px;color:var(--muted)}
-.thanks{display:none;font:400 30px var(--serif);color:var(--forest)}
+.thanks{display:none;font:400 30px var(--serif);color:var(--head,var(--forest))}
 @media (max-width:820px){.contact,.contact .row{grid-template-columns:1fr}}
 
 /* breathe: a leaf in the corner opens a short guided breath */
