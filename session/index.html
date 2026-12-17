@@ -1078,14 +1078,14 @@ const listItems=g=>PR.items.filter(it=>it.group===g.key&&it.id!=="session"&&!it.
 /* ---------- the recommended next step ----------
    The client picks the path (learn to build it, or have it built). The setting, team size and how many
    tasks are worth solving pick the step. Prices and names always come from /pricing.js. */
-const PATHS=[["learn","We'll build the next ones","With a workshop or coaching, your team keeps the skill."],["built","Build them for us","Stu builds them and hands them over, ready to use."],["unsure","Not sure yet","See both, and decide later."]];
-const WHY={virtual:"One live session to build your next tool together, from wherever you are.",quickkit:"A short guide and prompt cards, so you can build the next one on your own.",
+const PATHS=[["learn","We'll build the next ones","With a workshop or a kit, your team keeps the skill."],["built","Build them for us","Stu builds them and hands them over, ready to use."],["unsure","Not sure yet","See both, and decide later."]];
+const WHY={virtual:"One live session to build your next tool together, from wherever you are.",quickkit:"A short guide and prompt cards, so you can build the next one on your own.",fullkit:"Your first team builds in a workshop. With the kit, each other grade or team can teach it themselves, under its own license.",
  half:"Your whole team builds together in one morning, and everyone leaves able to build the next one.",full:"A full day: everyone leaves with a tool they built and the skill to build more.",
  pilot:"Your first team builds in a workshop, then uses the tools for real with six weeks of coaching. The most time back per dollar.",
  family:"Families plan their weeks and build reading practice for each child, together.",
  starter:"Stu builds the one that matters most and hands it over with a how-to.",team:"Up to three connected pieces, built around how your team already works.",app:"A full app for one job your people do every week."};
 function recFor(){if(!PR)return[];const it=id=>PR.items.find(x=>x.id===id),sz=A.size;
- const learn=A.audience==="homeschool"?["family","virtual"]:sz==="Just me"?["virtual","quickkit"]:["11–50","51–250","250+"].includes(sz)?["pilot","full"]:["half","pilot"];
+ const learn=A.audience==="homeschool"?["family","virtual"]:sz==="Just me"?["virtual","quickkit"]:["11–50","51–250","250+"].includes(sz)?["half","fullkit"]:["half","full"];
  const strong=named().filter(t=>wonBack(t)>0).length,built=strong>=2?["team","starter"]:["starter","team"];
  const ok=x=>x&&!x.hidden,L=[...learn,"half","full"].map(it).filter(ok).filter((x,k,a)=>a.indexOf(x)===k),B=[...built,"starter"].map(it).filter(ok).filter((x,k,a)=>a.indexOf(x)===k);
  return A.path==="learn"?L.slice(0,2):A.path==="built"?B.slice(0,2):[L[0],B[0]].filter(Boolean)}
@@ -1096,7 +1096,7 @@ function renderRec(){const box=$("#recBox");if(!box||!PR)return;const s=totals()
  <div class="paths" role="group" aria-label="Your next step">${PATHS.map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${A.path===p[0]}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join("")}</div>
  ${recs.length?`<div class="recs">${recs.map((it,k)=>{const on=(A.next||[]).includes(it.id),fp=f?PR.priceText(it,true):null;
   return `<div class="rec${k?"":" top"}"><p class="k">${recLabel(k)}</p><h4>${esc(it.name)}</h4><p>${esc(WHY[it.id]||it.desc)}</p><p class="pr"><b>${esc(fp||PR.priceText(it,false))}</b>${fp?`<small>founding client price · standard ${esc(PR.priceText(it,false))}</small>`:""}</p><button type="button" class="btn${on?"":" line"}" data-add="${it.id}" aria-pressed="${on}">${on?"✓ In our plan":"Add to our plan"}</button></div>`}).join("")}</div>
- ${big&&grow?`<p class="grow-note">When it works, <b>Grow</b> brings it to each added school or team for ${esc(PR.priceText(grow,false))}.</p>`:""}`:""}`;
+ ${big&&!grow?`<p class="grow-note">Workshops are for one small team at a time. Each other team books its own session, or adds a kit to teach it themselves.</p>`:""}${big&&grow?`<p class="grow-note">When it works, <b>Grow</b> brings it to each added school or team for ${esc(PR.priceText(grow,false))}.</p>`:""}`:""}`;
  $$("#recBox .paths button").forEach(b=>b.addEventListener("click",()=>{A.path=b.dataset.p;save();renderRec();renderPlan()}));
  $$("#recBox [data-add]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.add,has=(A.next||[]).includes(id);A.next=(A.next||[]).filter(x=>x!==id);if(!has)A.next.push(id);save();renderNext();renderPlan()}))}
 const recLine=()=>{const r=A.path?recFor():[];return r.length?{label:A.path==="unsure"?"Two ways forward":"Recommended next step",text:r.map((it,k)=>`${A.path==="unsure"?(k?"Have it built":"Learn to build it")+": ":k?"Another way in: ":""}${it.name}. ${WHY[it.id]||""}`)}:null};

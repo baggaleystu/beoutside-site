@@ -37,8 +37,9 @@ window.BO_PRICING = {
 
     { id: "support", group: "grow", name: "Ongoing support", desc: "A monthly office hour and two hours of fixes and updates as your tools grow. Founding rate for the first six months.", price: 400, founding: 320, unit: "month" },
 
-    { id: "quickkit", group: "more", name: "Quick-start kit", desc: "Add-on: a short guide and prompt cards for one workflow, ready to hand to your team. Licensed to one school or business.", price: 400, founding: 320 },
-    { id: "fullkit",  group: "more", name: "Full training kit", desc: "Add-on: slides, a facilitator guide, handouts and practice examples so your team can teach it again. Licensed to one school or business.", price: 1200, founding: 960 },
+    { id: "quickkit", group: "more", name: "Quick-start kit", desc: "Add-on: a short guide and prompt cards for one workflow, ready to hand to your team. Licensed to one grade, department or team. Each added grade or school gets its own license.", price: 400, founding: 320 },
+    { id: "fullkit",  group: "more", name: "Full training kit", desc: "Add-on: slides, a facilitator guide, handouts and practice examples so your team can teach it again. Licensed to one grade, department or team. Each added grade or school gets its own license.", price: 1200, founding: 960 },
+    { id: "family",   group: "more", name: "Homeschool family workshop", desc: "A small group workshop for homeschool families: use AI to plan your weeks and make reading practice for each child. Priced per family, 6 to 10 families. Live, not recorded.", price: 95, founding: 76, unit: "family" },
 
     // Saved for later: hidden: true keeps these off the site and out of the session.
     // To release one, delete "hidden: true," from its line.
@@ -46,11 +47,10 @@ window.BO_PRICING = {
     { hidden: true, id: "grow",    group: "grow",  name: "Each added school or team", desc: "After Build & Coach: a half-day Build Workshop for the next school or team, plus three weeks of coaching with the tools your first team already proved.", price: 3000 },
     { hidden: true, id: "team",    group: "build", name: "Done for You · Team", desc: "Up to three connected pieces, like a spreadsheet that feeds a report, a form that feeds a dashboard, or a set of AI assistants for different roles. A check-in for each.", range: [3500, 5000], foundingRange: [2800, 4000] },
     { hidden: true, id: "app",     group: "build", name: "Done for You · Custom app", desc: "A full app built for one job your people do every week, like a tracker, a scheduling tool, a feedback tool or a dashboard. Scoped together, then quoted.", from: 6000, foundingFrom: 4800 },
-    { hidden: true, id: "family",   group: "more", name: "Homeschool family workshop", desc: "A group workshop for homeschool families: use AI to plan your weeks and make reading practice for each child. Priced per family, 6 families minimum.", price: 95, founding: 76, unit: "family" },
     { hidden: true, id: "hourly",   group: "more", name: "Anything else", desc: "Small fixes, extra sessions and one-off help.", price: 150, unit: "hour" },
   ],
   notes: [
-    "Priced for one team. Bringing a bigger group? I'll quote it.",
+    "Every workshop is for one small team, so everyone gets real help. More people? Each team books its own session, or adds a kit to teach it themselves.",
     "Bigger project? Coaching for a team, several tools, or a custom app. Let's talk.",
     "Sessions are live and not recorded.",
     "Half to book your date, half when the work is done.",
