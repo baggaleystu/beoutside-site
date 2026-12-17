@@ -2,18 +2,19 @@
 
 Instructions for Claude Code. Stu approved this price list and its names on Dec 16, 2026. `pricing.js` already holds the new list. Your job is to make every other page, note and doc use the same names, the same ladder and the same numbers, so a client hears the same words on the homepage, in the client session and in the follow-up email.
 
-## 0. Launch menu (Dec 17, 2026) — this overrides the tables below
+## 0. Launch list (Dec 17, 2026) — this overrides the tables below
 
-Stu hasn't made a sale yet, so the site shows **four offers only**. Everything else is saved in `pricing.js` with `hidden: true` and released later by deleting that flag.
+Stu hasn't made a sale yet. The site keeps the live names and groups but shows only these offers. Everything else is saved in `pricing.js` with `hidden: true` and released later by deleting that flag.
 
-| Shown now | Standard | Founding (20%) |
-|---|---|---|
-| Time Audit working session | $350 | $280 |
-| Build Workshop · half day / full day | $1,400 / $2,500 | $1,120 / $2,000 |
-| Done for You · Single | $1,500 | $1,200 |
-| Monthly support | $400/mo | $320/mo for six months |
+| Group | Shown now | Standard | Founding (20%) |
+|---|---|---|---|
+| Start here | Time Audit working session | $350 | $280 |
+| Build Workshop | Half day / Full day / 90-min virtual | $1,400 / $2,500 / $600 | $1,120 / $2,000 / $480 |
+| Done for You | Single | $1,500 | $1,200 |
+| Grow | Ongoing support | $400/mo | $320/mo for six months |
+| More options (add-ons) | Quick-start kit / Full training kit | $400 / $1,200 | $320 / $960 |
 
-Hidden for now: virtual workshop, Build & Coach, Grow, Done for You · Team and Custom app, homeschool workshop, kits, hourly.
+Hidden for now: Build & Coach, Each added school or team, Done for You · Team and Custom app, homeschool workshop, hourly. Kits are licensed to one school or business.
 
 Rules for the launch menu:
 - **No "up to X people" anywhere a client reads.** Stu doesn't want group sizes on the page. One line under the prices covers it: "Priced for one team. Bringing a bigger group? I'll quote it."
