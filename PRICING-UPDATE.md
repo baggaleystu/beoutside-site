@@ -13,12 +13,12 @@ Stu hasn't made a sale yet. The site keeps the live names and groups but shows o
 | Done for You | Single | $1,500 | $1,200 |
 | Grow | Ongoing support | $400/mo | $320/mo for six months |
 | More options | Quick-start kit / Full training kit (add-ons) | $400 / $1,200 | $320 / $960 |
-| More options | Homeschool family workshop (6 to 10 families) | $95/family | $76/family |
 
-Hidden for now: Build & Coach, Each added school or team, Done for You · Team and Custom app, hourly. Kits are licensed to one grade, department or team; each added grade or school gets its own license.
+Hidden for now: Build & Coach, Each added school or team, Done for You · Team and Custom app, the homeschool family workshop, hourly. Kits are licensed to one grade, department or team; each added grade or school gets its own license.
 
 Rules for the launch menu:
-- **No large groups.** Every workshop is for one small team. Don't offer or quote a bigger group. More people means each team books its own session, or adds a licensed kit to teach it themselves. No "up to X people" on the workshops; the homeschool workshop is the one exception (6 to 10 families).
+- **No large groups.** Every workshop is for one small team. Don't offer or quote a bigger group. More people means each team books its own session, or adds a licensed kit to teach it themselves. No "up to X people" on the workshops.
+- Homeschool families come in through the Time Audit session like everyone else, one family at a time. The group homeschool workshop stays hidden: many families for one low price is the same problem the old pilot had.
 - In the session, larger organizations are recommended a half-day workshop for one team plus a Full training kit, never a full day for everyone.
 - Bigger work is one line, not a price: "Bigger project? Coaching for a team, several tools, or a custom app. Let's talk."
 - Sessions are live and not recorded.

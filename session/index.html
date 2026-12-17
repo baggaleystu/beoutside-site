@@ -1085,7 +1085,7 @@ const WHY={virtual:"One live session to build your next tool together, from wher
  family:"Families plan their weeks and build reading practice for each child, together.",
  starter:"Stu builds the one that matters most and hands it over with a how-to.",team:"Up to three connected pieces, built around how your team already works.",app:"A full app for one job your people do every week."};
 function recFor(){if(!PR)return[];const it=id=>PR.items.find(x=>x.id===id),sz=A.size;
- const learn=A.audience==="homeschool"?["family","virtual"]:sz==="Just me"?["virtual","quickkit"]:["11–50","51–250","250+"].includes(sz)?["half","fullkit"]:["half","full"];
+ const learn=A.audience==="homeschool"?["virtual","quickkit"]:sz==="Just me"?["virtual","quickkit"]:["11–50","51–250","250+"].includes(sz)?["half","fullkit"]:["half","full"];
  const strong=named().filter(t=>wonBack(t)>0).length,built=strong>=2?["team","starter"]:["starter","team"];
  const ok=x=>x&&!x.hidden,L=[...learn,"half","full"].map(it).filter(ok).filter((x,k,a)=>a.indexOf(x)===k),B=[...built,"starter"].map(it).filter(ok).filter((x,k,a)=>a.indexOf(x)===k);
  return A.path==="learn"?L.slice(0,2):A.path==="built"?B.slice(0,2):[L[0],B[0]].filter(Boolean)}
