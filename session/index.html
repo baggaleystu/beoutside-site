@@ -1062,6 +1062,8 @@ const PR=window.BO_PRICING||null;
 const fOpen=()=>!!(PR&&PR.foundingOpen());
 const useF=()=>fOpen()&&A.founding!==false;
 const chosen=()=>PR?PR.items.filter(it=>(A.next||[]).includes(it.id)):[];
+// Would this item get the founding price, given what is already in the plan? Same rule as quote(): the largest project item, plus monthly support.
+const fWould=it=>{if(!useF())return false;if(it.unit==="month")return true;if(it.unit)return false;const v=PR.fixed(it,false);if(v==null)return true;return !chosen().some(x=>x!==it&&!x.unit&&PR.fixed(x,false)!=null&&PR.fixed(x,false)>v)};
 function quote(){const f=useF(),ch=chosen(),big=f?ch.filter(it=>!it.unit&&PR.fixed(it,false)!=null).sort((a,b)=>PR.fixed(b,false)-PR.fixed(a,false))[0]:null,
   fItem=it=>f&&(it===big||it.unit==="month"),items=ch.map(it=>{const fi=fItem(it),fp=fi?PR.priceText(it,true):null;return{it,std:PR.priceText(it,false),fnd:fp,amt:PR.fixed(it,fi)}});
  const fixed=items.filter(x=>x.amt!=null),total=fixed.reduce((a,x)=>a+x.amt,0);
@@ -1069,9 +1071,9 @@ function quote(){const f=useF(),ch=chosen(),big=f?ch.filter(it=>!it.unit&&PR.fix
  return{items,total,extra:extra.length?" plus "+extra.join(" and "):"",f}}
 function renderNext(){const P=$("#nextPanel");if(!PR){P.hidden=true;return}P.hidden=false;
  const sw=$("#foundingRow");sw.hidden=!fOpen();if(fOpen()){$("#foundingOn").checked=useF();$("#foundingInfo").textContent=`${PR.founding.percent}% off the first project · through ${PR.untilText()} · ${PR.founding.spotsLeft} of ${PR.founding.spots} spots open`}
- $("#nextList").innerHTML=PR.groups.filter(g=>listItems(g).length).map(g=>`<li class="ng"><span>${esc(g.label)}</span></li>`+listItems(g).map(it=>{const on=(A.next||[]).includes(it.id),fp=useF()?PR.priceText(it,true):null;
+ $("#nextList").innerHTML=PR.groups.filter(g=>listItems(g).length).map(g=>`<li class="ng"><span>${esc(g.label)}</span></li>`+listItems(g).map(it=>{const on=(A.next||[]).includes(it.id),fp=fWould(it)?PR.priceText(it,true):null;
   return `<li><label><input type="checkbox" data-next="${it.id}"${on?" checked":""}><span class="nm">${esc(it.name)}</span><span class="pr">${fp?`<b>${esc(fp)}</b> <small class="stdp">standard ${esc(PR.priceText(it,false))}</small>`:`<b>${esc(PR.priceText(it,false))}</b>`}</span>${it.desc?`<small class="nd">${esc(it.desc)}</small>`:""}</label></li>`}).join("")).join("");
- $$("#nextList input").forEach(c=>c.addEventListener("change",()=>{const id=c.dataset.next;A.next=(A.next||[]).filter(x=>x!==id);if(c.checked)A.next.push(id);save();renderPlan();renderNextTotal();renderRec()}));
+ $$("#nextList input").forEach(c=>c.addEventListener("change",()=>{const id=c.dataset.next;A.next=(A.next||[]).filter(x=>x!==id);if(c.checked)A.next.push(id);save();renderPlan();renderNext();const back=$(`#nextList [data-next="${id}"]`);if(back)back.focus()}));
  renderNextTotal();renderRec()}
 // The client is already in the Time Audit session, so it isn't offered as a next step.
 const listItems=g=>PR.items.filter(it=>it.group===g.key&&it.id!=="session"&&!it.hidden);
@@ -1080,7 +1082,7 @@ const listItems=g=>PR.items.filter(it=>it.group===g.key&&it.id!=="session"&&!it.
    tasks are worth solving pick the step. Prices and names always come from /pricing.js. */
 const PATHS=[["learn","We'll build the next ones","With a workshop or a kit, your team keeps the skill."],["built","Build them for us","Stu builds them and hands them over, ready to use."],["unsure","Not sure yet","See both, and decide later."]];
 const WHY={virtual:"One live session to build your next tool together, from wherever you are.",quickkit:"A short guide and prompt cards, so you can build the next one on your own.",fullkit:"Your first team builds in a workshop. With the kit, each other grade or team can teach it themselves, under its own license.",
- half:"Your whole team builds together in one morning, and everyone leaves able to build the next one.",full:"A full day: everyone leaves with a tool they built and the skill to build more.",
+ half:"One team builds together in one morning, and everyone leaves able to build the next one.",full:"A full day: everyone leaves with a tool they built and the skill to build more.",
  pilot:"Your first team builds in a workshop, then uses the tools for real with six weeks of coaching. The most time back per dollar.",
  family:"Families plan their weeks and build reading practice for each child, together.",
  starter:"Stu builds the one that matters most and hands it over with a how-to.",team:"Up to three connected pieces, built around how your team already works.",app:"A full app for one job your people do every week."};
@@ -1094,7 +1096,7 @@ function renderRec(){const box=$("#recBox");if(!box||!PR)return;const s=totals()
  const recs=A.path?recFor():[],big=["51–250","250+"].includes(A.size)&&A.path!=="built",grow=PR.items.find(x=>x.id==="grow"&&!x.hidden);
  box.innerHTML=`<p class="rec-hours">${s.total?`You listed <b>${hrs(s.total)} hours a week</b> of tasks like these${bh?`, and what you built today takes on about <b>${hrs(bh)}</b> of them`:""}. `:""}You decide what happens next.</p>
  <div class="paths" role="group" aria-label="Your next step">${PATHS.map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${A.path===p[0]}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join("")}</div>
- ${recs.length?`<div class="recs">${recs.map((it,k)=>{const on=(A.next||[]).includes(it.id),fp=f?PR.priceText(it,true):null;
+ ${recs.length?`<div class="recs">${recs.map((it,k)=>{const on=(A.next||[]).includes(it.id),fp=fWould(it)?PR.priceText(it,true):null;
   return `<div class="rec${k?"":" top"}"><p class="k">${recLabel(k)}</p><h4>${esc(it.name)}</h4><p>${esc(WHY[it.id]||it.desc)}</p><p class="pr"><b>${esc(fp||PR.priceText(it,false))}</b>${fp?`<small>founding client price · standard ${esc(PR.priceText(it,false))}</small>`:""}</p><button type="button" class="btn${on?"":" line"}" data-add="${it.id}" aria-pressed="${on}">${on?"✓ In our plan":"Add to our plan"}</button></div>`}).join("")}</div>
  ${big&&!grow?`<p class="grow-note">Workshops are for one small team at a time. Each other team books its own session, or adds a kit to teach it themselves.</p>`:""}${big&&grow?`<p class="grow-note">When it works, <b>Grow</b> brings it to each added school or team for ${esc(PR.priceText(grow,false))}.</p>`:""}`:""}`;
  $$("#recBox .paths button").forEach(b=>b.addEventListener("click",()=>{A.path=b.dataset.p;save();renderRec();renderPlan()}));
